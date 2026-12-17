@@ -1,0 +1,20 @@
+-- Parte 11: cancelar agendamento e listar os meus.
+create or replace function public.cancelar_corrida(p_id uuid)
+returns setof public.corridas language plpgsql security definer set search_path=public as $$
+begin
+  update public.corridas set status='cancelada',updated_at=now()
+  where id=p_id and status in ('agendada','procurando','aceita','a_caminho','chegou');
+  return query select * from public.corridas where id=p_id;
+end; $$;
+create or replace function public.minhas_agendadas(p_telefone text)
+returns setof public.corridas language sql stable security definer set search_path=public as $$
+  select * from public.corridas
+  where status='agendada'
+    and regexp_replace(coalesce(telefone,''),'\D','','g')
+      =regexp_replace(coalesce(p_telefone,''),'\D','','g')
+  order by agendada_para asc limit 30;
+$$;
+revoke all on function public.cancelar_corrida(uuid) from public;
+revoke all on function public.minhas_agendadas(text) from public;
+grant execute on function public.cancelar_corrida(uuid) to anon,authenticated;
+grant execute on function public.minhas_agendadas(text) to anon,authenticated;
