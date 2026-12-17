@@ -1,0 +1,20 @@
+-- Parte 9: conferir cupom (cupom de indicacao vale uma vez so).
+create or replace function public.validar_cupom(p_codigo text,p_telefone text)
+returns table(valido boolean,tipo text,valor numeric,primeira boolean)
+language plpgsql stable security definer set search_path=public as $$
+declare c public.cupons%rowtype;
+begin
+  select * into c from public.cupons
+  where codigo=upper(btrim(coalesce(p_codigo,''))) and ativo=true;
+  if not found then return query select false,null::text,null::numeric,false; return; end if;
+  if c.uso_unico and c.usos>0 then
+    return query select false,c.tipo,c.valor,c.primeira; return; end if;
+  if c.primeira and exists(select 1 from public.corridas
+      where regexp_replace(coalesce(telefone,''),'\D','','g')
+          =regexp_replace(coalesce(p_telefone,''),'\D','','g')
+        and status<>'cancelada') then
+    return query select false,c.tipo,c.valor,c.primeira; return; end if;
+  return query select true,c.tipo,c.valor,c.primeira;
+end; $$;
+revoke all on function public.validar_cupom(text,text) from public;
+grant execute on function public.validar_cupom(text,text) to anon,authenticated;
