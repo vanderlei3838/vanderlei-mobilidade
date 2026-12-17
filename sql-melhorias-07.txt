@@ -1,0 +1,42 @@
+-- Parte 7: push so para quem esta na vez (+ admin). Atualize antes
+-- a funcao bright-endpoint com o codigo novo que o Xars mandar.
+create or replace function public.avisar_push_pedido()
+returns trigger language plpgsql security definer set search_path=public as $$
+declare v_titulo text; v_corpo text;
+begin
+  if new.status<>'procurando' then return new; end if;
+  if new.oferta_motorista_id is null and not coalesce(new.oferta_aberta,false)
+    then return new; end if;
+  v_titulo:=case
+    when coalesce(new.servico,'') ~* 'mercado|farm|lanche|documento|encomenda|entrega'
+      then '📦 Entrega nova — Vanderlei Mobilidade'
+    when coalesce(new.tipo_veiculo,'moto')='carro'
+      then '🚗 Pedido de carro novo — Vanderlei Mobilidade'
+    else '🏍️ Pedido novo — Vanderlei Mobilidade' end;
+  v_corpo:=coalesce(nullif(new.passageiro,''),'Cliente')
+    ||' · '||coalesce(nullif(new.servico,''),'Corrida')
+    ||E'\n'||coalesce(new.origem,'')||' → '||coalesce(new.destino,'')
+    ||E'\n'||case when new.distancia_km is not null
+      then replace(to_char(new.distancia_km,'FM990.0'),'.',',')||' km · ' else '' end
+    ||'R$ '||replace(to_char(coalesce(new.preco,0),'FM999990.00'),'.',',')
+    ||case when coalesce(new.pagamento,'')<>'' then ' ('||new.pagamento||')' else '' end;
+  perform net.http_post(
+    url:='https://xywctcphvuytgbcrgrlb.supabase.co/functions/v1/bright-endpoint',
+    headers:=jsonb_build_object('Content-Type','application/json'),
+    body:=jsonb_build_object('titulo',v_titulo,'corpo',v_corpo,
+      'tipo_veiculo',coalesce(new.tipo_veiculo,'moto'),
+      'motorista_id',new.oferta_motorista_id));
+  return new;
+end; $$;
+drop trigger if exists trg_push_pedido on public.corridas;
+create trigger trg_push_pedido after insert on public.corridas
+  for each row when(new.status='procurando')
+  execute function public.avisar_push_pedido();
+drop trigger if exists trg_push_oferta on public.corridas;
+create trigger trg_push_oferta after update of oferta_motorista_id,oferta_aberta,status
+  on public.corridas for each row
+  when(new.status='procurando' and (
+    old.oferta_motorista_id is distinct from new.oferta_motorista_id
+    or (old.oferta_aberta is distinct from new.oferta_aberta and new.oferta_aberta)
+    or old.status is distinct from new.status))
+  execute function public.avisar_push_pedido();
