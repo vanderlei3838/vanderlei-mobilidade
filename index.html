@@ -2168,30 +2168,36 @@ function stopAlert(){
   try{ if(navigator.vibrate) navigator.vibrate(0); }catch(e){}
 }
 function beep(){
-  /* Alerta de pedido novo: bipes fortes e repetidos por ~6 segundos,
-     no volume máximo que o aparelho permite (respeita o volume do celular). */
+  /* Alerta de pedido novo: SIRENE subindo e descendo (700–1100 Hz)
+     por ~6 segundos, no volume máximo que o aparelho permite
+     (respeita o volume do celular). Para ao aceitar (stopAlert). */
   ensureAudio();
   try{ if(navigator.vibrate) navigator.vibrate([500,200,500,200,500,200,500,200,800]); }catch(e){}
   if(!state.audio) return;
   stopAlert();
-  var ctx = state.audio, t0 = ctx.currentTime + 0.02;
+  var ctx = state.audio, t0 = ctx.currentTime + 0.02, dur = 6;
   var comp = ctx.createDynamicsCompressor();
   comp.threshold.value = -12; comp.ratio.value = 12;
   comp.connect(ctx.destination);
-  for(var i = 0; i < 12; i++){
-    var off = i * 0.5;
-    [1046, 1568].forEach(function(freq){
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "square"; o.frequency.value = freq;
-      g.gain.setValueAtTime(0.0001, t0 + off);
-      g.gain.exponentialRampToValueAtTime(0.9, t0 + off + 0.02);
-      g.gain.setValueAtTime(0.9, t0 + off + 0.32);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + off + 0.4);
-      o.connect(g); g.connect(comp);
-      o.start(t0 + off); o.stop(t0 + off + 0.42);
-      alertNodes.push(o);
-    });
-  }
+  var g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(0.9, t0 + 0.05);
+  g.gain.setValueAtTime(0.9, t0 + dur - 0.3);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  g.connect(comp);
+  [["sine", 1], ["square", 0.25]].forEach(function(cfg){
+    var o = ctx.createOscillator(), og = ctx.createGain();
+    o.type = cfg[0]; og.gain.value = cfg[1];
+    /* sirene: 700 -> 1100 -> 700 Hz, ciclo de ~0,83s (1,2 Hz) */
+    o.frequency.setValueAtTime(700, t0);
+    for(var t = 0; t < dur; t += 0.4167){
+      o.frequency.linearRampToValueAtTime(1100, t0 + t + 0.4167);
+      o.frequency.linearRampToValueAtTime(700, t0 + t + 0.8333);
+    }
+    o.connect(og); og.connect(g);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+    alertNodes.push(o);
+  });
 }
 function updateGpsIndicator(){
   var boxes = document.querySelectorAll("[data-gpsstate]");
