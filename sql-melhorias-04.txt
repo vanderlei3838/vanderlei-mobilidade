@@ -1,0 +1,38 @@
+-- Parte 4: ondas de oferta e liberacao de agendados.
+create or replace function public.aplicar_oferta(p_id uuid)
+returns void language plpgsql security definer set search_path=public as $$
+declare v_next uuid; v_seg int;
+begin
+  select oferta_janela_seg into v_seg from public.configuracoes where id=1;
+  v_next:=public.escolher_motorista(p_id);
+  update public.corridas set
+    oferta_motorista_id=v_next,
+    oferta_expira_em=case when v_next is null then null
+      else now()+make_interval(secs=>greatest(10,coalesce(v_seg,20))) end,
+    oferta_aberta=(v_next is null), updated_at=now()
+  where id=p_id and status='procurando';
+end; $$;
+create or replace function public.avancar_ofertas()
+returns int language plpgsql security definer set search_path=public as $$
+declare r record; n int:=0;
+begin
+  for r in select id from public.corridas
+    where status='agendada' and agendada_para<=now()+interval '10 minutes'
+    for update skip locked loop
+    update public.corridas set status='procurando',updated_at=now() where id=r.id;
+    perform public.aplicar_oferta(r.id); n:=n+1;
+  end loop;
+  for r in select id,oferta_motorista_id from public.corridas
+    where status='procurando' and oferta_motorista_id is not null
+      and oferta_expira_em<now()
+    for update skip locked loop
+    update public.corridas set
+      oferta_tentados=array_append(coalesce(oferta_tentados,'{}'),r.oferta_motorista_id),
+      oferta_motorista_id=null,oferta_expira_em=null,updated_at=now()
+    where id=r.id;
+    perform public.aplicar_oferta(r.id); n:=n+1;
+  end loop;
+  return n;
+end; $$;
+revoke all on function public.avancar_ofertas() from public;
+grant execute on function public.avancar_ofertas() to anon,authenticated;
