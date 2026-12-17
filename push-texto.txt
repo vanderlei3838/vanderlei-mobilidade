@@ -1,0 +1,27 @@
+-- Vanderlei Mobilidade: texto completo da notificacao de pedido novo.
+-- Cole no SQL Editor do Supabase e toque em Run (tem que dar Success).
+-- So troca a funcao; o gatilho existente continua igual. Pode rodar de novo.
+create or replace function public.avisar_push_pedido()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare v_titulo text; v_corpo text;
+begin
+  v_titulo := case
+    when coalesce(new.servico,'') ~* 'mercado|farm|lanche|documento|encomenda|entrega'
+      then '📦 Entrega nova — Vanderlei Mobilidade'
+    when coalesce(new.tipo_veiculo,'moto') = 'carro'
+      then '🚗 Pedido de carro novo — Vanderlei Mobilidade'
+    else '🏍️ Pedido novo — Vanderlei Mobilidade' end;
+  v_corpo := coalesce(nullif(new.passageiro,''),'Cliente')
+    || ' · ' || coalesce(nullif(new.servico,''),'Corrida')
+    || E'\n' || coalesce(new.origem,'') || ' → ' || coalesce(new.destino,'')
+    || E'\n' || case when new.distancia_km is not null
+        then replace(to_char(new.distancia_km,'FM990.0'),'.',',') || ' km · ' else '' end
+    || 'R$ ' || replace(to_char(coalesce(new.preco,0),'FM999990.00'),'.',',')
+    || case when coalesce(new.pagamento,'') <> '' then ' (' || new.pagamento || ')' else '' end;
+  perform net.http_post(
+    url := 'https://xywctcphvuytgbcrgrlb.supabase.co/functions/v1/bright-endpoint',
+    headers := jsonb_build_object('Content-Type','application/json'),
+    body := jsonb_build_object('titulo',v_titulo,'corpo',v_corpo,
+      'tipo_veiculo',coalesce(new.tipo_veiculo,'moto')));
+  return new;
+end; $$;
