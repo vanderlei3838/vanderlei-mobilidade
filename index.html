@@ -950,12 +950,12 @@ function ativarPush(){
   });
 }
 function notifyUser(title, body, tag){
-  try{ if(navigator.vibrate) navigator.vibrate([220,110,220]); }catch(e){}
+  try{ if(navigator.vibrate) navigator.vibrate([500,200,500,200,800]); }catch(e){}
   try{ beep(); }catch(e){}
   if(!("Notification" in window) || Notification.permission !== "granted") return;
   var opts = { body: body, tag: tag || "vanderlei", renotify: true,
                icon: "assets/icon-192.png", badge: "assets/icon-192.png",
-               vibrate: [220,110,220] };
+               vibrate: [500,200,500,200,800] };
   try{
     if(swRegistration && swRegistration.showNotification){
       swRegistration.showNotification(title, opts).catch(function(){
@@ -2161,19 +2161,37 @@ function ensureAudio(){
     if(state.audio.state === "suspended") state.audio.resume();
   }catch(e){}
 }
+var alertNodes = [];
+function stopAlert(){
+  alertNodes.forEach(function(n){ try{ n.stop(); }catch(e){} });
+  alertNodes = [];
+  try{ if(navigator.vibrate) navigator.vibrate(0); }catch(e){}
+}
 function beep(){
+  /* Alerta de pedido novo: bipes fortes e repetidos por ~6 segundos,
+     no volume máximo que o aparelho permite (respeita o volume do celular). */
   ensureAudio();
+  try{ if(navigator.vibrate) navigator.vibrate([500,200,500,200,500,200,500,200,800]); }catch(e){}
   if(!state.audio) return;
-  var t0 = state.audio.currentTime;
-  [0, 0.28, 0.56].forEach(function(off){
-    var o = state.audio.createOscillator(), g = state.audio.createGain();
-    o.type = "sine"; o.frequency.value = 880;
-    g.gain.setValueAtTime(0.0001, t0 + off);
-    g.gain.exponentialRampToValueAtTime(0.35, t0 + off + 0.03);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + off + 0.24);
-    o.connect(g); g.connect(state.audio.destination);
-    o.start(t0 + off); o.stop(t0 + off + 0.26);
-  });
+  stopAlert();
+  var ctx = state.audio, t0 = ctx.currentTime + 0.02;
+  var comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -12; comp.ratio.value = 12;
+  comp.connect(ctx.destination);
+  for(var i = 0; i < 12; i++){
+    var off = i * 0.5;
+    [1046, 1568].forEach(function(freq){
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "square"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t0 + off);
+      g.gain.exponentialRampToValueAtTime(0.9, t0 + off + 0.02);
+      g.gain.setValueAtTime(0.9, t0 + off + 0.32);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + off + 0.4);
+      o.connect(g); g.connect(comp);
+      o.start(t0 + off); o.stop(t0 + off + 0.42);
+      alertNodes.push(o);
+    });
+  }
 }
 function updateGpsIndicator(){
   var boxes = document.querySelectorAll("[data-gpsstate]");
@@ -2357,7 +2375,7 @@ function refreshRequests(){
       var novo = rows.some(function(r){ return !state.knownReqIds[r.id]; });
       if(novo){
         beep();
-        if(navigator.vibrate) navigator.vibrate([250,120,250,120,400]);
+        
         toast("Pedido novo chegando!");
         var nr = rows.filter(function(r){ return !state.knownReqIds[r.id]; })[0];
         notifyUser("Pedido novo — Vanderlei Mobilidade",
@@ -2399,7 +2417,7 @@ function refreshRequests(){
     });
   }).catch(function(){});
 }
-function acceptRide(r, btn){
+function acceptRide(r, btn){ stopAlert();
   var nome = driverName();
   if(!isApprovedDriver()){ toast("Entre com sua conta aprovada para aceitar."); return; }
   if(state.commissionDebt){ toast("Bloqueado: acerte a comissão atrasada para aceitar novas corridas."); return; }
