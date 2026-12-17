@@ -1,0 +1,37 @@
+create table if not exists public.mensagens_corrida(
+id uuid primary key default gen_random_uuid(),
+corrida_id uuid not null references public.corridas(id) on delete cascade,
+autor_tipo text not null check(autor_tipo in ('cliente','motorista','comercio')),
+autor_id uuid,autor_nome text,texto text not null,created_at timestamptz not null default now());
+alter table public.mensagens_corrida enable row level security;
+revoke all on public.mensagens_corrida from anon,authenticated;
+grant select on public.mensagens_corrida to authenticated;
+drop policy if exists "chat participantes" on public.mensagens_corrida;
+create policy "chat participantes" on public.mensagens_corrida
+  for select to authenticated using(public.is_admin() or exists(
+    select 1 from public.corridas c where c.id=corrida_id
+      and (c.mototaxista_id=auth.uid() or c.comercio_id=auth.uid())));
+create or replace function public.mensagens_corrida(p_id uuid)
+returns setof public.mensagens_corrida language sql stable security definer set search_path=public as $$
+select * from public.mensagens_corrida where corrida_id=p_id order by created_at limit 100;$$;
+create or replace function public.enviar_mensagem_corrida(p_id uuid,p_autor_tipo text,p_texto text,p_autor_nome text)
+returns setof public.mensagens_corrida language plpgsql security definer set search_path=public as $$
+declare c public.corridas%rowtype;
+begin
+  select * into c from public.corridas where id=p_id;
+  if not found or c.status not in ('aceita','a_caminho','chegou','em_corrida')
+    then raise exception 'chat fechado'; end if;
+  if btrim(coalesce(p_texto,''))='' then raise exception 'mensagem vazia'; end if;
+  if p_autor_tipo='motorista' and auth.uid() is distinct from c.mototaxista_id
+     and not public.is_admin() then raise exception 'nao e o motorista'; end if;
+  if p_autor_tipo not in ('cliente','motorista','comercio')
+    then raise exception 'autor invalido'; end if;
+  return query insert into public.mensagens_corrida(
+  corrida_id,autor_tipo,autor_id,autor_nome,texto)
+  values(p_id,p_autor_tipo,auth.uid(),left(coalesce(p_autor_nome,''),60),
+    left(btrim(p_texto),240)) returning *;
+end; $$;
+revoke all on function public.mensagens_corrida(uuid) from public;
+revoke all on function public.enviar_mensagem_corrida(uuid,text,text,text) from public;
+grant execute on function public.mensagens_corrida(uuid) to anon,authenticated;
+grant execute on function public.enviar_mensagem_corrida(uuid,text,text,text) to anon,authenticated;
