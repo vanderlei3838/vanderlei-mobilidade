@@ -1,0 +1,75 @@
+// Vanderlei Mobilidade — Edge Function "push-pedido"
+// Recebe { titulo, corpo, tipo_veiculo } e envia Web Push para os
+// motoristas aprovados e LIVRES (online) do tipo (moto/carro).
+// Secrets necessários (Edge Functions → Secrets):
+//   VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT
+// SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY já vêm do ambiente.
+import { createClient } from "jsr:@supabase/supabase-js@2";
+import webpush from "npm:web-push@3.6.7";
+
+const supabase = createClient(
+  Deno.env.get("SUPABASE_URL")!,
+  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+);
+
+webpush.setVapidDetails(
+  Deno.env.get("VAPID_SUBJECT") || "mailto:williamvanderlei2@gmail.com",
+  Deno.env.get("VAPID_PUBLIC_KEY")!,
+  Deno.env.get("VAPID_PRIVATE_KEY")!,
+);
+
+Deno.serve(async (req) => {
+  try {
+    const { titulo, corpo, tipo_veiculo } = await req.json().catch(() => ({}));
+    const tipo = tipo_veiculo === "carro" ? "carro" : "moto";
+
+    // motoristas aprovados, livres (online) e do tipo
+    const { data: livres } = await supabase
+      .from("mototaxistas")
+      .select("id")
+      .eq("status", "livre");
+    const idsLivres = new Set((livres || []).map((m: any) => String(m.id)));
+
+    const { data: subs, error } = await supabase
+      .from("push_subscriptions")
+      .select("endpoint, p256dh, auth, user_id, tipo_veiculo")
+      .eq("tipo_veiculo", tipo);
+    if (error) throw error;
+
+    const payload = JSON.stringify({
+      title: titulo || "🏍️ Pedido novo — Vanderlei Mobilidade",
+      body: corpo || "Tem pedido novo esperando. Abra o aplicativo!",
+      tag: "vanderlei-pedido",
+      url: "./",
+    });
+
+    let enviados = 0, removidos = 0;
+    for (const s of subs || []) {
+      // admin (Claudio) recebe sempre; motorista só se estiver livre
+      const { data: perfil } = await supabase
+        .from("perfis").select("papel, aprovado").eq("id", s.user_id).single();
+      if (!perfil?.aprovado) continue;
+      if (perfil.papel !== "admin" && !idsLivres.has(String(s.user_id))) continue;
+      try {
+        await webpush.sendNotification(
+          { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+          payload,
+          { TTL: 120, urgency: "high" },
+        );
+        enviados++;
+      } catch (e: any) {
+        if (e?.statusCode === 404 || e?.statusCode === 410) {
+          await supabase.from("push_subscriptions").delete().eq("endpoint", s.endpoint);
+          removidos++;
+        }
+      }
+    }
+    return new Response(JSON.stringify({ ok: true, enviados, removidos }), {
+      headers: { "Content-Type": "application/json" },
+    });
+  } catch (e) {
+    return new Response(JSON.stringify({ ok: false, erro: String(e) }), {
+      status: 500, headers: { "Content-Type": "application/json" },
+    });
+  }
+});
