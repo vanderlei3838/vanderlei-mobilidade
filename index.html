@@ -306,7 +306,7 @@
   <nav class="modes" aria-label="Modo do aplicativo">
     <button type="button" id="modePass" class="active">Passageiro</button>
     <button type="button" id="modeDriver">Motorista</button>
-    <button type="button" id="modeAdmin">Administrador</button>
+    <button type="button" id="modeAdmin" class="hidden">Administrador</button>
   </nav>
 
   <section class="installcard" id="installCard">
@@ -654,13 +654,13 @@
       </div>
       <div class="hint" id="aAuthMsg"></div>
       <div style="height:8px"></div>
-      <button type="button" class="btn btn-ghost" id="btnShowSql1">Instalação e travamento (SQL)</button>
+      <button type="button" class="btn btn-ghost hidden" id="btnShowSql1">Instalação e travamento (SQL)</button>
     </section>
 
     <section class="card hidden" id="adminDenied">
       <h2>Esta conta não é de administrador</h2>
       <p class="sub" id="adminDeniedMsg">Você entrou, mas esta conta ainda não tem o papel de administrador. Se você é o Claudio, rode o SQL de instalação no Supabase (ele já te coloca como administrador), saia e entre de novo.</p>
-      <button type="button" class="btn btn-ghost" id="btnShowSql2">Ver SQL de instalação e travamento</button>
+      <button type="button" class="btn btn-ghost hidden" id="btnShowSql2">Ver SQL de instalação e travamento</button>
       <div style="height:10px"></div>
       <button type="button" class="btn btn-danger" id="btnAdminLogout1">Sair da conta</button>
     </section>
@@ -1697,7 +1697,20 @@ function updatePrice(){
   });
 }
 /* ================= modos ================= */
+function adminAccessRequested(){
+  return /[?&#]admin(=1)?\b/.test(location.search + location.hash);
+}
+function refreshAdminTab(){
+  var show = isAdmin() || adminAccessRequested();
+  $("modeAdmin").classList.toggle("hidden", !show);
+  if(!show){
+    $("sqlCard").classList.add("hidden");
+    state.adminData = null;
+    if(state.mode === "admin") setMode("pass");
+  }
+}
 function setMode(m){
+  if(m === "admin" && !isAdmin() && !adminAccessRequested()) m = "pass";
   state.mode = m;
   $("modePass").classList.toggle("active", m === "pass");
   $("modeDriver").classList.toggle("active", m === "driver");
@@ -3286,6 +3299,7 @@ function renderAuthUI(){
       (pm ? '<img src="' + pm + '" alt="Foto da minha moto">' : "") +
       (!pf && !pm ? '<span class="hint">Sem foto ainda: envie a sua e a do veículo aqui embaixo.</span>' : "");
   }
+  refreshAdminTab();
   $("adminAuth").classList.toggle("hidden", logged);
   $("adminDenied").classList.toggle("hidden", !(logged && !isAdmin()));
   $("adminMain").classList.toggle("hidden", !(logged && isAdmin()));
@@ -3877,6 +3891,7 @@ $("btnCreateCoupon").addEventListener("click", function(){
 
 /* ================= SQL de instalação e travamento ================= */
 function showSql(){
+  if(!isAdmin()){ toast("Área restrita ao administrador."); return; }
   $("sqlCard").classList.remove("hidden");
   $("sqlCard").scrollIntoView({ behavior:"smooth", block:"start" });
 }
