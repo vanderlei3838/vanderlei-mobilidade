@@ -1,0 +1,37 @@
+-- Parte 5: recusar avanca a onda; aceitar so na vez (ou oferta aberta).
+create or replace function public.recusar_oferta(p_id uuid)
+returns setof public.corridas language plpgsql security definer set search_path=public as $$
+begin
+  if auth.uid() is null then raise exception 'precisa entrar'; end if;
+  update public.corridas set
+    oferta_tentados=array_append(coalesce(oferta_tentados,'{}'),auth.uid()),
+    oferta_motorista_id=null,oferta_expira_em=null,updated_at=now()
+  where id=p_id and status='procurando'
+    and (oferta_motorista_id=auth.uid() or oferta_aberta);
+  perform public.aplicar_oferta(p_id);
+  return query select * from public.corridas where id=p_id;
+end; $$;
+create or replace function public.aceitar_corrida(p_id uuid)
+returns setof public.corridas language plpgsql security definer set search_path=public as $$
+declare p public.perfis%rowtype; m public.mototaxistas%rowtype;
+begin
+  select * into p from public.perfis where id=auth.uid();
+  if not found or not p.aprovado or p.papel not in ('motoqueiro','admin') then
+    raise exception 'motorista nao aprovado'; end if;
+  if public.motorista_bloqueado(auth.uid()) then
+    raise exception 'comissao atrasada: bloqueado'; end if;
+  select * into m from public.mototaxistas where id=auth.uid()::text;
+  return query
+  update public.corridas set status='aceita',mototaxista=p.nome,
+    mototaxista_id=auth.uid(),moto_lat=m.lat,moto_lng=m.lng,
+    oferta_motorista_id=null,oferta_expira_em=null,updated_at=now()
+  where id=p_id and status='procurando'
+    and coalesce(tipo_veiculo,'moto')=coalesce(p.tipo_veiculo,'moto')
+    and (oferta_aberta or oferta_motorista_id=auth.uid() or oferta_motorista_id is null)
+  returning *;
+  if not found then raise exception 'fora da vez ou pedido ja aceito'; end if;
+end; $$;
+revoke all on function public.recusar_oferta(uuid) from public;
+revoke all on function public.aceitar_corrida(uuid) from public;
+grant execute on function public.recusar_oferta(uuid) to authenticated;
+grant execute on function public.aceitar_corrida(uuid) to authenticated;
