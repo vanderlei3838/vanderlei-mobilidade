@@ -1,0 +1,42 @@
+-- Parte 15: indicar e ganhar, meu codigo e meus cupons.
+create table if not exists public.indicacao_cupons(
+  id uuid primary key default gen_random_uuid(),
+  telefone text not null, codigo text not null unique,
+  valor numeric not null default 3, usado boolean not null default false,
+  corrida_origem uuid references public.corridas(id),
+  created_at timestamptz not null default now(),
+  unique(corrida_origem,telefone));
+alter table public.indicacao_cupons enable row level security;
+revoke all on public.indicacao_cupons from anon,authenticated;
+grant select on public.indicacao_cupons to authenticated;
+drop policy if exists "admin le indicacoes" on public.indicacao_cupons;
+create policy "admin le indicacoes" on public.indicacao_cupons
+  for select to authenticated using(public.is_admin());
+create or replace function public.meu_codigo_indicacao(p_nome text,p_telefone text)
+returns table(codigo text,cupons jsonb)
+language plpgsql security definer set search_path=public as $$
+declare v_cod text; v_tel text;
+begin
+  v_tel:=regexp_replace(coalesce(p_telefone,''),'\D','','g');
+  if length(v_tel)<10 then raise exception 'telefone invalido'; end if;
+  insert into public.clientes(nome,telefone) values(p_nome,p_telefone)
+  on conflict(telefone) do update set nome=excluded.nome;
+  select codigo_indicacao into v_cod from public.clientes
+  where regexp_replace(coalesce(telefone,''),'\D','','g')=v_tel;
+  if v_cod is null then
+    loop
+      v_cod:='VM'||upper(substr(md5(v_tel||random()::text),1,6));
+      exit when not exists(select 1 from public.clientes where codigo_indicacao=v_cod);
+    end loop;
+    update public.clientes set codigo_indicacao=v_cod
+    where regexp_replace(coalesce(telefone,''),'\D','','g')=v_tel;
+  end if;
+  return query select v_cod,coalesce((
+    select jsonb_agg(jsonb_build_object('codigo',ic.codigo,'valor',ic.valor,
+      'usado',(ic.usado or coalesce(cp.usos,0)>0)) order by ic.created_at desc)
+    from public.indicacao_cupons ic
+    left join public.cupons cp on cp.codigo=ic.codigo
+    where regexp_replace(ic.telefone,'\D','','g')=v_tel),'[]'::jsonb);
+end; $$;
+revoke all on function public.meu_codigo_indicacao(text,text) from public;
+grant execute on function public.meu_codigo_indicacao(text,text) to anon,authenticated;
