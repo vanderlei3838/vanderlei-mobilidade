@@ -1,0 +1,39 @@
+-- Parte 3: motorista mais perto (distancia e bloqueio por comissao).
+create or replace function public.distancia_km_sql(
+  la1 float8, lo1 float8, la2 float8, lo2 float8)
+returns float8 language sql immutable as $$
+  select 6371*2*asin(sqrt(
+    power(sin(radians(la2-la1)/2),2)+
+    cos(radians(la1))*cos(radians(la2))*
+    power(sin(radians(lo2-lo1)/2),2)));
+$$;
+create or replace function public.motorista_bloqueado(p_id uuid)
+returns boolean language sql stable security definer set search_path=public as $$
+  select exists(
+    select 1 from (
+      select (created_at at time zone 'America/Sao_Paulo')::date as dia,
+             sum(coalesce(preco,0)) as total
+      from public.corridas
+      where mototaxista_id=p_id and status='finalizada'
+        and (created_at at time zone 'America/Sao_Paulo')::date
+            < (now() at time zone 'America/Sao_Paulo')::date
+      group by 1) d
+    where d.total>0 and not exists(
+      select 1 from public.comissoes_pagas cp
+      where cp.mototaxista_id=p_id and cp.dia=d.dia));
+$$;
+create or replace function public.escolher_motorista(p_corrida uuid)
+returns uuid language sql stable security definer set search_path=public as $$
+  select p.id
+  from public.corridas c
+  join public.perfis p on p.aprovado=true and p.papel in ('motoqueiro','admin')
+    and coalesce(p.tipo_veiculo,'moto')=coalesce(c.tipo_veiculo,'moto')
+  join public.mototaxistas m on m.id=p.id::text and m.status='livre'
+    and m.lat is not null and m.lng is not null
+    and m.updated_at>now()-interval '3 minutes'
+  where c.id=p_corrida and c.origem_lat is not null
+    and not (p.id=any(coalesce(c.oferta_tentados,'{}')))
+    and not public.motorista_bloqueado(p.id)
+  order by public.distancia_km_sql(c.origem_lat,c.origem_lng,m.lat,m.lng)
+  limit 1;
+$$;
