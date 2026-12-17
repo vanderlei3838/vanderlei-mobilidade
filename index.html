@@ -989,16 +989,24 @@ function notifyUser(title, body, tag){
   try{ if(navigator.vibrate) navigator.vibrate([500,200,500,200,800]); }catch(e){}
   try{ beep(); }catch(e){}
   if(!("Notification" in window) || Notification.permission !== "granted") return;
+  var base = new URL(".", location.href).href;
   var opts = { body: body, tag: tag || "vanderlei", renotify: true, silent: false,
-               icon: "assets/icon-192.png", badge: "assets/icon-192.png",
+               icon: base + "assets/icon-512.png", badge: base + "assets/icon-192.png",
+               image: base + "assets/icon-512.png",
+               actions: [{ action: "abrir", title: "Abrir pedido" }],
+               requireInteraction: true,
+               vibrate: [500,200,500,200,500,200,500,200,800],
+               data: { url: base } };
+  var optsSimples = { body: body, tag: tag || "vanderlei", renotify: true, silent: false,
+               icon: base + "assets/icon-512.png", badge: base + "assets/icon-192.png",
                vibrate: [500,200,500,200,800] };
   try{
     if(swRegistration && swRegistration.showNotification){
       swRegistration.showNotification(title, opts).catch(function(){
-        try{ new Notification(title, opts); }catch(e){}
+        try{ new Notification(title, optsSimples); }catch(e){}
       });
     } else {
-      var n = new Notification(title, opts);
+      var n = new Notification(title, optsSimples);
       n.onclick = function(){ try{ window.focus(); }catch(e){} n.close(); };
     }
   }catch(e){}
@@ -2436,8 +2444,8 @@ function refreshRequests(){
         
         toast("Pedido novo chegando!");
         var nr = rows.filter(function(r){ return !state.knownReqIds[r.id]; })[0];
-        notifyUser("Pedido novo — Vanderlei Mobilidade",
-          (nr ? ((nr.servico || "Corrida") + " · " + (nr.origem || "") + " → " + (nr.destino || "") + " · " + money(nr.preco)) : "Abra o aplicativo para aceitar."),
+        notifyUser(nr && tipoDaCorrida(nr) === "carro" ? "🚗 Pedido de carro novo!" : "🏍️ Pedido novo — Vanderlei Mobilidade",
+          (nr ? ((nr.passageiro || "Cliente") + " · " + (nr.servico || "Corrida") + "\n" + (nr.origem || "") + " → " + (nr.destino || "") + "\n" + (nr.distancia_km != null ? Number(nr.distancia_km).toFixed(1).replace(".",",") + " km · " : "") + money(nr.preco) + (nr.pagamento ? " (" + nr.pagamento + ")" : "")) : "Abra o aplicativo para aceitar."),
           "vm-pedido");
       }
     }
