@@ -1,0 +1,81 @@
+-- Parte 10: validacao do pedido novo (usada na parte 11).
+create or replace function public.validar_pedido_novo(
+  p_passageiro text,p_telefone text,p_distancia numeric,
+  p_olat float8,p_olng float8,p_dlat float8,p_dlng float8,
+  p_agendada timestamptz,p_indicacao text,p_comercio uuid)
+returns text language plpgsql stable security definer set search_path=public as $$
+declare v_ind text;
+begin
+  if btrim(coalesce(p_passageiro,''))='' then raise exception 'nome obrigatorio'; end if;
+  if length(regexp_replace(coalesce(p_telefone,''),'\D','','g'))<10
+    then raise exception 'telefone invalido'; end if;
+  if p_distancia is null or p_distancia<=0 or p_olat is null or p_olng is null
+     or p_dlat is null or p_dlng is null
+    then raise exception 'preco nao calculado'; end if;
+  if p_agendada is not null and (p_agendada<now()+interval '5 minutes'
+     or p_agendada>now()+interval '31 days')
+    then raise exception 'horario invalido'; end if;
+  if p_comercio is not null and not (auth.uid()=p_comercio
+     and public.is_comercio_aprovado())
+    then raise exception 'comercio nao aprovado'; end if;
+  v_ind:=nullif(upper(btrim(coalesce(p_indicacao,''))),'');
+  if v_ind is not null and not exists(select 1 from public.clientes
+      where codigo_indicacao=v_ind
+        and regexp_replace(coalesce(telefone,''),'\D','','g')
+           <>regexp_replace(p_telefone,'\D','','g'))
+    then v_ind:=null; end if;
+  return v_ind;
+end; $$;
+revoke all on function public.validar_pedido_novo(text,text,numeric,float8,float8,float8,float8,timestamptz,text,uuid) from public;
+-- Parte 11: criar corrida/agendamento/comercio/indicacao.
+drop function if exists public.criar_corrida(text,text,text,text,text,float8,float8,float8,float8,numeric,text,text,text);
+create or replace function public.criar_corrida(
+p_passageiro text,p_telefone text,p_servico text,p_origem text,p_destino text,
+p_origem_lat float8,p_origem_lng float8,p_destino_lat float8,p_destino_lng float8,
+p_distancia_km numeric,p_pagamento text,p_cupom text default null,
+p_tipo_veiculo text default 'moto',p_agendada_para timestamptz default null,
+p_indicacao_codigo text default null,p_comercio_id uuid default null)
+returns setof public.corridas language plpgsql security definer set search_path=public as $$
+declare v_tipo text;v_cliente uuid;v_id uuid;pr record;v_ind text;
+begin
+v_ind:=public.validar_pedido_novo(p_passageiro,p_telefone,p_distancia_km,
+ p_origem_lat,p_origem_lng,p_destino_lat,p_destino_lng,p_agendada_para,
+ p_indicacao_codigo,p_comercio_id);
+v_tipo:=case when p_tipo_veiculo='carro' then 'carro' else 'moto' end;
+select * into pr from public.calcular_preco_corrida(v_tipo,p_distancia_km,p_cupom,p_telefone);
+insert into public.clientes(nome,telefone)values(p_passageiro,p_telefone)
+on conflict(telefone)do update set nome=excluded.nome returning id into v_cliente;
+insert into public.corridas(passageiro,telefone,servico,origem,destino,origem_lat,
+origem_lng,destino_lat,destino_lng,distancia_km,preco,pagamento,status,cliente_id,
+updated_at,cupom,desconto,tipo_veiculo,agendada_para,indicacao_codigo,comercio_id)
+values(p_passageiro,p_telefone,p_servico,p_origem,p_destino,p_origem_lat,p_origem_lng,
+p_destino_lat,p_destino_lng,p_distancia_km,pr.preco,p_pagamento,
+case when p_agendada_para is null then 'procurando' else 'agendada' end,
+v_cliente,now(),pr.codigo,pr.desconto,v_tipo,p_agendada_para,v_ind,p_comercio_id)
+returning id into v_id;
+if pr.codigo is not null then update public.cupons set usos=usos+1 where codigo=pr.codigo;end if;
+if p_agendada_para is null then perform public.aplicar_oferta(v_id);end if;
+return query select * from public.corridas where id=v_id;
+end;$$;
+revoke all on function public.criar_corrida(text,text,text,text,text,float8,float8,float8,float8,numeric,text,text,text,timestamptz,text,uuid)from public;
+grant execute on function public.criar_corrida(text,text,text,text,text,float8,float8,float8,float8,numeric,text,text,text,timestamptz,text,uuid)to anon,authenticated;
+-- Parte 11: cancelar agendamento e listar os meus.
+create or replace function public.cancelar_corrida(p_id uuid)
+returns setof public.corridas language plpgsql security definer set search_path=public as $$
+begin
+  update public.corridas set status='cancelada',updated_at=now()
+  where id=p_id and status in ('agendada','procurando','aceita','a_caminho','chegou');
+  return query select * from public.corridas where id=p_id;
+end; $$;
+create or replace function public.minhas_agendadas(p_telefone text)
+returns setof public.corridas language sql stable security definer set search_path=public as $$
+  select * from public.corridas
+  where status='agendada'
+    and regexp_replace(coalesce(telefone,''),'\D','','g')
+      =regexp_replace(coalesce(p_telefone,''),'\D','','g')
+  order by agendada_para asc limit 30;
+$$;
+revoke all on function public.cancelar_corrida(uuid) from public;
+revoke all on function public.minhas_agendadas(text) from public;
+grant execute on function public.cancelar_corrida(uuid) to anon,authenticated;
+grant execute on function public.minhas_agendadas(text) to anon,authenticated;
