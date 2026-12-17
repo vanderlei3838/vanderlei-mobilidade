@@ -917,6 +917,46 @@ function urlB64ToUint8(b64){
   for(var i=0;i<raw.length;i++) arr[i] = raw.charCodeAt(i);
   return arr;
 }
+var pushSyncPromise = null;
+var pushSyncLastAt = 0;
+function salvarPushSubscription(sub){
+  var j = sub.toJSON();
+  var row = { user_id: state.auth.user.id, endpoint: j.endpoint,
+              p256dh: j.keys && j.keys.p256dh, auth: j.keys && j.keys.auth,
+              tipo_veiculo: tipoVeiculo(state.perfil && state.perfil.tipo_veiculo),
+              updated_at: new Date().toISOString() };
+  return sb("push_subscriptions?on_conflict=endpoint", { method:"POST", body:row, prefer:"resolution=merge-duplicates,return=representation" });
+}
+function sincronizarPushSilencioso(){
+  /* Se a permissão e a subscription já existem, atualiza dono/tipo no servidor
+     ao entrar e ao ficar livre. Não pede permissão e não mostra erro: quem
+     nunca ativou continua usando o botão manual normalmente. */
+  if(!isApprovedDriver() || !("Notification" in window) ||
+     Notification.permission !== "granted" ||
+     !("serviceWorker" in navigator) || !("PushManager" in window)){
+    return Promise.resolve(false);
+  }
+  if(pushSyncPromise) return pushSyncPromise;
+  if(Date.now() - pushSyncLastAt < 30000) return Promise.resolve(true);
+  var regPromise = swRegistration ? Promise.resolve(swRegistration)
+                                  : navigator.serviceWorker.getRegistration();
+  pushSyncPromise = regPromise.then(function(reg){
+    if(!reg || !reg.pushManager) return false;
+    return reg.pushManager.getSubscription();
+  }).then(function(sub){
+    if(!sub) return false;
+    return salvarPushSubscription(sub).then(function(){
+      pushSyncLastAt = Date.now();
+      var h = $("pushHint");
+      if(h) h.textContent = "✅ Push ativado neste celular: pedido novo toca mesmo com o aplicativo fechado.";
+      return true;
+    });
+  }).catch(function(){ return false; }).then(function(ok){
+    pushSyncPromise = null;
+    return ok;
+  });
+  return pushSyncPromise;
+}
 function ativarPush(){
   var h = $("pushHint");
   if(!isApprovedDriver()){ toast("Entre na aba Motorista com sua conta aprovada para ativar."); if(h) h.textContent = "Primeiro entre na aba Motorista com sua conta aprovada, depois toque aqui de novo."; return; }
@@ -933,13 +973,9 @@ function ativarPush(){
         return reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:urlB64ToUint8(VAPID_PUBLIC) });
       });
     }).then(function(sub){
-      var j = sub.toJSON();
-      var row = { user_id: state.auth.user.id, endpoint: j.endpoint,
-                  p256dh: j.keys && j.keys.p256dh, auth: j.keys && j.keys.auth,
-                  tipo_veiculo: (state.perfil && state.perfil.tipo_veiculo) || "moto",
-                  updated_at: new Date().toISOString() };
-      return sb("push_subscriptions?on_conflict=endpoint", { method:"POST", body:row, prefer:"resolution=merge-duplicates,return=representation" });
+      return salvarPushSubscription(sub);
     }).then(function(){
+      pushSyncLastAt = Date.now();
       toast("Push ativado! Pedido novo toca mesmo com o app fechado.");
       if(h) h.textContent = "✅ Push ativado neste celular: pedido novo toca mesmo com o aplicativo fechado.";
       notifyUser("Vanderlei Mobilidade", "Notificação com app fechado ativada neste celular.", "vm-push-ok");
@@ -953,7 +989,7 @@ function notifyUser(title, body, tag){
   try{ if(navigator.vibrate) navigator.vibrate([500,200,500,200,800]); }catch(e){}
   try{ beep(); }catch(e){}
   if(!("Notification" in window) || Notification.permission !== "granted") return;
-  var opts = { body: body, tag: tag || "vanderlei", renotify: true,
+  var opts = { body: body, tag: tag || "vanderlei", renotify: true, silent: false,
                icon: "assets/icon-192.png", badge: "assets/icon-192.png",
                vibrate: [500,200,500,200,800] };
   try{
@@ -2339,6 +2375,10 @@ function setDriverStatus(st){
     pushDriverPosition(true).then(updateGpsIndicator);
     return;
   }
+  /* Grava LIVRE/OCUPADO no servidor já, antes de esperar o GPS responder.
+     O push usa esse status para decidir quem recebe com o app fechado. */
+  pushDriverPosition(true);
+  if(st === "livre") sincronizarPushSilencioso();
   $("dGpsHint").textContent = "Pegando seu GPS… permita a localização.";
   startWatch();
   requestWakeLock();
@@ -2478,6 +2518,7 @@ function setDriverStatusSilent(st){
     b.className = b.getAttribute("data-v") === st ? "on-" + st : "";
   });
   pushDriverPosition(true);
+  if(st === "livre") sincronizarPushSilencioso();
 }
 var DRIVER_FLOW = {
   aceita:     ["Corrida aceita", "Toque quando sair para buscar o cliente.", "Estou a caminho", "a_caminho"],
@@ -3135,6 +3176,7 @@ function afterAuthChange(){
     renderAuthUI();
     if(isApprovedDriver()){
       state.driverId = state.auth.user.id; refreshEarnings();
+      sincronizarPushSilencioso();
       restoreDriverRide().then(function(){
         if(!state.driverRide){
           var salvo = lsGet("vm_driver_status");
