@@ -295,7 +295,7 @@
     </div>
     <div>
       <h1>Vanderlei Mobilidade</h1>
-      <p>Moto táxi e entregas em Avaré — precisou, chamou, chegou!</p>
+      <p>Moto táxi, carro e entregas em Avaré — precisou, chamou, chegou!</p>
     </div>
     <div class="conn" id="conn"><span class="dot"></span><span id="connTxt">ligando…</span></div>
   </div>
@@ -305,7 +305,7 @@
 
   <nav class="modes" aria-label="Modo do aplicativo">
     <button type="button" id="modePass" class="active">Passageiro</button>
-    <button type="button" id="modeDriver">Mototaxista</button>
+    <button type="button" id="modeDriver">Motorista</button>
     <button type="button" id="modeAdmin">Administrador</button>
   </nav>
 
@@ -332,12 +332,12 @@
       <img src="assets/avare-map.png" alt="Mapa de Avaré, São Paulo" width="900" height="620">
       <div class="pin me hidden" id="pinMe"><span class="tag">Você</span><div class="stem"></div><div class="dotp"></div></div>
       <div class="pin dest hidden" id="pinDest"><span class="tag">Destino</span><div class="stem"></div><div class="dotp"></div></div>
-      <div class="pin moto hidden" id="pinMoto"><span class="tag">Mototaxista</span><div class="stem"></div><div class="dotp"></div></div>
+      <div class="pin moto hidden" id="pinMoto"><span class="tag">Motorista</span><div class="stem"></div><div class="dotp"></div></div>
     </div>
     <div class="maplegend">
       <span><i style="background:#1668dc"></i>Você</span>
       <span><i style="background:#d92d20"></i>Destino</span>
-      <span><i style="background:#ffc400"></i>Mototaxista ao vivo</span>
+      <span><i style="background:#ffc400"></i>Motorista ao vivo</span>
     </div>
     <div class="mapcredit"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></div>
   </section>
@@ -345,14 +345,19 @@
   <!-- ============ PASSAGEIRO ============ -->
   <main id="panelPass">
     <section class="card" id="passForm">
-      <h2>Pedir moto táxi ou entrega</h2>
-      <p class="sub">Preencha rapidinho. O mototaxista recebe na hora, no celular dele.</p>
+      <h2>Pedir moto, carro ou entrega</h2>
+      <p class="sub">Preencha rapidinho. O motorista recebe na hora, no celular dele.</p>
+      <label class="flabel">Você quer moto ou carro?</label>
+      <div class="chips" id="pVeiculo">
+        <button type="button" class="chip active" data-v="moto">🏍️ Moto</button>
+        <button type="button" class="chip" data-v="carro">🚗 Carro</button>
+      </div>
 
       <button type="button" class="btn btn-gps" id="btnGps">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
         Permitir minha localização
       </button>
-      <div class="hint" id="gpsHint">Toque no botão azul e permita o GPS. Assim a moto chega no lugar certinho.</div>
+      <div class="hint" id="gpsHint">Toque no botão azul e permita o GPS. Assim o motorista chega no lugar certinho.</div>
 
       <label class="flabel" for="pNome">Seu nome</label>
       <input type="text" id="pNome" placeholder="Ex.: Maria" autocomplete="name">
@@ -449,7 +454,7 @@
       <div class="drivercard hidden" id="trackDriver"></div>
       <div class="rideinfo" id="trackInfo"></div>
       <div class="ratebox hidden" id="rateBox">
-        <h3>Avalie o motoqueiro</h3>
+        <h3>Avalie o motorista</h3>
         <p class="sub" id="rateSub">Como foi sua corrida?</p>
         <div class="ratebtns" id="rateBtns" aria-label="Avaliação de 1 a 5 estrelas">
           <button type="button" data-star="1" aria-label="1 estrela">★</button><button type="button" data-star="2" aria-label="2 estrelas">★</button><button type="button" data-star="3" aria-label="3 estrelas">★</button><button type="button" data-star="4" aria-label="4 estrelas">★</button><button type="button" data-star="5" aria-label="5 estrelas">★</button>
@@ -480,8 +485,8 @@
   <!-- ============ MOTOTAXISTA ============ -->
   <main id="panelDriver" class="hidden">
     <section class="card" id="driverAuth">
-      <h2>Área do mototaxista</h2>
-      <p class="sub">Entre com e-mail e senha. Quem ainda não tem cadastro faz o cadastro e aguarda o administrador aprovar.</p>
+      <h2>Área do motorista</h2>
+      <p class="sub">Moto ou carro: entre com e-mail e senha. Quem ainda não tem cadastro faz o cadastro e aguarda o administrador aprovar.</p>
       <div class="chips" id="dAuthTabs">
         <button type="button" class="chip active" data-v="login">Já tenho conta</button>
         <button type="button" class="chip" data-v="cadastro">Quero me cadastrar</button>
@@ -501,14 +506,19 @@
         <input type="text" id="dCadNome" placeholder="Ex.: João Silva" autocomplete="name">
         <label class="flabel" for="dCadTel">WhatsApp (com DDD)</label>
         <input type="tel" id="dCadTel" placeholder="(14) 99999-9999" autocomplete="tel" inputmode="tel">
-        <label class="flabel" for="dCadPlaca">Placa da moto</label>
+        <label class="flabel">Você trabalha de moto ou de carro?</label>
+        <div class="chips" id="dCadTipo">
+          <button type="button" class="chip active" data-v="moto">🏍️ Moto</button>
+          <button type="button" class="chip" data-v="carro">🚗 Carro</button>
+        </div>
+        <label class="flabel" for="dCadPlaca" id="dCadPlacaLabel">Placa da moto</label>
         <input type="text" id="dCadPlaca" placeholder="Ex.: ABC-1234" autocomplete="off">
-        <label class="flabel" for="dCadMoto">Modelo da moto</label>
+        <label class="flabel" for="dCadMoto" id="dCadMotoLabel">Modelo da moto</label>
         <input type="text" id="dCadMoto" placeholder="Ex.: Honda CG 160 vermelha" autocomplete="off">
         <label class="flabel" for="dCadFoto">Sua foto (o cliente vê quem está chegando)</label>
         <input type="file" id="dCadFoto" accept="image/*">
         <div class="photoprev hidden" id="dCadFotoPrev"></div>
-        <label class="flabel" for="dCadFotoMoto">Foto da sua moto</label>
+        <label class="flabel" for="dCadFotoMoto" id="dCadFotoMotoLabel">Foto da sua moto</label>
         <input type="file" id="dCadFotoMoto" accept="image/*">
         <div class="photoprev hidden" id="dCadFotoMotoPrev"></div>
         <div class="hint">As fotos são reduzidas automaticamente no celular antes de enviar.</div>
@@ -518,7 +528,7 @@
         <input type="password" id="dCadSenha" placeholder="Crie uma senha" autocomplete="new-password">
         <div style="height:14px"></div>
         <button type="button" class="btn btn-go" id="btnDriverSignup">Enviar cadastro</button>
-        <div class="hint">Depois de enviar, seu cadastro fica <b>pendente</b> até o administrador aprovar. Só motoqueiro aprovado recebe pedidos.</div>
+        <div class="hint">Depois de enviar, seu cadastro fica <b>pendente</b> até o administrador aprovar. Só motorista aprovado recebe pedidos, e só do tipo do veículo dele (moto recebe pedido de moto, carro recebe pedido de carro).</div>
       </div>
       <div class="hint" id="dAuthMsg"></div>
     </section>
@@ -533,10 +543,10 @@
 
     <div id="driverMain" class="hidden">
     <section class="card">
-      <h2>Área do mototaxista</h2>
+      <h2>Área do motorista</h2>
       <p class="sub">Fique <b>livre</b> para receber pedidos com som e vibração, igual no Uni.</p>
 
-      <label class="flabel" for="dNome">Mototaxista logado</label>
+      <label class="flabel" for="dNome">Motorista logado</label>
       <input type="text" id="dNome" placeholder="Ex.: Vanderlei" autocomplete="name" readonly>
       <div class="hint" id="dPerfilInfo"></div>
       <div class="hint" id="driverStars" style="font-size:16px;font-weight:800;color:#7a5200"></div>
@@ -544,12 +554,12 @@
       <label class="flabel" for="dFoto">Minha foto</label>
       <input type="file" id="dFoto" accept="image/*">
       <div class="photoprev hidden" id="dFotoPrev"></div>
-      <label class="flabel" for="dFotoMoto">Foto da minha moto</label>
+      <label class="flabel" for="dFotoMoto">Foto do meu veículo</label>
       <input type="file" id="dFotoMoto" accept="image/*">
       <div class="photoprev hidden" id="dFotoMotoPrev"></div>
       <div style="height:10px"></div>
       <button type="button" class="btn btn-green" id="btnSavePhotos">Salvar minhas fotos</button>
-      <div class="hint" id="photoHint">Sua foto e a da moto aparecem para o cliente quando você aceitar a corrida.</div>
+      <div class="hint" id="photoHint">Sua foto e a do veículo aparecem para o cliente quando você aceitar a corrida.</div>
       <div class="btn-row" style="margin-top:12px">
         <button type="button" class="btn btn-emergency" data-emergency>🚨 Emergência</button>
         <a class="btn btn-danger" href="tel:190">Ligar 190</a>
@@ -581,7 +591,7 @@
         <div class="pd" id="driverPayDetail">Comissão de hoje acumulada até agora. Atualiza a cada corrida finalizada.</div>
       </div>
       <div class="hint" id="driverCommission" style="font-size:15px;font-weight:700;color:#0a5c34">Hoje você fez 0 corridas, total R$ 0,00, comissão de 10% a pagar: R$ 0,00</div>
-      <div class="warnbox" id="driverCommissionRule"><b>Regra da comissão:</b> a comissão do dia vence às <b>18h</b>. Se não pagar no dia, multa de <b>R$ 10 por dia de atraso</b> e o motoqueiro fica <b>bloqueado de receber novas corridas</b> até acertar.</div>
+      <div class="warnbox" id="driverCommissionRule"><b>Regra da comissão:</b> a comissão do dia vence às <b>18h</b>. Se não pagar no dia, multa de <b>R$ 10 por dia de atraso</b> e o motorista fica <b>bloqueado de receber novas corridas</b> até acertar.</div>
       <div class="dangerbox hidden" id="driverDebtBox"></div>
     </section>
 
@@ -656,7 +666,7 @@
       <nav class="subtabs" id="adminTabs" aria-label="Seções do painel">
         <button type="button" data-tab="resumo" class="active">Resumo</button>
         <button type="button" data-tab="corridas">Corridas</button>
-        <button type="button" data-tab="motoqueiros">Motoqueiros</button>
+        <button type="button" data-tab="motoqueiros">Motoristas</button>
         <button type="button" data-tab="clientes">Clientes</button>
         <button type="button" data-tab="ajustes">Ajustes</button>
       </nav>
@@ -666,12 +676,12 @@
           <div class="stat"><div class="sl">Ganhos de hoje</div><div class="sv" id="stHoje">R$ 0,00</div></div>
           <div class="stat"><div class="sl">Ganhos do mês</div><div class="sv" id="stMes">R$ 0,00</div></div>
           <div class="stat light"><div class="sl">Corridas hoje</div><div class="sv" id="stCorridasHoje">0</div></div>
-          <div class="stat light"><div class="sl">Motoqueiros online</div><div class="sv" id="stOnline">0</div></div>
+          <div class="stat light"><div class="sl">Motoristas online</div><div class="sv" id="stOnline">0</div></div>
           <div class="stat light"><div class="sl">Aguardando aprovação</div><div class="sv" id="stPendentes">0</div></div>
           <div class="stat light"><div class="sl">Clientes cadastrados</div><div class="sv" id="stClientes">0</div></div>
         </div>
         <section class="card">
-          <h2>Comissão dos motoqueiros (10%)</h2>
+          <h2>Comissão dos motoristas (10%)</h2>
           <p class="sub">Calculado automaticamente das corridas finalizadas. Às <b>18h</b> o aplicativo lembra de cobrar; toque em <b>Cobrar no WhatsApp</b> e a mensagem já vai pronta para cada motoqueiro.</p>
           <div class="warnbox" id="commissionRuleText"><b>Regra:</b> a comissão do dia vence às <b>18h</b>. Se não pagar no dia, multa de <b>R$ 10 por dia de atraso</b> e o motoqueiro fica <b>bloqueado de receber novas corridas</b> até acertar.</div>
           <div class="chips" id="commissionPeriod">
@@ -708,8 +718,8 @@
 
       <section id="adminTab-motoqueiros" class="hidden">
         <section class="card">
-          <h2>Motoqueiros cadastrados</h2>
-          <p class="sub">Aprove para o motoqueiro poder receber pedidos. Bloquear tira o acesso na hora.</p>
+          <h2>Motoristas cadastrados (moto e carro)</h2>
+          <p class="sub">Aprove para o motorista poder receber pedidos do tipo do veículo dele. Bloquear tira o acesso na hora.</p>
           <div id="adminDrivers"><div class="empty">Carregando…</div></div>
         </section>
       </section>
@@ -724,12 +734,17 @@
 
       <section id="adminTab-ajustes" class="hidden">
         <section class="card">
-          <h2>Tabela de preços</h2>
+          <h2>Tabela de preços — 🏍️ Moto</h2>
           <p class="sub">Vale para os próximos pedidos de todos os clientes.</p>
           <label class="flabel" for="cfgBase">Preço base (R$)</label>
           <input type="number" id="cfgBase" step="0.50" min="0" inputmode="decimal">
           <label class="flabel" for="cfgKm">Preço por km (R$)</label>
           <input type="number" id="cfgKm" step="0.10" min="0" inputmode="decimal">
+          <h3 style="margin-top:18px">🚗 Carro</h3>
+          <label class="flabel" for="cfgCarroBase">Preço base do carro (R$)</label>
+          <input type="number" id="cfgCarroBase" step="0.50" min="0" inputmode="decimal">
+          <label class="flabel" for="cfgCarroKm">Preço por km do carro (R$)</label>
+          <input type="number" id="cfgCarroKm" step="0.10" min="0" inputmode="decimal">
           <div style="height:14px"></div>
           <button type="button" class="btn btn-green" id="btnSavePrices">Salvar preços</button>
           <div class="hint" id="cfgHint"></div>
@@ -762,7 +777,7 @@
           <div style="height:10px"></div>
           <button type="button" class="btn btn-go" id="btnShowSqlRastreio">Correção do rastreio ao vivo (SQL)</button>
           <div style="height:10px"></div>
-          <button type="button" class="btn btn-go" id="btnShowSqlNovidades">Foto, estrelas, pico e cupom (SQL)</button>
+          <button type="button" class="btn btn-go" id="btnShowSqlNovidades">Foto, estrelas, pico, cupom e carros (SQL)</button>
           <div style="height:10px"></div>
           <button type="button" class="btn btn-danger" id="btnAdminLogout2">Sair da conta</button>
         </section>
@@ -795,8 +810,8 @@
       <button type="button" class="btn btn-go" id="btnCopySqlComissao">Copiar SQL da comissão e multa</button>
       <div style="height:12px"></div>
       <textarea class="sql" id="sqlComissaoText" readonly aria-label="SQL da comissão, multa e bloqueio"></textarea>
-      <div class="warnbox" id="sqlNovidadesBox"><b>Foto do motoqueiro, estrelas, horário de pico e cupom:</b> copie o SQL aqui de baixo e rode uma vez no SQL Editor do Supabase (Run, tem que dar Success). Ele cria as colunas de foto/avaliação/cupom, a tabela de cupons (já com o BEMVINDO3 de R$ 3 na primeira corrida) e as regras de pico no preço. Sem rodar, o aplicativo continua funcionando, mas foto/avaliação/cupom novos não ficam salvos para todo mundo. Não apaga nada e pode rodar de novo.</div>
-      <button type="button" class="btn btn-go" id="btnCopySqlNovidades">Copiar SQL de foto, estrelas, pico e cupom</button>
+      <div class="warnbox" id="sqlNovidadesBox"><b>Foto do motorista, estrelas, horário de pico, cupom e carros:</b> copie o SQL aqui de baixo e rode uma vez no SQL Editor do Supabase (Run, tem que dar Success). Ele cria as colunas de foto/avaliação/cupom, a tabela de cupons (já com o BEMVINDO3 de R$ 3 na primeira corrida) e as regras de pico no preço. Sem rodar, o aplicativo continua funcionando, mas foto/avaliação/cupom novos não ficam salvos para todo mundo. Não apaga nada e pode rodar de novo.</div>
+      <button type="button" class="btn btn-go" id="btnCopySqlNovidades">Copiar SQL de foto, estrelas, pico, cupom e carros</button>
       <div style="height:12px"></div>
       <textarea class="sql" id="sqlNovidadesText" readonly aria-label="SQL de foto, estrelas, horário de pico e cupom"></textarea>
     </section>
@@ -818,7 +833,16 @@ var SB_KEY = "sb_publishable_V661I0EwzQBClYjP2W0hFw_ajPCGdop";
 var WA_NUM = "5514991079747";
 var APP_URL = "https://vanderlei3838.github.io/vanderlei-mobilidade/"; /* destino do link de confirmação de e-mail (sem isso o Supabase usa o Site URL, que estava localhost) */
 var AVARE = { lat: -23.09902, lng: -48.92336 };
-var PRECO_BASE = 7, PRECO_KM = 2; /* editável pelo administrador em Ajustes */
+var PRECO_BASE = 7, PRECO_KM = 2; /* moto, editável pelo administrador em Ajustes */
+var PRECO_CARRO_BASE = 10, PRECO_CARRO_KM = 2.5; /* carro, editável em Ajustes */
+function tipoVeiculo(v){ return String(v || "").toLowerCase() === "carro" ? "carro" : "moto"; }
+function veiculoLabel(v){ return tipoVeiculo(v) === "carro" ? "Carro" : "Moto"; }
+function veiculoIcone(v){ return tipoVeiculo(v) === "carro" ? "🚗" : "🏍️"; }
+function tipoDaCorrida(c){
+  if(c && c.tipo_veiculo) return tipoVeiculo(c.tipo_veiculo);
+  return /^carro\b/i.test(String((c && c.servico) || "")) ? "carro" : "moto";
+}
+function motoristaLabel(v){ return tipoVeiculo(v) === "carro" ? "Motorista" : "Mototaxista"; }
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -990,6 +1014,7 @@ var state = {
   origem: null,        // {lat,lng,texto}
   destino: null,       // {lat,lng,texto}
   servico: "Moto táxi",
+  tipoVeiculo: "moto", /* passageiro: moto ou carro */
   pagamento: "Pix",
   distanciaKm: null,
   preco: null,
@@ -1049,8 +1074,14 @@ function couponDiscount(cupom, preco){
   var d = cupom.tipo === "pct" ? preco * Number(cupom.valor || 0) / 100 : Number(cupom.valor || 0);
   return Math.max(0, Math.min(preco, Math.round(d * 2) / 2));
 }
+function precosDoTipo(tipo){
+  return tipoVeiculo(tipo) === "carro"
+    ? { base:PRECO_CARRO_BASE, km:PRECO_CARRO_KM }
+    : { base:PRECO_BASE, km:PRECO_KM };
+}
 function calcPreco(km){
-  var bruto = PRECO_BASE + PRECO_KM * km;
+  var pr = precosDoTipo(state.tipoVeiculo);
+  var bruto = pr.base + pr.km * km;
   var pico = isPeakNow();
   var comPico = pico ? bruto * (1 + Number(PICO.pct) / 100) : bruto;
   comPico = Math.round(comPico * 2) / 2;
@@ -1571,12 +1602,12 @@ function precoKey(){
   if(!state.origem || !state.destino || state.preco == null) return null;
   return [state.origem.lat.toFixed(5), state.origem.lng.toFixed(5),
           state.destino.lat.toFixed(5), state.destino.lng.toFixed(5),
-          state.preco, state.cupom ? state.cupom.codigo : ""].join("|");
+          state.preco, state.tipoVeiculo, state.cupom ? state.cupom.codigo : ""].join("|");
 }
 function refreshChamarLabel(){
   var btn = $("btnChamar"); if(!btn || btn.disabled) return;
   btn.textContent = (state.preco != null && !$("priceBox").classList.contains("hidden"))
-    ? "Chamar mototaxista — " + money(state.preco)
+    ? "Chamar " + (state.tipoVeiculo === "carro" ? "carro" : "mototaxista") + " — " + money(state.preco)
     : "Ver preço e chamar";
 }
 function updatePrice(){
@@ -1598,7 +1629,9 @@ function updatePrice(){
     var calc = calcPreco(km);
     state.preco = calc.final;
     $("priceVal").textContent = money(state.preco);
-    var detalhe = state.distanciaKm.toFixed(1).replace(".",",") + " km pelas ruas<br>" + money(PRECO_BASE) + " + " + money(PRECO_KM) + "/km";
+    var prTipo = precosDoTipo(state.tipoVeiculo);
+    var detalhe = veiculoIcone(state.tipoVeiculo) + " " + veiculoLabel(state.tipoVeiculo) + " · " +
+      state.distanciaKm.toFixed(1).replace(".",",") + " km pelas ruas<br>" + money(prTipo.base) + " + " + money(prTipo.km) + "/km";
     if(calc.pico) detalhe += "<br>Horário de pico +" + String(PICO.pct).replace(".", ",") + "%: " + money(calc.comPico);
     if(calc.desconto > 0) detalhe += '<br><span class="couponok">Cupom ' + esc(state.cupom.codigo) + ": -" + money(calc.desconto) + "</span>";
     $("priceDist").innerHTML = detalhe;
@@ -1640,6 +1673,20 @@ function chipGroup(id, cb){
   });
 }
 chipGroup("pServico", function(v){ state.servico = v; });
+chipGroup("pVeiculo", function(v){
+  state.tipoVeiculo = tipoVeiculo(v);
+  state.precoConfirmadoKey = null; $("confirmBox").classList.add("hidden");
+  updatePrice();
+});
+var cadastroTipo = "moto";
+chipGroup("dCadTipo", function(v){
+  cadastroTipo = tipoVeiculo(v);
+  var carro = cadastroTipo === "carro";
+  $("dCadPlacaLabel").textContent = carro ? "Placa do carro" : "Placa da moto";
+  $("dCadMotoLabel").textContent = carro ? "Modelo do carro" : "Modelo da moto";
+  $("dCadMoto").placeholder = carro ? "Ex.: Fiat Uno branco" : "Ex.: Honda CG 160 vermelha";
+  $("dCadFotoMotoLabel").textContent = carro ? "Foto do seu carro" : "Foto da sua moto";
+});
 chipGroup("pPag", function(v){ state.pagamento = v; });
 var cupomTimer = null;
 $("pCupom").addEventListener("input", function(){
@@ -1757,7 +1804,7 @@ $("btnChamar").addEventListener("click", function(){
     var jaConfirmou = !!keyConfirmadoAntes && keyConfirmadoAntes === precoKey();
     if(!jaViuPreco && !jaConfirmou){
       btn.disabled = false; refreshChamarLabel();
-      $("confirmTxt").textContent = "Corrida de " +
+      $("confirmTxt").textContent = "Corrida de " + veiculoLabel(state.tipoVeiculo).toLowerCase() + " de " +
         state.distanciaKm.toFixed(1).replace(".", ",") + " km até " +
         (state.destino.texto || destinoTxt) + ": " + money(state.preco) +
         ". Confirmar e chamar?";
@@ -1775,7 +1822,10 @@ $("btnChamar").addEventListener("click", function(){
     var row = {
       passageiro: nome,
       telefone: tel,
-      servico: state.servico,
+      servico: state.tipoVeiculo === "carro"
+        ? (state.servico === "Moto táxi" ? "Carro" : "Carro · " + state.servico)
+        : state.servico,
+      tipo_veiculo: state.tipoVeiculo,
       origem: origemTxt || (state.origem && state.origem.texto) || "Minha localização (GPS)",
       destino: (state.destino && state.destino.texto) || destinoTxt,
       origem_lat: state.origem ? state.origem.lat : null,
@@ -1800,7 +1850,7 @@ $("btnChamar").addEventListener("click", function(){
     askNotifications();
     startWatch(); syncWakeLock(); saveAppState();
     showTracking();
-    toast("Pedido enviado! Procurando mototaxista…");
+    toast("Pedido enviado! Procurando " + (state.tipoVeiculo === "carro" ? "motorista de carro" : "mototaxista") + "…");
     if(navigator.vibrate) navigator.vibrate(120);
   }).catch(function(e){
     toast(rpcMissing(e)
@@ -1823,15 +1873,19 @@ $("btnCancelarConfirmar").addEventListener("click", function(){
 });
 
 /* ================= passageiro: acompanhamento ================= */
-var STATUS_TXT = {
-  procurando: ["Procurando mototaxista…", "Seu pedido já chegou. Aguarde um instante."],
-  aceita:     ["Mototaxista aceitou!", "Ele já está se preparando para sair."],
-  a_caminho:  ["Mototaxista a caminho", "Veja a moto se aproximando no mapa."],
-  chegou:     ["O mototaxista chegou!", "Saia para encontrar ele no local combinado."],
-  em_corrida: ["Em corrida", "Boa viagem! Pagamento no fim: "],
-  finalizada: ["Corrida finalizada", "Obrigado por usar a Vanderlei Mobilidade!"],
-  cancelada:  ["Pedido cancelado", "Se precisar, faça um novo pedido ou chame no WhatsApp."]
-};
+function statusTxt(c){
+  var quem = motoristaLabel(tipoDaCorrida(c));
+  var veic = tipoDaCorrida(c) === "carro" ? "o carro" : "a moto";
+  return {
+    procurando: ["Procurando " + quem.toLowerCase() + "…", "Seu pedido já chegou. Aguarde um instante."],
+    aceita:     [quem + " aceitou!", "Ele já está se preparando para sair."],
+    a_caminho:  [quem + " a caminho", "Veja " + veic + " se aproximando no mapa."],
+    chegou:     ["O " + quem.toLowerCase() + " chegou!", "Saia para encontrar ele no local combinado."],
+    em_corrida: ["Em corrida", "Boa viagem! Pagamento no fim: "],
+    finalizada: ["Corrida finalizada", "Obrigado por usar a Vanderlei Mobilidade!"],
+    cancelada:  ["Pedido cancelado", "Se precisar, faça um novo pedido ou chame no WhatsApp."]
+  }[c && c.status] || [c && c.status, ""];
+}
 var STEP_ORDER = ["procurando","aceita","a_caminho","chegou","em_corrida","finalizada"];
 function fmtDistKm(km){
   if(km < 0.15) return "bem pertinho";
@@ -1847,11 +1901,11 @@ function renderTrackLive(){
   var c = state.corrida, box = $("trackLive");
   if(!c || ["finalizada","cancelada"].indexOf(c.status) >= 0){ box.classList.add("hidden"); return; }
   box.classList.remove("hidden");
-  var nome = c.mototaxista ? esc(c.mototaxista) : "Mototaxista";
+  var nome = c.mototaxista ? esc(c.mototaxista) : motoristaLabel(tipoDaCorrida(c));
   if(c.status === "procurando"){
     box.className = "livebox";
-    box.innerHTML = '<div class="lt">Procurando mototaxista…</div>' +
-      '<div class="lm">Assim que ele aceitar, você vê a moto vindo aqui, com distância e tempo estimado. Atualiza sozinho.</div>';
+    box.innerHTML = '<div class="lt">Procurando ' + motoristaLabel(tipoDaCorrida(c)).toLowerCase() + '…</div>' +
+      '<div class="lm">Assim que ele aceitar, você vê ele vindo aqui, com distância e tempo estimado. Atualiza sozinho.</div>';
     return;
   }
   if(c.moto_lat == null || c.moto_lng == null){
@@ -1901,7 +1955,7 @@ function showTracking(){
 function renderTracking(){
   var c = state.corrida; if(!c) return;
   recordHistory(c);
-  var t = STATUS_TXT[c.status] || [c.status, ""];
+  var t = statusTxt(c);
   var active = ["procurando","aceita","a_caminho","chegou"].indexOf(c.status) >= 0;
   $("trackTitle").innerHTML = (active ? '<span class="pulse"></span>' : "") + esc(t[0]);
   $("trackMsg").textContent = t[1] + (c.status === "em_corrida" ? (c.pagamento || "") + " " + money(c.preco) + "." : "");
@@ -1910,7 +1964,8 @@ function renderTracking(){
     el.className = c.status === "cancelada" ? "" : (i < idx ? "done" : (i === idx ? "now" : ""));
   });
   var rows = "";
-  if(c.mototaxista) rows += "<div><span>Mototaxista</span><b>" + esc(c.mototaxista) + "</b></div>";
+  rows += "<div><span>Veículo</span><b>" + veiculoIcone(tipoDaCorrida(c)) + " " + veiculoLabel(tipoDaCorrida(c)) + "</b></div>";
+  if(c.mototaxista) rows += "<div><span>" + motoristaLabel(tipoDaCorrida(c)) + "</span><b>" + esc(c.mototaxista) + "</b></div>";
   rows += "<div><span>Serviço</span><b>" + esc(c.servico || "") + "</b></div>";
   rows += "<div><span>De</span><b>" + esc(c.origem || "") + "</b></div>";
   rows += "<div><span>Para</span><b>" + esc(c.destino || "") + "</b></div>";
@@ -1941,11 +1996,13 @@ function renderTrackDriver(){
     d = d || {};
     var foto = safePhoto(d.foto_url), fotoMoto = safePhoto(d.foto_moto_url);
     box.innerHTML =
-      (foto ? '<img class="face" src="' + foto + '" alt="Foto do motoqueiro">' : "") +
+      (foto ? '<img class="face" src="' + foto + '" alt="Foto do motorista">' : "") +
       '<div style="flex:1;min-width:150px"><div class="dn">' + esc(d.nome || c.mototaxista) + '</div>' +
-      '<div class="di">' + esc([d.moto, d.placa ? "Placa " + d.placa : ""].filter(Boolean).join(" · ") || "Seu motoqueiro está a caminho") + '</div>' +
+      '<div class="di">' + veiculoIcone(d.tipo_veiculo || tipoDaCorrida(c)) + " " +
+      esc([d.moto, d.placa ? "Placa " + d.placa : ""].filter(Boolean).join(" · ") ||
+          ("Seu " + motoristaLabel(d.tipo_veiculo || tipoDaCorrida(c)).toLowerCase() + " está a caminho")) + '</div>' +
       '<div class="di">' + starsHtml(d.media, d.total_avaliacoes) + '</div></div>' +
-      (fotoMoto ? '<img class="bike" src="' + fotoMoto + '" alt="Foto da moto">' : "");
+      (fotoMoto ? '<img class="bike" src="' + fotoMoto + '" alt="Foto do veículo">' : "");
     box.classList.remove("hidden");
   }
   if(info){ draw(info); return; }
@@ -1968,7 +2025,7 @@ function renderRateBox(){
   var c = state.corrida, box = $("rateBox");
   var show = c && c.status === "finalizada" && !alreadyRated(c);
   box.classList.toggle("hidden", !show);
-  if(show) $("rateSub").textContent = "Como foi sua corrida com " + (c.mototaxista || "o motoqueiro") + "?";
+  if(show) $("rateSub").textContent = "Como foi sua corrida com " + (c.mototaxista || "o motorista") + "?";
 }
 $("rateBtns").addEventListener("click", function(e){
   var b = e.target.closest("[data-star]"); if(!b) return;
@@ -2005,13 +2062,14 @@ function refreshCorrida(){
       state.corrida = rows[0];
       renderTracking();
       if(before !== rows[0].status){
-        var t = STATUS_TXT[rows[0].status];
+        var t = statusTxt(rows[0]);
         if(t) toast(t[0]);
         if(navigator.vibrate) navigator.vibrate([160,80,160]);
-        var quem = rows[0].mototaxista || "Mototaxista";
-        if(rows[0].status === "aceita") notifyUser("Mototaxista aceitou!", quem + " aceitou seu pedido e já vai sair. Abra o aplicativo para ver ele no mapa.", "vm-aceita");
-        else if(rows[0].status === "a_caminho") notifyUser("Mototaxista a caminho", quem + " está indo até você. Veja no mapa.", "vm-caminho");
-        else if(rows[0].status === "chegou") notifyUser("O mototaxista chegou!", quem + " está no local combinado. Saia para encontrar ele.", "vm-chegou");
+        var quem = rows[0].mototaxista || motoristaLabel(tipoDaCorrida(rows[0]));
+        var quemLabel = motoristaLabel(tipoDaCorrida(rows[0]));
+        if(rows[0].status === "aceita") notifyUser(quemLabel + " aceitou!", quem + " aceitou seu pedido e já vai sair. Abra o aplicativo para ver ele no mapa.", "vm-aceita");
+        else if(rows[0].status === "a_caminho") notifyUser(quemLabel + " a caminho", quem + " está indo até você. Veja no mapa.", "vm-caminho");
+        else if(rows[0].status === "chegou") notifyUser("O " + quemLabel.toLowerCase() + " chegou!", quem + " está no local combinado. Saia para encontrar ele.", "vm-chegou");
         else if(rows[0].status === "finalizada") notifyUser("Corrida finalizada", "Obrigado por usar a Vanderlei Mobilidade!", "vm-fim");
         else if(rows[0].status === "cancelada") notifyUser("Pedido cancelado", "Se precisar, faça um novo pedido ou chame no WhatsApp (14) 99107-9747.", "vm-cancelada");
         syncWakeLock(); saveAppState();
@@ -2039,6 +2097,15 @@ $("btnNovoPedido").addEventListener("click", function(){
 
 /* ================= mototaxista ================= */
 function driverName(){ return $("dNome").value.trim(); }
+function driverTipo(){
+  if(state.perfil && state.perfil.tipo_veiculo) return tipoVeiculo(state.perfil.tipo_veiculo);
+  var meta = (state.auth && state.auth.user && state.auth.user.user_metadata) || {};
+  return tipoVeiculo(meta.tipo_veiculo);
+}
+function podeVerCorrida(r){
+  if(state.perfil && state.perfil.papel === "admin") return true; /* Claudio vê moto e carro */
+  return tipoDaCorrida(r) === driverTipo();
+}
 function ensureAudio(){
   try{
     if(!state.audio) state.audio = new (window.AudioContext || window.webkitAudioContext)();
@@ -2229,8 +2296,12 @@ function refreshRequests(){
     return Promise.resolve();
   }
   /* Sem telefone nesta lista: o número do cliente só aparece depois de aceitar. */
-  return sb("corridas?status=eq.procurando&order=created_at.desc&limit=20&select=id,created_at,passageiro,servico,origem,destino,origem_lat,origem_lng,destino_lat,destino_lng,distancia_km,preco,pagamento,status").then(function(rows){
-    rows = (rows || []).filter(function(r){ return !state.recusados[r.id]; });
+  var colsBase = "id,created_at,passageiro,servico,origem,destino,origem_lat,origem_lng,destino_lat,destino_lng,distancia_km,preco,pagamento,status";
+  return sb("corridas?status=eq.procurando&order=created_at.desc&limit=20&select=" + colsBase + ",tipo_veiculo")
+    .catch(function(){ /* SQL dos carros ainda não rodado: filtra pelo serviço */
+      return sb("corridas?status=eq.procurando&order=created_at.desc&limit=20&select=" + colsBase);
+    }).then(function(rows){
+    rows = (rows || []).filter(function(r){ return !state.recusados[r.id] && podeVerCorrida(r); });
     var ids = {};
     rows.forEach(function(r){ ids[r.id] = true; });
     if(state.knownReqIds && state.driverStatus === "livre" && !state.driverRide){
@@ -2262,7 +2333,7 @@ function refreshRequests(){
       }
       div.innerHTML =
         '<div class="rt"><span class="rprice">' + money(r.preco) + '</span><span class="rwhen">' + ago(r.created_at) + "</span></div>" +
-        '<p class="rline"><b>' + esc(r.servico || "Corrida") + "</b> · " + esc(r.passageiro || "") + " · " + esc(r.pagamento || "") + esc(dist) + "</p>" +
+        '<p class="rline"><b>' + veiculoIcone(tipoDaCorrida(r)) + " " + esc(r.servico || "Corrida") + "</b> · " + esc(r.passageiro || "") + " · " + esc(r.pagamento || "") + esc(dist) + "</p>" +
         '<p class="rline">Buscar: <b>' + esc(r.origem || "") + "</b></p>" +
         '<p class="rline">Levar para: <b>' + esc(r.destino || "") + "</b>" +
         (r.distancia_km != null ? " (" + Number(r.distancia_km).toFixed(1).replace(".",",") + " km)" : "") + "</p>" +
@@ -2284,6 +2355,7 @@ function acceptRide(r, btn){
   if(!isApprovedDriver()){ toast("Entre com sua conta aprovada para aceitar."); return; }
   if(state.commissionDebt){ toast("Bloqueado: acerte a comissão atrasada para aceitar novas corridas."); return; }
   if(state.driverRide){ toast("Você já tem uma corrida ativa. Finalize ela primeiro."); return; }
+  if(!podeVerCorrida(r)){ toast("Este pedido é de " + veiculoLabel(tipoDaCorrida(r)).toLowerCase() + " e seu cadastro é de " + veiculoLabel(driverTipo()).toLowerCase() + "."); return; }
   btn.disabled = true; btn.textContent = "Aceitando…";
   startWatch(); requestWakeLock();
   var patch = {
@@ -2296,7 +2368,7 @@ function acceptRide(r, btn){
   };
   sbPatch("corridas", "id=eq." + r.id + "&status=eq.procurando", patch).then(function(rows){
     if(!rows || !rows.length){
-      toast("Outro mototaxista aceitou antes.");
+      toast("Outro motorista aceitou antes.");
       refreshRequests();
       return;
     }
@@ -2348,7 +2420,7 @@ function renderDriverRide(){
   }
   var rows = "";
   rows += "<div><span>Cliente</span><b>" + esc(r.passageiro || "") + "</b></div>";
-  rows += "<div><span>Serviço</span><b>" + esc(r.servico || "") + "</b></div>";
+  rows += "<div><span>Serviço</span><b>" + veiculoIcone(tipoDaCorrida(r)) + " " + esc(r.servico || "") + "</b></div>";
   rows += "<div><span>Buscar</span><b>" + esc(r.origem || "") + "</b></div>";
   rows += "<div><span>Levar para</span><b>" + esc(r.destino || "") + "</b></div>";
   rows += "<div><span>Receber</span><b>" + money(r.preco) + " (" + esc(r.pagamento || "") + ")</b></div>";
@@ -2741,7 +2813,7 @@ function recordHistory(c){
   var hist = lsGet("vm_historico") || [];
   var item = {
     id:c.id, created_at:c.created_at || new Date().toISOString(),
-    servico:c.servico || "", origem:c.origem || "", destino:c.destino || "",
+    servico:c.servico || "", tipo_veiculo:tipoDaCorrida(c), origem:c.origem || "", destino:c.destino || "",
     preco:c.preco, status:c.status || ""
   };
   var found = false;
@@ -2758,8 +2830,8 @@ function fmtData(iso){
   }catch(e){ return ""; }
 }
 var STATUS_LABEL = {
-  procurando:"Procurando mototaxista", aceita:"Aceita", a_caminho:"Mototaxista a caminho",
-  chegou:"Mototaxista chegou", em_corrida:"Em corrida", finalizada:"Finalizada", cancelada:"Cancelada"
+  procurando:"Procurando motorista", aceita:"Aceita", a_caminho:"Motorista a caminho",
+  chegou:"Motorista chegou", em_corrida:"Em corrida", finalizada:"Finalizada", cancelada:"Cancelada"
 };
 function renderHistory(){
   var hist = lsGet("vm_historico") || [];
@@ -2773,7 +2845,7 @@ function renderHistory(){
       (["procurando","aceita","a_caminho","chegou","em_corrida"].indexOf(h.status) >= 0
         ? '<br><button type="button" class="linkbtn" data-track="' + esc(h.id) + '">Acompanhar ao vivo</button>' : '') +
       (h.status === "finalizada" && !alreadyRated(h)
-        ? '<br><button type="button" class="linkbtn" data-rate="' + esc(h.id) + '">★ Avaliar o motoqueiro</button>' : '') +
+        ? '<br><button type="button" class="linkbtn" data-rate="' + esc(h.id) + '">★ Avaliar o motorista</button>' : '') +
       (h.avaliacao ? '<br><span class="stars">' + "★".repeat(Number(h.avaliacao)) + '</span>' : '') +
       '</div><div class="hp">' + money(h.preco) + '</div></div>';
   }).join("");
@@ -2825,9 +2897,14 @@ function criarCorrida(row){
     p_distancia_km: row.distancia_km, p_pagamento: row.pagamento
   };
   var comCupom = Object.assign({}, args, { p_cupom: row.cupom || null });
-  return sbRpc("criar_corrida", comCupom).catch(function(e){
-    if(rpcMissing(e) || /p_cupom|function/i.test(String(e.message || e)))
-      return sbRpc("criar_corrida", args); /* SQL novo ainda não rodado */
+  var comCarro = Object.assign({}, comCupom, { p_tipo_veiculo: tipoVeiculo(row.tipo_veiculo) });
+  return sbRpc("criar_corrida", comCarro).catch(function(e){
+    if(rpcMissing(e) || /p_tipo_veiculo|p_cupom|function/i.test(String(e.message || e)))
+      return sbRpc("criar_corrida", comCupom).catch(function(e2){
+        if(rpcMissing(e2) || /p_cupom|function/i.test(String(e2.message || e2)))
+          return sbRpc("criar_corrida", args); /* SQL novo ainda não rodado */
+        throw e2;
+      });
     throw e;
   }).then(function(rows){
     if(rows && rows[0]) return rows[0];
@@ -2848,6 +2925,8 @@ function loadPrecos(){
       var r = rows[0];
       PRECO_BASE = Number(r.preco_base) || PRECO_BASE;
       PRECO_KM = Number(r.preco_km) || PRECO_KM;
+      if(r.preco_carro_base != null) PRECO_CARRO_BASE = Number(r.preco_carro_base) || PRECO_CARRO_BASE;
+      if(r.preco_carro_km != null) PRECO_CARRO_KM = Number(r.preco_carro_km) || PRECO_CARRO_KM;
       if(r.pico_pct != null){
         /* pico_manual só existe depois do SQL novo: antes dele, o
            pico_ativo antigo (automático) é ignorado e o pico fica desligado. */
@@ -2934,9 +3013,14 @@ function ensurePerfil(){
       id: u.id, email: u.email || "",
       nome: meta.nome || "", papel: "motoqueiro",
       telefone: meta.telefone || null, placa: meta.placa || null, moto: meta.moto || null,
+      tipo_veiculo: tipoVeiculo(meta.tipo_veiculo),
       aprovado: false
     };
     return sb("perfis", { method:"POST", body:row, prefer:"return=representation" })
+      .catch(function(){ /* SQL dos carros ainda não rodado */
+        var semTipo = Object.assign({}, row); delete semTipo.tipo_veiculo;
+        return sb("perfis", { method:"POST", body:semTipo, prefer:"return=representation" });
+      })
       .then(function(){ return fetchPerfil(); })
       .catch(function(){ return fetchPerfil(); });
   });
@@ -3050,7 +3134,7 @@ $("btnSavePhotos").addEventListener("click", function(){
   var btn = this; btn.disabled = true;
   saveDriverPhotos().then(function(ok){
     $("photoHint").innerHTML = ok
-      ? '<span class="ok">Fotos salvas!</span> O cliente já vê você e sua moto ao aceitar a corrida.'
+      ? '<span class="ok">Fotos salvas!</span> O cliente já vê você e seu veículo ao aceitar a corrida.'
       : "Escolha pelo menos uma foto primeiro.";
     if(ok) toast("Fotos salvas!");
   }).catch(function(){
@@ -3067,13 +3151,13 @@ $("btnDriverSignup").addEventListener("click", function(){
   var email = $("dCadEmail").value.trim(), senha = $("dCadSenha").value;
   if(!nome){ toast("Escreva seu nome completo."); $("dCadNome").focus(); return; }
   if(tel.replace(/\D/g,"").length < 10){ toast("Escreva seu WhatsApp com DDD."); $("dCadTel").focus(); return; }
-  if(!placa){ toast("Escreva a placa da moto."); $("dCadPlaca").focus(); return; }
-  if(!moto){ toast("Escreva o modelo da moto."); $("dCadMoto").focus(); return; }
+  if(!placa){ toast("Escreva a placa do " + (cadastroTipo === "carro" ? "carro" : "moto") + "."); $("dCadPlaca").focus(); return; }
+  if(!moto){ toast("Escreva o modelo do " + (cadastroTipo === "carro" ? "carro" : "moto") + "."); $("dCadMoto").focus(); return; }
   if(!email){ toast("Escreva seu e-mail."); $("dCadEmail").focus(); return; }
   if(senha.length < 6){ toast("A senha precisa de pelo menos 6 letras/números."); $("dCadSenha").focus(); return; }
   if(state.pendingPhotos.foto || state.pendingPhotos.fotoMoto)
     lsSet("vm_fotos_pendentes", state.pendingPhotos);
-  doSignup(email, senha, { nome:nome, telefone:tel, placa:placa, moto:moto },
+  doSignup(email, senha, { nome:nome, telefone:tel, placa:placa, moto:moto, tipo_veiculo:cadastroTipo },
     $("dAuthMsg"), this, "Cadastro enviado! Agora é só aguardar o administrador aprovar.");
 });
 $("btnAdminLogin").addEventListener("click", function(){
@@ -3119,7 +3203,7 @@ function renderAuthUI(){
   }
   if(logged && isApprovedDriver()){
     $("dNome").value = p.nome || "";
-    var info = [];
+    var info = [veiculoIcone(driverTipo()) + " " + veiculoLabel(driverTipo())];
     if(p.placa) info.push("Placa " + p.placa);
     if(p.moto) info.push(p.moto);
     if(p.telefone) info.push(p.telefone);
@@ -3128,18 +3212,20 @@ function renderAuthUI(){
     $("driverPhotos").innerHTML =
       (pf ? '<img src="' + pf + '" alt="Minha foto">' : "") +
       (pm ? '<img src="' + pm + '" alt="Foto da minha moto">' : "") +
-      (!pf && !pm ? '<span class="hint">Sem foto ainda: envie a sua e a da moto aqui embaixo.</span>' : "");
+      (!pf && !pm ? '<span class="hint">Sem foto ainda: envie a sua e a do veículo aqui embaixo.</span>' : "");
   }
   $("adminAuth").classList.toggle("hidden", logged);
   $("adminDenied").classList.toggle("hidden", !(logged && !isAdmin()));
   $("adminMain").classList.toggle("hidden", !(logged && isAdmin()));
   if(logged && !isAdmin() && p && p.papel === "motoqueiro"){
-    $("adminDeniedMsg").textContent = "Você entrou com uma conta de motoqueiro" +
-      (p.aprovado ? " aprovado. Use a aba Mototaxista para receber pedidos." : " aguardando aprovação do administrador.");
+    $("adminDeniedMsg").textContent = "Você entrou com uma conta de motorista" +
+      (p.aprovado ? " aprovado. Use a aba Motorista para receber pedidos." : " aguardando aprovação do administrador.");
   }
   if(isAdmin()){
     $("cfgBase").value = PRECO_BASE;
     $("cfgKm").value = PRECO_KM;
+    $("cfgCarroBase").value = PRECO_CARRO_BASE;
+    $("cfgCarroKm").value = PRECO_CARRO_KM;
     $("cfgPicoPct").value = PICO.pct;
     renderPeakToggle();
     renderAdminCoupons();
@@ -3191,7 +3277,8 @@ function adminRideHtml(r, withCancel){
     (r.pagamento ? ' · ' + esc(r.pagamento) : '') + '</p>' +
     '<p class="iline">De: <b>' + esc(r.origem || "") + '</b><br>Para: <b>' + esc(r.destino || "") + '</b>' +
     (r.distancia_km != null ? ' (' + Number(r.distancia_km).toFixed(1).replace(".",",") + ' km)' : '') + '</p>';
-  if(r.mototaxista) h += '<p class="iline">Mototaxista: <b>' + esc(r.mototaxista) + '</b></p>';
+  h += '<p class="iline">Veículo: <b>' + veiculoIcone(tipoDaCorrida(r)) + ' ' + veiculoLabel(tipoDaCorrida(r)) + '</b></p>';
+  if(r.mototaxista) h += '<p class="iline">Motorista: <b>' + esc(r.mototaxista) + '</b></p>';
   if(r.cupom) h += '<p class="iline">Cupom: <b>' + esc(r.cupom) + '</b>' +
     (r.desconto ? ' (-' + money(r.desconto) + ')' : '') + '</p>';
   if(r.avaliacao) h += '<p class="iline">Avaliação do cliente: <span class="stars">' +
@@ -3294,6 +3381,7 @@ function renderAdmin(){
       : p.aprovado
         ? '<span class="badge-status bs-ok">Aprovado</span>'
         : '<span class="badge-status bs-wait">Pendente / bloqueado</span>';
+    if(p.papel === "motoqueiro") badge += ' <span class="badge-status bs-live">' + veiculoIcone(p.tipo_veiculo) + ' ' + veiculoLabel(p.tipo_veiculo) + '</span>';
     if(on) badge += ' <span class="badge-status bs-live">' + (on === "livre" ? "Online livre" : "Online ocupado") + '</span>';
     else if(p.papel === "motoqueiro" && p.aprovado) badge += ' <span class="badge-status bs-off">Offline</span>';
     var wa = waLink(p.telefone);
@@ -3302,12 +3390,12 @@ function renderAdmin(){
     var h = '<div class="item"><div class="it"><span class="iname">' + esc(p.nome || "(sem nome)") + '</span></div>' +
       '<p class="iline">' + badge + '</p>' +
       (pf || pm ? '<div class="adminphotos">' +
-        (pf ? '<img src="' + pf + '" alt="Foto do motoqueiro">' : "") +
-        (pm ? '<img src="' + pm + '" alt="Foto da moto">' : "") + '</div>' : "") +
+        (pf ? '<img src="' + pf + '" alt="Foto do motorista">' : "") +
+        (pm ? '<img src="' + pm + '" alt="Foto do veículo">' : "") + '</div>' : "") +
       '<p class="iline">' + starsHtml(rt ? rt.soma / rt.total : 0, rt ? rt.total : 0) + '</p>' +
       '<p class="iline">' + esc(p.email || "") +
       (p.telefone ? '<br>WhatsApp: <b>' + esc(p.telefone) + '</b>' : '') +
-      (p.placa || p.moto ? '<br>Moto: <b>' + esc([p.moto, p.placa].filter(Boolean).join(" · ")) + '</b>' : '') +
+      (p.placa || p.moto ? '<br>' + veiculoLabel(p.tipo_veiculo) + ': <b>' + esc([p.moto, p.placa].filter(Boolean).join(" · ")) + '</b>' : '') +
       '<br>Cadastro em ' + fmtData(p.created_at) + '</p>';
     var btns = "";
     if(p.papel === "motoqueiro"){
@@ -3319,7 +3407,7 @@ function renderAdmin(){
     if(btns) h += '<div class="btn-row">' + btns + '</div>';
     return h + '</div>';
   }).join("");
-  $("adminDrivers").innerHTML = driversHtml || '<div class="empty">Nenhum motoqueiro cadastrado ainda.</div>';
+  $("adminDrivers").innerHTML = driversHtml || '<div class="empty">Nenhum motorista cadastrado ainda.</div>';
   Array.prototype.forEach.call($("adminDrivers").querySelectorAll("[data-approve]"), function(b){
     b.addEventListener("click", function(){ setDriverApproved(b.getAttribute("data-approve"), true, b); });
   });
@@ -3411,7 +3499,7 @@ function renderCommission(){
   var range = commissionRange();
   var byId = {}, order = [];
   function entry(key, nome, telefone){
-    if(!byId[key]){ byId[key] = { key:key, nome:nome || "Motoqueiro", telefone:telefone || "", corridas:0, total:0, days:{} }; order.push(key); }
+    if(!byId[key]){ byId[key] = { key:key, nome:nome || "Motorista", telefone:telefone || "", corridas:0, total:0, days:{} }; order.push(key); }
     if(nome) byId[key].nome = nome;
     if(telefone) byId[key].telefone = telefone;
     return byId[key];
@@ -3442,7 +3530,7 @@ function renderCommission(){
   $("commissionTotal").textContent = "Total a receber " + range.label + ": " + money(totalAberto) +
     (totalMulta > 0 ? " (inclui " + money(totalMulta) + " de multa)" : "");
   if(!list.length){
-    box.innerHTML = '<div class="empty">Nenhum motoqueiro cadastrado ainda. Quando eles fizerem corridas, a comissão aparece aqui sozinha.</div>';
+    box.innerHTML = '<div class="empty">Nenhum motorista cadastrado ainda. Quando eles fizerem corridas, a comissão aparece aqui sozinha.</div>';
     return;
   }
   var pix = String(lsGet("vm_pix_chave") || "").trim();
@@ -3557,7 +3645,7 @@ function setDriverApproved(id, aprovado, btn){
       }
     })
     .then(function(){
-      toast(aprovado ? "Motoqueiro aprovado! Ele já pode ficar livre e receber pedidos." : "Motoqueiro bloqueado.");
+      toast(aprovado ? "Motorista aprovado! Ele já pode ficar livre e receber pedidos." : "Motorista bloqueado.");
       fetchAdminData();
     })
     .catch(function(){
@@ -3568,21 +3656,43 @@ function setDriverApproved(id, aprovado, btn){
 $("btnSavePrices").addEventListener("click", function(){
   var base = parseFloat(String($("cfgBase").value).replace(",", "."));
   var km = parseFloat(String($("cfgKm").value).replace(",", "."));
-  if(isNaN(base) || isNaN(km) || base < 0 || km < 0){ toast("Confira os valores dos preços."); return; }
+  var carroBase = parseFloat(String($("cfgCarroBase").value).replace(",", "."));
+  var carroKm = parseFloat(String($("cfgCarroKm").value).replace(",", "."));
+  if(isNaN(base) || isNaN(km) || base < 0 || km < 0 ||
+     isNaN(carroBase) || isNaN(carroKm) || carroBase < 0 || carroKm < 0){
+    toast("Confira os valores dos preços."); return;
+  }
   var btn = this; btn.disabled = true;
-  sbPatch("configuracoes", "id=eq.1", { preco_base:base, preco_km:km, updated_at:new Date().toISOString() })
+  var completo = { preco_base:base, preco_km:km,
+                   preco_carro_base:carroBase, preco_carro_km:carroKm,
+                   updated_at:new Date().toISOString() };
+  sbPatch("configuracoes", "id=eq.1", completo)
     .then(function(rows){
-      if(!rows || !rows.length){
-        return sbInsert("configuracoes", { id:1, preco_base:base, preco_km:km });
-      }
+      if(!rows || !rows.length) return sbInsert("configuracoes", Object.assign({ id:1 }, completo));
+      return rows;
     })
     .then(function(){
-      PRECO_BASE = base; PRECO_KM = km; updatePrice();
-      $("cfgHint").innerHTML = '<span class="ok">Preços salvos:</span> ' + money(base) + ' + ' + money(km) + '/km para os próximos pedidos.';
+      PRECO_BASE = base; PRECO_KM = km;
+      PRECO_CARRO_BASE = carroBase; PRECO_CARRO_KM = carroKm;
+      updatePrice();
+      $("cfgHint").innerHTML = '<span class="ok">Preços salvos:</span> 🏍️ Moto ' + money(base) + ' + ' + money(km) +
+        '/km · 🚗 Carro ' + money(carroBase) + ' + ' + money(carroKm) + '/km para os próximos pedidos.';
       toast("Tabela de preços atualizada!");
     })
     .catch(function(){
-      $("cfgHint").innerHTML = '<span class="err">Não deu para salvar. Confira se o SQL de instalação já foi rodado.</span>';
+      /* SQL dos carros ainda não rodado: salva a moto e guarda o carro neste aparelho */
+      return sbPatch("configuracoes", "id=eq.1",
+        { preco_base:base, preco_km:km, updated_at:new Date().toISOString() })
+        .then(function(){
+          PRECO_BASE = base; PRECO_KM = km;
+          PRECO_CARRO_BASE = carroBase; PRECO_CARRO_KM = carroKm;
+          updatePrice();
+          $("cfgHint").innerHTML = '<span class="ok">Preço da moto salvo.</span> O preço do carro vale neste aparelho por enquanto — rode o SQL de foto/estrelas/pico/cupom/carros em Ajustes para valer para todos.';
+          toast("Preços atualizados (carro só neste aparelho por enquanto).");
+        })
+        .catch(function(){
+          $("cfgHint").innerHTML = '<span class="err">Não deu para salvar. Confira se o SQL de instalação já foi rodado.</span>';
+        });
     })
     .then(function(){ btn.disabled = false; });
 });
@@ -4230,7 +4340,7 @@ end $$;
 `;
 
 var SQL_NOVIDADES = `-- ============================================================
--- VANDERLEI MOBILIDADE - FOTO, ESTRELAS, PICO E CUPOM
+-- VANDERLEI MOBILIDADE - FOTO, ESTRELAS, PICO, CUPOM E CARROS
 -- Cole tudo no SQL Editor do Supabase e toque em Run.
 -- Nao apaga nada e pode rodar de novo sem quebrar.
 --
@@ -4239,6 +4349,7 @@ var SQL_NOVIDADES = `-- ========================================================
 -- * preco de horario de pico MANUAL (configuracoes.pico_*):
 --   desligado por padrao, so liga no botao do administrador
 -- * cupons de desconto (tabela cupons, ja com BEMVINDO3)
+-- * carros no mesmo esquema das motos (tipo_veiculo, preco do carro)
 -- ============================================================
 
 alter table public.perfis add column if not exists foto_url text;
@@ -4464,6 +4575,201 @@ grant execute on function public.dados_motoqueiro_corrida(uuid) to anon, authent
 grant execute on function public.avaliar_corrida(uuid,int,text) to anon, authenticated;
 grant execute on function public.validar_cupom(text,text) to anon, authenticated;
 grant execute on function public.criar_corrida(text,text,text,text,text,float8,float8,float8,float8,numeric,text,text) to anon, authenticated;
+
+-- ============================================================
+-- CARROS no mesmo esquema das motos:
+-- * motorista escolhe moto ou carro no cadastro
+--   (perfis.tipo_veiculo; cadastro antigo sem tipo = moto)
+-- * passageiro escolhe moto ou carro (corridas.tipo_veiculo)
+-- * preco do carro editavel (padrao base R$ 10 + R$ 2,50/km;
+--   moto continua base + km de sempre)
+-- * pedido de carro so aparece para motorista de carro, e
+--   pedido de moto so para motoqueiro (admin ve todos)
+-- * comissao/multa/bloqueio iguais para moto e carro
+-- ============================================================
+alter table public.perfis add column if not exists tipo_veiculo text
+  not null default 'moto' check (tipo_veiculo in ('moto','carro'));
+alter table public.corridas add column if not exists tipo_veiculo text
+  not null default 'moto' check (tipo_veiculo in ('moto','carro'));
+update public.perfis set tipo_veiculo = 'moto'
+  where tipo_veiculo is null or tipo_veiculo not in ('moto','carro');
+update public.corridas set tipo_veiculo = 'moto'
+  where tipo_veiculo is null or tipo_veiculo not in ('moto','carro');
+alter table public.configuracoes add column if not exists preco_carro_base numeric not null default 10;
+alter table public.configuracoes add column if not exists preco_carro_km numeric not null default 2.5;
+
+-- cadastro novo ja nasce com o tipo escolhido (pendente, como sempre)
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql security definer set search_path = public
+as $$
+begin
+  insert into public.perfis (id, email, nome, papel, telefone, placa, moto, tipo_veiculo, aprovado)
+  values (
+    new.id,
+    new.email,
+    coalesce(new.raw_user_meta_data->>'nome', ''),
+    'motoqueiro',
+    new.raw_user_meta_data->>'telefone',
+    new.raw_user_meta_data->>'placa',
+    new.raw_user_meta_data->>'moto',
+    case when new.raw_user_meta_data->>'tipo_veiculo' = 'carro'
+         then 'carro' else 'moto' end,
+    false
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- cliente ve foto/nome/placa/modelo/tipo/estrelas de quem aceitou
+drop function if exists public.dados_motoqueiro_corrida(uuid);
+create or replace function public.dados_motoqueiro_corrida(p_corrida uuid)
+returns table (nome text, placa text, moto text, foto_url text,
+               foto_moto_url text, media numeric, total_avaliacoes bigint,
+               tipo_veiculo text)
+language sql stable security definer set search_path = public
+as $$
+  select p.nome, p.placa, p.moto, p.foto_url, p.foto_moto_url,
+         coalesce(round(avg(c2.avaliacao)::numeric, 1), 0),
+         count(c2.avaliacao),
+         coalesce(p.tipo_veiculo, 'moto')
+  from public.corridas c
+  join public.perfis p on p.id = c.mototaxista_id
+  left join public.corridas c2
+    on c2.mototaxista_id = p.id and c2.avaliacao is not null
+  where c.id = p_corrida
+  group by p.nome, p.placa, p.moto, p.foto_url, p.foto_moto_url, p.tipo_veiculo;
+$$;
+revoke all on function public.dados_motoqueiro_corrida(uuid) from public;
+grant execute on function public.dados_motoqueiro_corrida(uuid) to anon, authenticated;
+
+-- criar corrida com tipo do veiculo e preco certo no servidor
+drop function if exists public.criar_corrida(text,text,text,text,text,float8,float8,float8,float8,numeric,text,text);
+create or replace function public.criar_corrida(
+  p_passageiro text, p_telefone text, p_servico text,
+  p_origem text, p_destino text,
+  p_origem_lat float8, p_origem_lng float8,
+  p_destino_lat float8, p_destino_lng float8,
+  p_distancia_km numeric, p_pagamento text,
+  p_cupom text default null,
+  p_tipo_veiculo text default 'moto'
+)
+returns setof public.corridas
+language plpgsql security definer set search_path = public
+as $$
+declare
+  v_base numeric; v_km numeric; v_preco numeric; v_cliente uuid;
+  v_carro_base numeric; v_carro_km numeric; v_tipo text;
+  v_pico_ativo boolean; v_pico_pct numeric; v_pico_manual boolean;
+  v_pico boolean := false;
+  c public.cupons%rowtype; v_desconto numeric := 0; v_codigo text;
+begin
+  if p_passageiro is null or btrim(p_passageiro) = '' then
+    raise exception 'nome obrigatorio';
+  end if;
+  if p_telefone is null or length(regexp_replace(p_telefone, '\D', '', 'g')) < 10 then
+    raise exception 'telefone invalido';
+  end if;
+  v_tipo := case when p_tipo_veiculo = 'carro' then 'carro' else 'moto' end;
+  select preco_base, preco_km, preco_carro_base, preco_carro_km,
+         pico_ativo, pico_pct, pico_manual
+    into v_base, v_km, v_carro_base, v_carro_km,
+         v_pico_ativo, v_pico_pct, v_pico_manual
+  from public.configuracoes where id = 1;
+  if v_tipo = 'carro' then
+    v_base := coalesce(v_carro_base, 10);
+    v_km := coalesce(v_carro_km, 2.5);
+  else
+    v_base := coalesce(v_base, 7);
+    v_km := coalesce(v_km, 2);
+  end if;
+  if p_distancia_km is null or p_distancia_km <= 0
+     or p_origem_lat is null or p_origem_lng is null
+     or p_destino_lat is null or p_destino_lng is null then
+    raise exception 'preco nao calculado: distancia e coordenadas obrigatorias';
+  end if;
+  v_preco := round((v_base + v_km * greatest(p_distancia_km, 0.3)) * 2) / 2;
+  if coalesce(v_pico_manual, false) and coalesce(v_pico_ativo, false)
+     and coalesce(v_pico_pct, 30) > 0 then
+    v_pico := true;
+  end if;
+  if v_pico then
+    v_preco := round(v_preco * (1 + coalesce(v_pico_pct, 30) / 100) * 2) / 2;
+  end if;
+  v_codigo := nullif(upper(btrim(coalesce(p_cupom, ''))), '');
+  if v_codigo is not null then
+    select * into c from public.cupons where codigo = v_codigo and ativo = true;
+    if found then
+      if not c.primeira or not exists (
+        select 1 from public.corridas
+        where regexp_replace(coalesce(telefone, ''), '\D', '', 'g')
+            = regexp_replace(p_telefone, '\D', '', 'g')
+          and status <> 'cancelada'
+      ) then
+        v_desconto := case when c.tipo = 'pct'
+                           then round(v_preco * c.valor / 100 * 2) / 2
+                           else c.valor end;
+        v_desconto := least(v_desconto, v_preco);
+        v_preco := greatest(0, v_preco - v_desconto);
+        update public.cupons set usos = usos + 1 where codigo = v_codigo;
+      else
+        v_codigo := null;
+      end if;
+    else
+      v_codigo := null;
+    end if;
+  end if;
+  insert into public.clientes (nome, telefone)
+  values (p_passageiro, p_telefone)
+  on conflict (telefone) do update set nome = excluded.nome
+  returning id into v_cliente;
+  return query
+  insert into public.corridas (
+    passageiro, telefone, servico, origem, destino,
+    origem_lat, origem_lng, destino_lat, destino_lng,
+    distancia_km, preco, pagamento, status, cliente_id, updated_at,
+    cupom, desconto, tipo_veiculo
+  ) values (
+    p_passageiro, p_telefone, p_servico, p_origem, p_destino,
+    p_origem_lat, p_origem_lng, p_destino_lat, p_destino_lng,
+    p_distancia_km, v_preco, p_pagamento, 'procurando', v_cliente, now(),
+    v_codigo, v_desconto, v_tipo
+  )
+  returning *;
+end;
+$$;
+revoke all on function public.criar_corrida(text,text,text,text,text,float8,float8,float8,float8,numeric,text,text,text) from public;
+grant execute on function public.criar_corrida(text,text,text,text,text,float8,float8,float8,float8,numeric,text,text,text) to anon, authenticated;
+
+-- pedido so aparece/aceita para motorista do mesmo tipo (admin ve todos)
+drop policy if exists "moto aprovado ou admin le corridas" on public.corridas;
+create policy "moto aprovado ou admin le corridas" on public.corridas
+  for select to authenticated
+  using (
+    public.is_admin()
+    or (public.is_moto_aprovado()
+        and ((status = 'procurando'
+              and coalesce(tipo_veiculo, 'moto') = coalesce(
+                    (select tipo_veiculo from public.perfis where id = auth.uid()), 'moto'))
+             or mototaxista_id = auth.uid()))
+  );
+drop policy if exists "moto aceita e atualiza a sua" on public.corridas;
+create policy "moto aceita e atualiza a sua" on public.corridas
+  for update to authenticated
+  using (
+    public.is_admin()
+    or (public.is_moto_aprovado()
+        and ((status = 'procurando'
+              and coalesce(tipo_veiculo, 'moto') = coalesce(
+                    (select tipo_veiculo from public.perfis where id = auth.uid()), 'moto'))
+             or mototaxista_id = auth.uid()))
+  )
+  with check (public.is_admin() or mototaxista_id = auth.uid());
 `;
 
 /* ================= início ================= */
