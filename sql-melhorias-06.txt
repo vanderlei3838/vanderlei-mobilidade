@@ -1,0 +1,24 @@
+-- Parte 6: quem ve/atualiza corridas (vez, agendados e comercio).
+drop policy if exists "moto aprovado ou admin le corridas" on public.corridas;
+create policy "moto aprovado ou admin le corridas" on public.corridas
+  for select to authenticated using(
+    public.is_admin() or comercio_id=auth.uid()
+    or (public.is_moto_aprovado() and (
+      mototaxista_id=auth.uid()
+      or (status in ('procurando','agendada')
+        and coalesce(tipo_veiculo,'moto')=coalesce(
+          (select tipo_veiculo from public.perfis where id=auth.uid()),'moto')
+        and (status='agendada' or oferta_aberta
+             or oferta_motorista_id=auth.uid() or oferta_motorista_id is null)))));
+drop policy if exists "moto aceita e atualiza a sua" on public.corridas;
+create policy "moto aceita e atualiza a sua" on public.corridas
+  for update to authenticated using(
+    public.is_admin()
+    or (public.is_moto_aprovado() and (
+      mototaxista_id=auth.uid()
+      or (status='procurando'
+        and coalesce(tipo_veiculo,'moto')=coalesce(
+          (select tipo_veiculo from public.perfis where id=auth.uid()),'moto')
+        and (oferta_aberta or oferta_motorista_id=auth.uid()
+             or oferta_motorista_id is null)))))
+  with check(public.is_admin() or mototaxista_id=auth.uid());
