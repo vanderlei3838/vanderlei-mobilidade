@@ -315,6 +315,9 @@
     <button type="button" class="btn btn-go" id="btnInstall">Instalar aplicativo</button>
     <div style="height:10px"></div>
     <button type="button" class="btn btn-wa" id="btnNotify">Ativar avisos (som e notificação)</button>
+    <div style="height:10px"></div>
+    <button type="button" class="btn btn-go" id="btnPush">🔔 Tocar com o app fechado (motorista)</button>
+    <div class="hint" id="pushHint" style="color:#cdeeda">Motorista aprovado: toque para receber pedido novo mesmo com o aplicativo fechado.</div>
     <div class="hint" id="notifyHint" style="color:#cdeeda"></div>
     <div id="installHelp">
       <ol>
@@ -814,6 +817,10 @@
       <button type="button" class="btn btn-go" id="btnCopySqlNovidades">Copiar SQL de foto, estrelas, pico, cupom e carros</button>
       <div style="height:12px"></div>
       <textarea class="sql" id="sqlNovidadesText" readonly aria-label="SQL de foto, estrelas, horário de pico e cupom"></textarea>
+      <div class="warnbox" id="sqlPushBox"><b>Notificação com o app fechado (push):</b> copie o SQL aqui de baixo e rode uma vez no SQL Editor do Supabase. Ele cria a tabela de inscrições de notificação dos motoristas. Depois ainda precisa criar a função <b>push-pedido</b> no Supabase (passo a passo com o Xars). Sem rodar, o app continua funcionando; só não toca com o app fechado.</div>
+      <button type="button" class="btn btn-go" id="btnCopySqlPush">Copiar SQL das notificações push</button>
+      <div style="height:12px"></div>
+      <textarea class="sql" id="sqlPushText" readonly aria-label="SQL das notificações push"></textarea>
     </section>
   </main>
 
@@ -899,6 +906,48 @@ function askNotifications(){
     else toast("Sem permissão de aviso. Deixe a tela aberta durante a corrida.");
     return r === "granted";
   }).catch(function(){ return false; });
+}
+
+/* ===== Push com app fechado (Web Push) ===== */
+var VAPID_PUBLIC = "BHOJ8_AqMvF3CQg3iIgjwxICTm7tI2zXGxDUNWJ3lvo2SJYNzhi45X5tGtUsMtr1R3ACv7543OnXDm_cFISb0eU";
+function urlB64ToUint8(b64){
+  var pad = "=".repeat((4 - b64.length % 4) % 4);
+  var raw = atob((b64 + pad).replace(/-/g,"+").replace(/_/g,"/"));
+  var arr = new Uint8Array(raw.length);
+  for(var i=0;i<raw.length;i++) arr[i] = raw.charCodeAt(i);
+  return arr;
+}
+function ativarPush(){
+  var h = $("pushHint");
+  if(!isApprovedDriver()){ toast("Entre na aba Motorista com sua conta aprovada para ativar."); if(h) h.textContent = "Primeiro entre na aba Motorista com sua conta aprovada, depois toque aqui de novo."; return; }
+  if(!("serviceWorker" in navigator) || !("PushManager" in window)){
+    toast("Este celular/navegador não aceita push. No iPhone, instale o app na tela inicial primeiro.");
+    if(h) h.textContent = "Push não disponível aqui. iPhone: instale na tela inicial e abra pelo ícone. Android: use o Chrome.";
+    return;
+  }
+  askNotifications().then(function(ok){
+    if(!ok) return;
+    return navigator.serviceWorker.ready.then(function(reg){
+      return reg.pushManager.getSubscription().then(function(sub){
+        if(sub) return sub;
+        return reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:urlB64ToUint8(VAPID_PUBLIC) });
+      });
+    }).then(function(sub){
+      var j = sub.toJSON();
+      var row = { user_id: state.auth.user.id, endpoint: j.endpoint,
+                  p256dh: j.keys && j.keys.p256dh, auth: j.keys && j.keys.auth,
+                  tipo_veiculo: (state.perfil && state.perfil.tipo_veiculo) || "moto",
+                  updated_at: new Date().toISOString() };
+      return sb("push_subscriptions?on_conflict=endpoint", { method:"POST", body:row, prefer:"resolution=merge-duplicates,return=representation" });
+    }).then(function(){
+      toast("Push ativado! Pedido novo toca mesmo com o app fechado.");
+      if(h) h.textContent = "✅ Push ativado neste celular: pedido novo toca mesmo com o aplicativo fechado.";
+      notifyUser("Vanderlei Mobilidade", "Notificação com app fechado ativada neste celular.", "vm-push-ok");
+    }).catch(function(e){
+      toast("Não deu para ativar o push agora. Tente de novo.");
+      if(h) h.textContent = "Não ativou: " + String(e && e.message || e).slice(0,160) + " (se faltar o SQL push no Supabase, o administrador precisa rodar uma vez).";
+    });
+  });
 }
 function notifyUser(title, body, tag){
   try{ if(navigator.vibrate) navigator.vibrate([220,110,220]); }catch(e){}
@@ -4339,6 +4388,24 @@ begin
 end $$;
 `;
 
+var SQL_PUSH = `-- Notificacoes push (app fechado) - Vanderlei Mobilidade
+create table if not exists public.push_subscriptions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  endpoint text not null unique,
+  p256dh text not null,
+  auth text not null,
+  tipo_veiculo text not null default 'moto',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.push_subscriptions enable row level security;
+drop policy if exists "cada um gerencia seu push" on public.push_subscriptions;
+create policy "cada um gerencia seu push" on public.push_subscriptions
+  for all to authenticated
+  using (user_id = auth.uid() or public.is_admin())
+  with check (user_id = auth.uid() or public.is_admin());
+`;
 var SQL_NOVIDADES = `-- ============================================================
 -- VANDERLEI MOBILIDADE - FOTO, ESTRELAS, PICO, CUPOM E CARROS
 -- Cole tudo no SQL Editor do Supabase e toque em Run.
@@ -4778,6 +4845,7 @@ $("sqlAdminText").value = SQL_ADMIN;
 $("sqlRastreioText").value = SQL_RASTREIO;
 $("sqlComissaoText").value = SQL_COMISSAO;
 $("sqlNovidadesText").value = SQL_NOVIDADES;
+$("sqlPushText").value = SQL_PUSH;
 loadCliente();
 renderHistory();
 resumeRide(lsGet("vm_corrida_ativa"), false);
@@ -4821,6 +4889,8 @@ $("btnInstall").addEventListener("click", function(){
   }
 });
 $("btnNotify").addEventListener("click", function(){ askNotifications(); });
+$("btnPush").addEventListener("click", function(){ ativarPush(); });
+var _bcp = $("btnCopySqlPush"); if(_bcp) _bcp.addEventListener("click", function(){ copyText($("sqlPushText").value, "SQL push copiado! Cole no SQL Editor do Supabase e toque em Run."); });
 refreshInstallCard();
 /* reabriu depois de fechar: mostra a corrida salva na hora e confirma no servidor */
 (function(){
