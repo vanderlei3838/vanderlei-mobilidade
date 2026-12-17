@@ -1,0 +1,97 @@
+-- Parte 7: push so para quem esta na vez (+ admin). Atualize antes
+-- a funcao bright-endpoint com o codigo novo que o Xars mandar.
+create or replace function public.avisar_push_pedido()
+returns trigger language plpgsql security definer set search_path=public as $$
+declare v_titulo text; v_corpo text;
+begin
+  if new.status<>'procurando' then return new; end if;
+  if new.oferta_motorista_id is null and not coalesce(new.oferta_aberta,false)
+    then return new; end if;
+  v_titulo:=case
+    when coalesce(new.servico,'') ~* 'mercado|farm|lanche|documento|encomenda|entrega'
+      then '📦 Entrega nova — Vanderlei Mobilidade'
+    when coalesce(new.tipo_veiculo,'moto')='carro'
+      then '🚗 Pedido de carro novo — Vanderlei Mobilidade'
+    else '🏍️ Pedido novo — Vanderlei Mobilidade' end;
+  v_corpo:=coalesce(nullif(new.passageiro,''),'Cliente')
+    ||' · '||coalesce(nullif(new.servico,''),'Corrida')
+    ||E'\n'||coalesce(new.origem,'')||' → '||coalesce(new.destino,'')
+    ||E'\n'||case when new.distancia_km is not null
+      then replace(to_char(new.distancia_km,'FM990.0'),'.',',')||' km · ' else '' end
+    ||'R$ '||replace(to_char(coalesce(new.preco,0),'FM999990.00'),'.',',')
+    ||case when coalesce(new.pagamento,'')<>'' then ' ('||new.pagamento||')' else '' end;
+  perform net.http_post(
+    url:='https://xywctcphvuytgbcrgrlb.supabase.co/functions/v1/bright-endpoint',
+    headers:=jsonb_build_object('Content-Type','application/json'),
+    body:=jsonb_build_object('titulo',v_titulo,'corpo',v_corpo,
+      'tipo_veiculo',coalesce(new.tipo_veiculo,'moto'),
+      'motorista_id',new.oferta_motorista_id));
+  return new;
+end; $$;
+drop trigger if exists trg_push_pedido on public.corridas;
+create trigger trg_push_pedido after insert on public.corridas
+  for each row when(new.status='procurando')
+  execute function public.avisar_push_pedido();
+drop trigger if exists trg_push_oferta on public.corridas;
+create trigger trg_push_oferta after update of oferta_motorista_id,oferta_aberta,status
+  on public.corridas for each row
+  when(new.status='procurando' and (
+    old.oferta_motorista_id is distinct from new.oferta_motorista_id
+    or (old.oferta_aberta is distinct from new.oferta_aberta and new.oferta_aberta)
+    or old.status is distinct from new.status))
+  execute function public.avisar_push_pedido();
+-- Parte 8: preco no servidor (pico manual + cupom, incl. uso unico).
+create or replace function public.calcular_preco_corrida(
+  p_tipo text,p_distancia numeric,p_cupom text,p_telefone text)
+returns table(preco numeric,desconto numeric,codigo text)
+language plpgsql stable security definer set search_path=public as $$
+declare cfg public.configuracoes%rowtype; c public.cupons%rowtype;
+  v_base numeric; v_km numeric; v_preco numeric; v_desc numeric:=0; v_cod text;
+begin
+  select * into cfg from public.configuracoes where id=1;
+  if p_tipo='carro' then
+    v_base:=coalesce(cfg.preco_carro_base,10); v_km:=coalesce(cfg.preco_carro_km,2.5);
+  else
+    v_base:=coalesce(cfg.preco_base,7); v_km:=coalesce(cfg.preco_km,2);
+  end if;
+  v_preco:=round((v_base+v_km*greatest(p_distancia,0.3))*2)/2;
+  if coalesce(cfg.pico_manual,false) and coalesce(cfg.pico_ativo,false)
+     and coalesce(cfg.pico_pct,30)>0 then
+    v_preco:=round(v_preco*(1+cfg.pico_pct/100)*2)/2;
+  end if;
+  v_cod:=nullif(upper(btrim(coalesce(p_cupom,''))),'');
+  if v_cod is not null then
+    select * into c from public.cupons where cupons.codigo=v_cod and ativo=true;
+    if found and not (c.uso_unico and c.usos>0)
+       and (not c.primeira or not exists(select 1 from public.corridas
+         where regexp_replace(coalesce(telefone,''),'\D','','g')
+             =regexp_replace(coalesce(p_telefone,''),'\D','','g')
+           and status<>'cancelada')) then
+      v_desc:=case when c.tipo='pct' then round(v_preco*c.valor/100*2)/2 else c.valor end;
+      v_desc:=least(v_desc,v_preco);
+      v_preco:=greatest(0,v_preco-v_desc);
+    else v_cod:=null; v_desc:=0; end if;
+  end if;
+  return query select v_preco,v_desc,v_cod;
+end; $$;
+revoke all on function public.calcular_preco_corrida(text,numeric,text,text) from public;
+-- Parte 9: conferir cupom (cupom de indicacao vale uma vez so).
+create or replace function public.validar_cupom(p_codigo text,p_telefone text)
+returns table(valido boolean,tipo text,valor numeric,primeira boolean)
+language plpgsql stable security definer set search_path=public as $$
+declare c public.cupons%rowtype;
+begin
+  select * into c from public.cupons
+  where codigo=upper(btrim(coalesce(p_codigo,''))) and ativo=true;
+  if not found then return query select false,null::text,null::numeric,false; return; end if;
+  if c.uso_unico and c.usos>0 then
+    return query select false,c.tipo,c.valor,c.primeira; return; end if;
+  if c.primeira and exists(select 1 from public.corridas
+      where regexp_replace(coalesce(telefone,''),'\D','','g')
+          =regexp_replace(coalesce(p_telefone,''),'\D','','g')
+        and status<>'cancelada') then
+    return query select false,c.tipo,c.valor,c.primeira; return; end if;
+  return query select true,c.tipo,c.valor,c.primeira;
+end; $$;
+revoke all on function public.validar_cupom(text,text) from public;
+grant execute on function public.validar_cupom(text,text) to anon,authenticated;
