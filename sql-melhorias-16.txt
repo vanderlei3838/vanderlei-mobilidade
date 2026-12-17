@@ -1,0 +1,38 @@
+-- Parte 16: credita indicacao apos a 1a corrida finalizada.
+create or replace function public.creditar_indicacao()
+returns trigger language plpgsql security definer set search_path=public as $$
+declare dono public.clientes%rowtype; v_valor numeric; v_cod text; tel text;
+begin
+  if new.indicacao_codigo is null or new.indicacao_creditada then return new; end if;
+  select * into dono from public.clientes where codigo_indicacao=new.indicacao_codigo;
+  if not found then return new; end if;
+  if regexp_replace(coalesce(dono.telefone,''),'\D','','g')
+     =regexp_replace(coalesce(new.telefone,''),'\D','','g') then return new; end if;
+  if (select count(*) from public.corridas
+      where regexp_replace(coalesce(telefone,''),'\D','','g')
+          =regexp_replace(coalesce(new.telefone,''),'\D','','g')
+        and status='finalizada')>1 then return new; end if;
+  select indicacao_valor into v_valor from public.configuracoes where id=1;
+  v_valor:=coalesce(v_valor,3);
+  if v_valor<=0 then return new; end if;
+  foreach tel in array array[dono.telefone,new.telefone] loop
+    loop
+      v_cod:='IND'||upper(substr(md5(tel||new.id::text||random()::text),1,7));
+      exit when not exists(select 1 from public.cupons where codigo=v_cod);
+    end loop;
+    insert into public.cupons(codigo,tipo,valor,primeira,ativo,uso_unico)
+    values(v_cod,'valor',v_valor,false,true,true);
+    insert into public.indicacao_cupons(telefone,codigo,valor,corrida_origem)
+    values(tel,v_cod,v_valor,new.id)
+    on conflict(corrida_origem,telefone) do nothing;
+  end loop;
+  update public.corridas set indicacao_creditada=true where id=new.id;
+  update public.clientes set indicado_por_codigo=new.indicacao_codigo
+  where regexp_replace(coalesce(telefone,''),'\D','','g')
+      =regexp_replace(coalesce(new.telefone,''),'\D','','g');
+  return new;
+end; $$;
+drop trigger if exists trg_creditar_indicacao on public.corridas;
+create trigger trg_creditar_indicacao after update of status on public.corridas
+  for each row when(old.status<>'finalizada' and new.status='finalizada')
+  execute function public.creditar_indicacao();
