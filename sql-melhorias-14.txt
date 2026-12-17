@@ -1,0 +1,35 @@
+-- Parte 14: documentos do motorista (so ele e o admin veem).
+create table if not exists public.motorista_documentos(
+  motorista_id uuid primary key references public.perfis(id) on delete cascade,
+  cnh_foto text, cnh_vencimento date,
+  veiculo_foto text, veiculo_vencimento date,
+  updated_at timestamptz not null default now());
+alter table public.motorista_documentos enable row level security;
+revoke all on public.motorista_documentos from anon,authenticated;
+grant select on public.motorista_documentos to authenticated;
+drop policy if exists "dono ou admin le documentos" on public.motorista_documentos;
+create policy "dono ou admin le documentos" on public.motorista_documentos
+  for select to authenticated
+  using(motorista_id=auth.uid() or public.is_admin());
+create or replace function public.atualizar_documentos_motorista(
+  p_cnh_foto text,p_cnh_vencimento date,
+  p_veiculo_foto text,p_veiculo_vencimento date)
+returns void language plpgsql security definer set search_path=public as $$
+begin
+  if auth.uid() is null or not public.is_moto_aprovado()
+    then raise exception 'motorista nao aprovado'; end if;
+  if length(coalesce(p_cnh_foto,''))>400000
+     or length(coalesce(p_veiculo_foto,''))>400000
+    then raise exception 'foto muito grande'; end if;
+  insert into public.motorista_documentos(
+    motorista_id,cnh_foto,cnh_vencimento,veiculo_foto,veiculo_vencimento,updated_at)
+  values(auth.uid(),p_cnh_foto,p_cnh_vencimento,p_veiculo_foto,p_veiculo_vencimento,now())
+  on conflict(motorista_id) do update set
+    cnh_foto=coalesce(excluded.cnh_foto,motorista_documentos.cnh_foto),
+    cnh_vencimento=coalesce(excluded.cnh_vencimento,motorista_documentos.cnh_vencimento),
+    veiculo_foto=coalesce(excluded.veiculo_foto,motorista_documentos.veiculo_foto),
+    veiculo_vencimento=coalesce(excluded.veiculo_vencimento,motorista_documentos.veiculo_vencimento),
+    updated_at=now();
+end; $$;
+revoke all on function public.atualizar_documentos_motorista(text,date,text,date) from public;
+grant execute on function public.atualizar_documentos_motorista(text,date,text,date) to authenticated;
