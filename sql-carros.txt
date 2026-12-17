@@ -13,6 +13,11 @@
 --   pedido de moto so para motoqueiro (admin ve todos)
 -- * comissao/multa/bloqueio iguais para moto e carro
 -- ============================================================
+-- Apaga as funcoes antigas primeiro (o retorno delas muda com a coluna
+-- nova; sem apagar antes, o Postgres da erro 42P13 e cancela tudo).
+drop function if exists public.dados_motoqueiro_corrida(uuid);
+drop function if exists public.criar_corrida(text,text,text,text,text,float8,float8,float8,float8,numeric,text,text);
+drop function if exists public.criar_corrida(text,text,text,text,text,float8,float8,float8,float8,numeric,text,text,text);
 alter table public.perfis add column if not exists tipo_veiculo text
   not null default 'moto' check (tipo_veiculo in ('moto','carro'));
 alter table public.corridas add column if not exists tipo_veiculo text
