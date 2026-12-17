@@ -816,6 +816,7 @@
 var SB_URL = "https://xywctcphvuytgbcrgrlb.supabase.co";
 var SB_KEY = "sb_publishable_V661I0EwzQBClYjP2W0hFw_ajPCGdop";
 var WA_NUM = "5514991079747";
+var APP_URL = "https://vanderlei3838.github.io/vanderlei-mobilidade/"; /* destino do link de confirmação de e-mail (sem isso o Supabase usa o Site URL, que estava localhost) */
 var AVARE = { lat: -23.09902, lng: -48.92336 };
 var PRECO_BASE = 7, PRECO_KM = 2; /* editável pelo administrador em Ajustes */
 
@@ -2999,7 +3000,7 @@ function doLogin(email, senha, msgEl, btn){
 }
 function doSignup(email, senha, meta, msgEl, btn, okMsg){
   btn.disabled = true; msgEl.textContent = "Criando conta…";
-  authFetch("signup", { email:email, password:senha, data:meta })
+  authFetch("signup?redirect_to=" + encodeURIComponent(APP_URL), { email:email, password:senha, data:meta })
     .then(function(j){
       if(saveSession(j)){
         msgEl.innerHTML = '<span class="ok">' + esc(okMsg) + '</span>';
