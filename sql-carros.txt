@@ -1,0 +1,199 @@
+-- VANDERLEI MOBILIDADE - SO CARROS (delta)
+-- Cole no SQL Editor do Supabase e toque em Run.
+-- Nao apaga nada e pode rodar de novo sem quebrar.
+-- Pressupoe o SQL de foto/estrelas/pico/cupom ja rodado.
+-- ============================================================
+-- CARROS no mesmo esquema das motos:
+-- * motorista escolhe moto ou carro no cadastro
+--   (perfis.tipo_veiculo; cadastro antigo sem tipo = moto)
+-- * passageiro escolhe moto ou carro (corridas.tipo_veiculo)
+-- * preco do carro editavel (padrao base R$ 10 + R$ 2,50/km;
+--   moto continua base + km de sempre)
+-- * pedido de carro so aparece para motorista de carro, e
+--   pedido de moto so para motoqueiro (admin ve todos)
+-- * comissao/multa/bloqueio iguais para moto e carro
+-- ============================================================
+alter table public.perfis add column if not exists tipo_veiculo text
+  not null default 'moto' check (tipo_veiculo in ('moto','carro'));
+alter table public.corridas add column if not exists tipo_veiculo text
+  not null default 'moto' check (tipo_veiculo in ('moto','carro'));
+update public.perfis set tipo_veiculo = 'moto'
+  where tipo_veiculo is null or tipo_veiculo not in ('moto','carro');
+update public.corridas set tipo_veiculo = 'moto'
+  where tipo_veiculo is null or tipo_veiculo not in ('moto','carro');
+alter table public.configuracoes add column if not exists preco_carro_base numeric not null default 10;
+alter table public.configuracoes add column if not exists preco_carro_km numeric not null default 2.5;
+
+-- cadastro novo ja nasce com o tipo escolhido (pendente, como sempre)
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql security definer set search_path = public
+as $$
+begin
+  insert into public.perfis (id, email, nome, papel, telefone, placa, moto, tipo_veiculo, aprovado)
+  values (
+    new.id,
+    new.email,
+    coalesce(new.raw_user_meta_data->>'nome', ''),
+    'motoqueiro',
+    new.raw_user_meta_data->>'telefone',
+    new.raw_user_meta_data->>'placa',
+    new.raw_user_meta_data->>'moto',
+    case when new.raw_user_meta_data->>'tipo_veiculo' = 'carro'
+         then 'carro' else 'moto' end,
+    false
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- cliente ve foto/nome/placa/modelo/tipo/estrelas de quem aceitou
+drop function if exists public.dados_motoqueiro_corrida(uuid);
+create or replace function public.dados_motoqueiro_corrida(p_corrida uuid)
+returns table (nome text, placa text, moto text, foto_url text,
+               foto_moto_url text, media numeric, total_avaliacoes bigint,
+               tipo_veiculo text)
+language sql stable security definer set search_path = public
+as $$
+  select p.nome, p.placa, p.moto, p.foto_url, p.foto_moto_url,
+         coalesce(round(avg(c2.avaliacao)::numeric, 1), 0),
+         count(c2.avaliacao),
+         coalesce(p.tipo_veiculo, 'moto')
+  from public.corridas c
+  join public.perfis p on p.id = c.mototaxista_id
+  left join public.corridas c2
+    on c2.mototaxista_id = p.id and c2.avaliacao is not null
+  where c.id = p_corrida
+  group by p.nome, p.placa, p.moto, p.foto_url, p.foto_moto_url, p.tipo_veiculo;
+$$;
+revoke all on function public.dados_motoqueiro_corrida(uuid) from public;
+grant execute on function public.dados_motoqueiro_corrida(uuid) to anon, authenticated;
+
+-- criar corrida com tipo do veiculo e preco certo no servidor
+drop function if exists public.criar_corrida(text,text,text,text,text,float8,float8,float8,float8,numeric,text,text);
+drop function if exists public.criar_corrida(text,text,text,text,text,float8,float8,float8,float8,numeric,text,text,text);
+create or replace function public.criar_corrida(
+  p_passageiro text, p_telefone text, p_servico text,
+  p_origem text, p_destino text,
+  p_origem_lat float8, p_origem_lng float8,
+  p_destino_lat float8, p_destino_lng float8,
+  p_distancia_km numeric, p_pagamento text,
+  p_cupom text default null,
+  p_tipo_veiculo text default 'moto'
+)
+returns setof public.corridas
+language plpgsql security definer set search_path = public
+as $$
+declare
+  v_base numeric; v_km numeric; v_preco numeric; v_cliente uuid;
+  v_carro_base numeric; v_carro_km numeric; v_tipo text;
+  v_pico_ativo boolean; v_pico_pct numeric; v_pico_manual boolean;
+  v_pico boolean := false;
+  c public.cupons%rowtype; v_desconto numeric := 0; v_codigo text;
+begin
+  if p_passageiro is null or btrim(p_passageiro) = '' then
+    raise exception 'nome obrigatorio';
+  end if;
+  if p_telefone is null or length(regexp_replace(p_telefone, '\D', '', 'g')) < 10 then
+    raise exception 'telefone invalido';
+  end if;
+  v_tipo := case when p_tipo_veiculo = 'carro' then 'carro' else 'moto' end;
+  select preco_base, preco_km, preco_carro_base, preco_carro_km,
+         pico_ativo, pico_pct, pico_manual
+    into v_base, v_km, v_carro_base, v_carro_km,
+         v_pico_ativo, v_pico_pct, v_pico_manual
+  from public.configuracoes where id = 1;
+  if v_tipo = 'carro' then
+    v_base := coalesce(v_carro_base, 10);
+    v_km := coalesce(v_carro_km, 2.5);
+  else
+    v_base := coalesce(v_base, 7);
+    v_km := coalesce(v_km, 2);
+  end if;
+  if p_distancia_km is null or p_distancia_km <= 0
+     or p_origem_lat is null or p_origem_lng is null
+     or p_destino_lat is null or p_destino_lng is null then
+    raise exception 'preco nao calculado: distancia e coordenadas obrigatorias';
+  end if;
+  v_preco := round((v_base + v_km * greatest(p_distancia_km, 0.3)) * 2) / 2;
+  if coalesce(v_pico_manual, false) and coalesce(v_pico_ativo, false)
+     and coalesce(v_pico_pct, 30) > 0 then
+    v_pico := true;
+  end if;
+  if v_pico then
+    v_preco := round(v_preco * (1 + coalesce(v_pico_pct, 30) / 100) * 2) / 2;
+  end if;
+  v_codigo := nullif(upper(btrim(coalesce(p_cupom, ''))), '');
+  if v_codigo is not null then
+    select * into c from public.cupons where codigo = v_codigo and ativo = true;
+    if found then
+      if not c.primeira or not exists (
+        select 1 from public.corridas
+        where regexp_replace(coalesce(telefone, ''), '\D', '', 'g')
+            = regexp_replace(p_telefone, '\D', '', 'g')
+          and status <> 'cancelada'
+      ) then
+        v_desconto := case when c.tipo = 'pct'
+                           then round(v_preco * c.valor / 100 * 2) / 2
+                           else c.valor end;
+        v_desconto := least(v_desconto, v_preco);
+        v_preco := greatest(0, v_preco - v_desconto);
+        update public.cupons set usos = usos + 1 where codigo = v_codigo;
+      else
+        v_codigo := null;
+      end if;
+    else
+      v_codigo := null;
+    end if;
+  end if;
+  insert into public.clientes (nome, telefone)
+  values (p_passageiro, p_telefone)
+  on conflict (telefone) do update set nome = excluded.nome
+  returning id into v_cliente;
+  return query
+  insert into public.corridas (
+    passageiro, telefone, servico, origem, destino,
+    origem_lat, origem_lng, destino_lat, destino_lng,
+    distancia_km, preco, pagamento, status, cliente_id, updated_at,
+    cupom, desconto, tipo_veiculo
+  ) values (
+    p_passageiro, p_telefone, p_servico, p_origem, p_destino,
+    p_origem_lat, p_origem_lng, p_destino_lat, p_destino_lng,
+    p_distancia_km, v_preco, p_pagamento, 'procurando', v_cliente, now(),
+    v_codigo, v_desconto, v_tipo
+  )
+  returning *;
+end;
+$$;
+revoke all on function public.criar_corrida(text,text,text,text,text,float8,float8,float8,float8,numeric,text,text,text) from public;
+grant execute on function public.criar_corrida(text,text,text,text,text,float8,float8,float8,float8,numeric,text,text,text) to anon, authenticated;
+
+-- pedido so aparece/aceita para motorista do mesmo tipo (admin ve todos)
+drop policy if exists "moto aprovado ou admin le corridas" on public.corridas;
+create policy "moto aprovado ou admin le corridas" on public.corridas
+  for select to authenticated
+  using (
+    public.is_admin()
+    or (public.is_moto_aprovado()
+        and ((status = 'procurando'
+              and coalesce(tipo_veiculo, 'moto') = coalesce(
+                    (select tipo_veiculo from public.perfis where id = auth.uid()), 'moto'))
+             or mototaxista_id = auth.uid()))
+  );
+drop policy if exists "moto aceita e atualiza a sua" on public.corridas;
+create policy "moto aceita e atualiza a sua" on public.corridas
+  for update to authenticated
+  using (
+    public.is_admin()
+    or (public.is_moto_aprovado()
+        and ((status = 'procurando'
+              and coalesce(tipo_veiculo, 'moto') = coalesce(
+                    (select tipo_veiculo from public.perfis where id = auth.uid()), 'moto'))
+             or mototaxista_id = auth.uid()))
+  )
+  with check (public.is_admin() or mototaxista_id = auth.uid());
