@@ -3,7 +3,7 @@
    (ex.: https://vanderlei-mobilidade.netlify.app/sw.js), para o
    Android oferecer "Instalar aplicativo" e abrir em tela cheia.
    Sem ele, o app funciona igual pelo navegador. */
-var CACHE = "vanderlei-v19-push-fechado";
+var CACHE = "vanderlei-v20-notif-logo";
 var SHELL = ["./", "./index.html", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/avare-map.png", "./assets/manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
@@ -52,16 +52,19 @@ self.addEventListener("push", function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data ? e.data.text() : "" }; }
   var title = d.title || "Vanderlei Mobilidade";
+  var base = self.registration.scope; /* URL absoluta do app */
   var opts = {
     body: d.body || "Pedido novo! Abra o aplicativo.",
-    icon: "assets/icon-192.png",
-    badge: "assets/icon-192.png",
+    icon: base + "assets/icon-512.png",
+    badge: base + "assets/icon-192.png",
+    image: base + "assets/icon-512.png",
+    actions: [{ action: "abrir", title: "Abrir pedido" }],
     tag: d.tag || "vanderlei-pedido",
     renotify: true,
     silent: false,
     requireInteraction: true,
     vibrate: [500, 200, 500, 200, 500, 200, 500, 200, 800],
-    data: { url: d.url || "./" }
+    data: { url: d.url || base }
   };
   e.waitUntil(self.registration.showNotification(title, opts));
 });
