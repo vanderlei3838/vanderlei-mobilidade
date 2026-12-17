@@ -3,7 +3,7 @@
    (ex.: https://vanderlei-mobilidade.netlify.app/sw.js), para o
    Android oferecer "Instalar aplicativo" e abrir em tela cheia.
    Sem ele, o app funciona igual pelo navegador. */
-var CACHE = "vanderlei-v17-grilo";
+var CACHE = "vanderlei-v18-admin-travado";
 var SHELL = ["./", "./index.html", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/avare-map.png", "./assets/manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
