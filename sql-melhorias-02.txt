@@ -1,0 +1,25 @@
+-- Parte 2: cadastro de comercio nasce pendente (nunca admin).
+create or replace function public.handle_new_user()
+returns trigger language plpgsql security definer set search_path=public as $$
+begin
+  insert into public.perfis(id,email,nome,papel,telefone,placa,moto,endereco,tipo_veiculo,aprovado)
+  values(new.id,new.email,coalesce(new.raw_user_meta_data->>'nome',''),
+    case when new.raw_user_meta_data->>'papel'='comercio' then 'comercio' else 'motoqueiro' end,
+    new.raw_user_meta_data->>'telefone',new.raw_user_meta_data->>'placa',
+    new.raw_user_meta_data->>'moto',new.raw_user_meta_data->>'endereco',
+    case when new.raw_user_meta_data->>'tipo_veiculo'='carro' then 'carro' else 'moto' end,false)
+  on conflict(id) do nothing;
+  return new;
+end; $$;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users
+  for each row execute function public.handle_new_user();
+drop policy if exists "cadastro nasce pendente" on public.perfis;
+create policy "cadastro nasce pendente" on public.perfis
+  for insert to authenticated
+  with check(id=auth.uid() and papel in ('motoqueiro','comercio') and aprovado=false);
+create or replace function public.is_comercio_aprovado()
+returns boolean language sql stable security definer set search_path=public as $$
+  select exists(select 1 from public.perfis
+    where id=auth.uid() and papel='comercio' and aprovado=true);
+$$;
