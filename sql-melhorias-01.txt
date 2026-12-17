@@ -1,0 +1,24 @@
+-- Melhorias 1 a 8, parte 1: colunas novas. Rode na ordem, Run -> Success.
+alter table public.corridas add column if not exists agendada_para timestamptz;
+alter table public.corridas add column if not exists oferta_motorista_id uuid references public.perfis(id);
+alter table public.corridas add column if not exists oferta_expira_em timestamptz;
+alter table public.corridas add column if not exists oferta_tentados uuid[] not null default '{}';
+alter table public.corridas add column if not exists oferta_aberta boolean not null default false;
+alter table public.corridas add column if not exists comercio_id uuid references public.perfis(id);
+alter table public.corridas add column if not exists indicacao_codigo text;
+alter table public.corridas add column if not exists indicacao_creditada boolean not null default false;
+alter table public.configuracoes add column if not exists oferta_janela_seg int not null default 20;
+alter table public.configuracoes add column if not exists indicacao_valor numeric not null default 3;
+alter table public.perfis add column if not exists endereco text;
+alter table public.cupons add column if not exists uso_unico boolean not null default false;
+alter table public.clientes add column if not exists codigo_indicacao text unique;
+alter table public.clientes add column if not exists indicado_por_codigo text;
+do $$ declare r record; begin
+  for r in select conname from pg_constraint
+    where conrelid='public.perfis'::regclass and contype='c'
+      and pg_get_constraintdef(oid) like '%papel%' loop
+    execute format('alter table public.perfis drop constraint %I', r.conname);
+  end loop;
+end $$;
+alter table public.perfis add constraint perfis_papel_check
+  check (papel in ('admin','motoqueiro','comercio'));
