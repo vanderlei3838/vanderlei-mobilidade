@@ -2168,8 +2168,9 @@ function stopAlert(){
   try{ if(navigator.vibrate) navigator.vibrate(0); }catch(e){}
 }
 function beep(){
-  /* Alerta de pedido novo: SIRENE subindo e descendo (700–1100 Hz)
-     por ~6 segundos, no volume máximo que o aparelho permite
+  /* Alerta de pedido novo: GRILO bem alto (pulsos curtos de 4200 Hz,
+     70 ms ligado / 80 ms desligado, como a prévia escolhida) por
+     ~6 segundos, no volume máximo que o aparelho permite
      (respeita o volume do celular). Para ao aceitar (stopAlert). */
   ensureAudio();
   try{ if(navigator.vibrate) navigator.vibrate([500,200,500,200,500,200,500,200,800]); }catch(e){}
@@ -2181,23 +2182,21 @@ function beep(){
   comp.connect(ctx.destination);
   var g = ctx.createGain();
   g.gain.setValueAtTime(0.0001, t0);
-  g.gain.exponentialRampToValueAtTime(0.9, t0 + 0.05);
-  g.gain.setValueAtTime(0.9, t0 + dur - 0.3);
-  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   g.connect(comp);
-  [["sine", 1], ["square", 0.25]].forEach(function(cfg){
-    var o = ctx.createOscillator(), og = ctx.createGain();
-    o.type = cfg[0]; og.gain.value = cfg[1];
-    /* sirene: 700 -> 1100 -> 700 Hz, ciclo de ~0,83s (1,2 Hz) */
-    o.frequency.setValueAtTime(700, t0);
-    for(var t = 0; t < dur; t += 0.4167){
-      o.frequency.linearRampToValueAtTime(1100, t0 + t + 0.4167);
-      o.frequency.linearRampToValueAtTime(700, t0 + t + 0.8333);
-    }
-    o.connect(og); og.connect(g);
-    o.start(t0); o.stop(t0 + dur + 0.05);
-    alertNodes.push(o);
-  });
+  /* pulsos do grilo: ciclo de 150 ms, som nos primeiros 70 ms */
+  for(var t = 0; t < dur; t += 0.15){
+    g.gain.setValueAtTime(0.0001, t0 + t);
+    g.gain.exponentialRampToValueAtTime(0.9, t0 + t + 0.005);
+    g.gain.setValueAtTime(0.9, t0 + t + 0.065);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + t + 0.07);
+  }
+  g.gain.setValueAtTime(0.0001, t0 + dur);
+  var o = ctx.createOscillator();
+  o.type = "sine";
+  o.frequency.setValueAtTime(4200, t0);
+  o.connect(g);
+  o.start(t0); o.stop(t0 + dur + 0.05);
+  alertNodes.push(o);
 }
 function updateGpsIndicator(){
   var boxes = document.querySelectorAll("[data-gpsstate]");
