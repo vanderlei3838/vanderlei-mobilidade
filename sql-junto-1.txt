@@ -1,0 +1,99 @@
+-- Parte 4: ondas de oferta e liberacao de agendados.
+create or replace function public.aplicar_oferta(p_id uuid)
+returns void language plpgsql security definer set search_path=public as $$
+declare v_next uuid; v_seg int;
+begin
+  select oferta_janela_seg into v_seg from public.configuracoes where id=1;
+  v_next:=public.escolher_motorista(p_id);
+  update public.corridas set
+    oferta_motorista_id=v_next,
+    oferta_expira_em=case when v_next is null then null
+      else now()+make_interval(secs=>greatest(10,coalesce(v_seg,20))) end,
+    oferta_aberta=(v_next is null), updated_at=now()
+  where id=p_id and status='procurando';
+end; $$;
+create or replace function public.avancar_ofertas()
+returns int language plpgsql security definer set search_path=public as $$
+declare r record; n int:=0;
+begin
+  for r in select id from public.corridas
+    where status='agendada' and agendada_para<=now()+interval '10 minutes'
+    for update skip locked loop
+    update public.corridas set status='procurando',updated_at=now() where id=r.id;
+    perform public.aplicar_oferta(r.id); n:=n+1;
+  end loop;
+  for r in select id,oferta_motorista_id from public.corridas
+    where status='procurando' and oferta_motorista_id is not null
+      and oferta_expira_em<now()
+    for update skip locked loop
+    update public.corridas set
+      oferta_tentados=array_append(coalesce(oferta_tentados,'{}'),r.oferta_motorista_id),
+      oferta_motorista_id=null,oferta_expira_em=null,updated_at=now()
+    where id=r.id;
+    perform public.aplicar_oferta(r.id); n:=n+1;
+  end loop;
+  return n;
+end; $$;
+revoke all on function public.avancar_ofertas() from public;
+grant execute on function public.avancar_ofertas() to anon,authenticated;
+-- Parte 5: recusar avanca a onda; aceitar so na vez (ou oferta aberta).
+create or replace function public.recusar_oferta(p_id uuid)
+returns setof public.corridas language plpgsql security definer set search_path=public as $$
+begin
+  if auth.uid() is null then raise exception 'precisa entrar'; end if;
+  update public.corridas set
+    oferta_tentados=array_append(coalesce(oferta_tentados,'{}'),auth.uid()),
+    oferta_motorista_id=null,oferta_expira_em=null,updated_at=now()
+  where id=p_id and status='procurando'
+    and (oferta_motorista_id=auth.uid() or oferta_aberta);
+  perform public.aplicar_oferta(p_id);
+  return query select * from public.corridas where id=p_id;
+end; $$;
+create or replace function public.aceitar_corrida(p_id uuid)
+returns setof public.corridas language plpgsql security definer set search_path=public as $$
+declare p public.perfis%rowtype; m public.mototaxistas%rowtype;
+begin
+  select * into p from public.perfis where id=auth.uid();
+  if not found or not p.aprovado or p.papel not in ('motoqueiro','admin') then
+    raise exception 'motorista nao aprovado'; end if;
+  if public.motorista_bloqueado(auth.uid()) then
+    raise exception 'comissao atrasada: bloqueado'; end if;
+  select * into m from public.mototaxistas where id=auth.uid()::text;
+  return query
+  update public.corridas set status='aceita',mototaxista=p.nome,
+    mototaxista_id=auth.uid(),moto_lat=m.lat,moto_lng=m.lng,
+    oferta_motorista_id=null,oferta_expira_em=null,updated_at=now()
+  where id=p_id and status='procurando'
+    and coalesce(tipo_veiculo,'moto')=coalesce(p.tipo_veiculo,'moto')
+    and (oferta_aberta or oferta_motorista_id=auth.uid() or oferta_motorista_id is null)
+  returning *;
+  if not found then raise exception 'fora da vez ou pedido ja aceito'; end if;
+end; $$;
+revoke all on function public.recusar_oferta(uuid) from public;
+revoke all on function public.aceitar_corrida(uuid) from public;
+grant execute on function public.recusar_oferta(uuid) to authenticated;
+grant execute on function public.aceitar_corrida(uuid) to authenticated;
+-- Parte 6: quem ve/atualiza corridas (vez, agendados e comercio).
+drop policy if exists "moto aprovado ou admin le corridas" on public.corridas;
+create policy "moto aprovado ou admin le corridas" on public.corridas
+  for select to authenticated using(
+    public.is_admin() or comercio_id=auth.uid()
+    or (public.is_moto_aprovado() and (
+      mototaxista_id=auth.uid()
+      or (status in ('procurando','agendada')
+        and coalesce(tipo_veiculo,'moto')=coalesce(
+          (select tipo_veiculo from public.perfis where id=auth.uid()),'moto')
+        and (status='agendada' or oferta_aberta
+             or oferta_motorista_id=auth.uid() or oferta_motorista_id is null)))));
+drop policy if exists "moto aceita e atualiza a sua" on public.corridas;
+create policy "moto aceita e atualiza a sua" on public.corridas
+  for update to authenticated using(
+    public.is_admin()
+    or (public.is_moto_aprovado() and (
+      mototaxista_id=auth.uid()
+      or (status='procurando'
+        and coalesce(tipo_veiculo,'moto')=coalesce(
+          (select tipo_veiculo from public.perfis where id=auth.uid()),'moto')
+        and (oferta_aberta or oferta_motorista_id=auth.uid()
+             or oferta_motorista_id is null)))))
+  with check(public.is_admin() or mototaxista_id=auth.uid());
