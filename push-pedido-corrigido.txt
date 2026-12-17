@@ -1,0 +1,607 @@
+// Vanderlei Mobilidade — Edge Function "bright-endpoint" (push com app fechado)
+//
+// Contrato:
+//   GET  -> health check em JSON, sem segredos.
+//   POST { titulo, corpo, tipo_veiculo, somente_admin? }
+//        -> envia Web Push para motoristas aprovados, livres e do tipo;
+//           o administrador aprovado recebe sempre. Com somente_admin=true,
+//           envia apenas para o administrador (teste seguro do Claudio).
+//
+// Secrets esperados no Supabase:
+//   VAPID_PRIVATE_KEY e, opcionalmente, VAPID_SUBJECT.
+// A chave pública abaixo é a mesma já embutida no aplicativo; ela não é segredo.
+// SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY são fornecidos pelo Supabase.
+//
+// Importante: nenhuma configuração é lida/inicializada no topo do arquivo.
+// Assim, um secret ausente ou malformado vira JSON de diagnóstico, em vez de
+// derrubar o worker inteiro com WORKER_ERROR antes mesmo de responder.
+import { buildPushPayload } from "npm:@block65/webcrypto-web-push@2.0.0";
+
+const VAPID_PUBLIC_KEY =
+  "BHOJ8_AqMvF3CQg3iIgjwxICTm7tI2zXGxDUNWJ3lvo2SJYNzhi45X5tGtUsMtr1R3ACv7543OnXDm_cFISb0eU";
+const DEFAULT_SUBJECT = "mailto:williamvanderlei2@gmail.com";
+const APP_URL = "https://vanderlei3838.github.io/vanderlei-mobilidade/";
+
+const CORS_HEADERS: Record<string, string> = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+};
+
+type JsonObject = Record<string, unknown>;
+
+function jsonResponse(body: JsonObject, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      ...CORS_HEADERS,
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
+function cleanValue(value: string | undefined | null): string {
+  let cleaned = String(value ?? "").trim();
+  // Aceita valores colados com aspas simples/duplas ao redor, inclusive
+  // mais de uma camada acidental. Não registra o valor em nenhum log.
+  for (let i = 0; i < 3; i++) {
+    if (
+      cleaned.length >= 2 &&
+      ((cleaned.startsWith('"') && cleaned.endsWith('"')) ||
+        (cleaned.startsWith("'") && cleaned.endsWith("'")))
+    ) {
+      cleaned = cleaned.slice(1, -1).trim();
+    } else {
+      break;
+    }
+  }
+  return cleaned;
+}
+
+function normalizeBase64Url(value: string): string {
+  return cleanValue(value)
+    .replace(/\s+/g, "")
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/g, "");
+}
+
+function base64UrlDecodedLength(value: string): number | null {
+  const normalized = normalizeBase64Url(value);
+  if (!normalized || !/^[A-Za-z0-9_-]+$/.test(normalized)) return null;
+  try {
+    const padded = normalized.replace(/-/g, "+").replace(/_/g, "/") +
+      "=".repeat((4 - (normalized.length % 4)) % 4);
+    return atob(padded).length;
+  } catch {
+    return null;
+  }
+}
+
+function normalizePrivateKey(value: string | undefined): string {
+  let cleaned = cleanValue(value);
+
+  // Se alguém salvou a JWK inteira como JSON, usa somente o campo "d".
+  if (cleaned.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(cleaned) as JsonObject;
+      if (typeof parsed.d === "string") cleaned = parsed.d;
+    } catch {
+      // Mantém o valor limpo; a validação de comprimento reprova abaixo.
+    }
+  }
+
+  // Também aceita um eventual prefixo de variável colado junto do valor.
+  cleaned = cleaned.replace(/^VAPID_PRIVATE_KEY\s*=\s*/i, "");
+  return normalizeBase64Url(cleaned);
+}
+
+function normalizeSubject(value: string | undefined): string {
+  let subject = cleanValue(value).replace(/^VAPID_SUBJECT\s*=\s*/i, "");
+  subject = cleanValue(subject);
+  if (!subject) return DEFAULT_SUBJECT;
+  if (/^mailto:/i.test(subject)) {
+    return "mailto:" + subject.slice("mailto:".length).trim();
+  }
+  if (/^https:\/\//i.test(subject)) return subject;
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(subject)) return "mailto:" + subject;
+  return DEFAULT_SUBJECT;
+}
+
+interface RuntimeConfig {
+  supabaseUrl: string;
+  serviceRoleKey: string;
+  vapidPrivateKey: string;
+  vapidSubject: string;
+  publicSecretPresent: boolean;
+  publicSecretLength: number;
+  publicSecretMatchesApp: boolean;
+  privateKeyPresent: boolean;
+  privateKeyLength: number;
+  privateKeyDecodedLength: number | null;
+  subjectPresent: boolean;
+  subjectLength: number;
+  problems: string[];
+}
+
+function readConfig(): RuntimeConfig {
+  const supabaseUrl = cleanValue(Deno.env.get("SUPABASE_URL")).replace(
+    /\/+$/g,
+    "",
+  );
+  const serviceRoleKey = cleanValue(Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"));
+  const publicSecretRaw = Deno.env.get("VAPID_PUBLIC_KEY");
+  const publicSecret = normalizeBase64Url(cleanValue(publicSecretRaw));
+  const privateRaw = Deno.env.get("VAPID_PRIVATE_KEY");
+  const vapidPrivateKey = normalizePrivateKey(privateRaw);
+  const privateKeyDecodedLength = vapidPrivateKey
+    ? base64UrlDecodedLength(vapidPrivateKey)
+    : null;
+  const subjectRaw = Deno.env.get("VAPID_SUBJECT");
+  const vapidSubject = normalizeSubject(subjectRaw);
+
+  const problems: string[] = [];
+  if (!supabaseUrl) problems.push("SUPABASE_URL ausente");
+  if (!serviceRoleKey) problems.push("SUPABASE_SERVICE_ROLE_KEY ausente");
+  if (!vapidPrivateKey) {
+    problems.push("VAPID_PRIVATE_KEY ausente");
+  } else if (privateKeyDecodedLength !== 32) {
+    problems.push("VAPID_PRIVATE_KEY com formato/comprimento inválido");
+  }
+  if (base64UrlDecodedLength(VAPID_PUBLIC_KEY) !== 65) {
+    problems.push("chave pública VAPID do aplicativo inválida");
+  }
+
+  return {
+    supabaseUrl,
+    serviceRoleKey,
+    vapidPrivateKey,
+    vapidSubject,
+    publicSecretPresent: Boolean(cleanValue(publicSecretRaw)),
+    publicSecretLength: publicSecret.length,
+    publicSecretMatchesApp: publicSecret === VAPID_PUBLIC_KEY,
+    privateKeyPresent: Boolean(cleanValue(privateRaw)),
+    privateKeyLength: vapidPrivateKey.length,
+    privateKeyDecodedLength,
+    subjectPresent: Boolean(cleanValue(subjectRaw)),
+    subjectLength: cleanValue(subjectRaw).length,
+    problems,
+  };
+}
+
+function publicConfigStatus(config: RuntimeConfig): JsonObject {
+  return {
+    supabase_url_presente: Boolean(config.supabaseUrl),
+    service_role_presente: Boolean(config.serviceRoleKey),
+    service_role_comprimento: config.serviceRoleKey.length,
+    vapid_publica_do_app_comprimento: VAPID_PUBLIC_KEY.length,
+    vapid_publica_secret_presente: config.publicSecretPresent,
+    vapid_publica_secret_comprimento: config.publicSecretLength,
+    vapid_publica_secret_confere_com_app: config.publicSecretMatchesApp,
+    vapid_privada_presente: config.privateKeyPresent,
+    vapid_privada_comprimento: config.privateKeyLength,
+    vapid_privada_bytes: config.privateKeyDecodedLength,
+    vapid_subject_presente: config.subjectPresent,
+    vapid_subject_comprimento: config.subjectLength,
+    problemas: config.problems,
+  };
+}
+
+class RestError extends Error {
+  status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+async function restRequest(
+  config: RuntimeConfig,
+  path: string,
+  init: RequestInit = {},
+): Promise<Response> {
+  const headers = new Headers(init.headers);
+  headers.set("apikey", config.serviceRoleKey);
+  headers.set("Authorization", `Bearer ${config.serviceRoleKey}`);
+  headers.set("Content-Type", "application/json");
+  return await fetch(`${config.supabaseUrl}/rest/v1/${path}`, {
+    ...init,
+    headers,
+    signal: init.signal ?? AbortSignal.timeout(10000),
+  });
+}
+
+async function restSelect<T>(
+  config: RuntimeConfig,
+  path: string,
+): Promise<T[]> {
+  const response = await restRequest(config, path, { method: "GET" });
+  const text = await response.text();
+  if (!response.ok) {
+    throw new RestError(
+      response.status,
+      `REST ${path.split("?")[0]} respondeu ${response.status}: ${
+        text.slice(0, 240)
+      }`,
+    );
+  }
+  try {
+    const parsed = text ? JSON.parse(text) : [];
+    return Array.isArray(parsed) ? parsed as T[] : [];
+  } catch {
+    throw new RestError(response.status, `REST ${path.split("?")[0]} retornou JSON inválido`);
+  }
+}
+
+async function restCount(
+  config: RuntimeConfig,
+  path: string,
+): Promise<number | null> {
+  try {
+    const response = await restRequest(config, path, {
+      method: "HEAD",
+      headers: { Prefer: "count=exact" },
+    });
+    await response.body?.cancel().catch(() => undefined);
+    if (!response.ok) return null;
+    const range = response.headers.get("content-range") || "";
+    const total = range.split("/")[1];
+    const parsed = Number(total);
+    return Number.isFinite(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+interface SubscriptionRow {
+  endpoint?: unknown;
+  p256dh?: unknown;
+  auth?: unknown;
+  user_id?: unknown;
+  tipo_veiculo?: unknown;
+}
+
+interface ProfileRow {
+  id?: unknown;
+  papel?: unknown;
+  aprovado?: unknown;
+  tipo_veiculo?: unknown;
+}
+
+interface OnlineRow {
+  id?: unknown;
+}
+
+function asString(value: unknown): string {
+  return typeof value === "string" ? value : "";
+}
+
+function normalizeTipo(value: unknown): "moto" | "carro" {
+  return String(value ?? "").toLowerCase() === "carro" ? "carro" : "moto";
+}
+
+function endpointHost(endpoint: string): string {
+  try {
+    return new URL(endpoint).host;
+  } catch {
+    return "endpoint-invalido";
+  }
+}
+
+async function deleteSubscription(
+  config: RuntimeConfig,
+  endpoint: string,
+): Promise<boolean> {
+  try {
+    const response = await restRequest(
+      config,
+      `push_subscriptions?endpoint=eq.${encodeURIComponent(endpoint)}`,
+      { method: "DELETE", headers: { Prefer: "return=minimal" } },
+    );
+    await response.body?.cancel().catch(() => undefined);
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function handleHealth(): Promise<Response> {
+  const config = readConfig();
+  let database: JsonObject = { ok: false, erro: "configuração incompleta" };
+
+  if (config.supabaseUrl && config.serviceRoleKey) {
+    const [subscriptions, livres, admins] = await Promise.all([
+      restCount(config, "push_subscriptions?select=id"),
+      restCount(config, "mototaxistas?select=id&status=eq.livre"),
+      restCount(
+        config,
+        "perfis?select=id&papel=eq.admin&aprovado=eq.true",
+      ),
+    ]);
+    database = {
+      ok: subscriptions !== null && livres !== null && admins !== null,
+      push_subscriptions: subscriptions,
+      motoristas_livres: livres,
+      administradores_aprovados: admins,
+    };
+  }
+
+  return jsonResponse({
+    ok: config.problems.length === 0 && database.ok === true,
+    servico: "vanderlei-push",
+    versao: "2026-12-17-webcrypto",
+    config: publicConfigStatus(config),
+    banco: database,
+  });
+}
+
+async function handlePost(req: Request): Promise<Response> {
+  const config = readConfig();
+  if (config.problems.length > 0) {
+    return jsonResponse({
+      ok: false,
+      erro: "configuração incompleta ou inválida",
+      config: publicConfigStatus(config),
+    }, 500);
+  }
+
+  let input: JsonObject;
+  try {
+    const parsed = await req.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error("corpo não é objeto");
+    }
+    input = parsed as JsonObject;
+  } catch {
+    return jsonResponse({ ok: false, erro: "JSON inválido" }, 400);
+  }
+
+  const tipo = normalizeTipo(input.tipo_veiculo);
+  const somenteAdmin = input.somente_admin === true ||
+    String(input.somente_admin ?? "").toLowerCase() === "true";
+  const titulo = asString(input.titulo).trim() ||
+    (tipo === "carro"
+      ? "🚗 Pedido de carro novo!"
+      : "🏍️ Pedido novo — Vanderlei Mobilidade");
+  const corpo = asString(input.corpo).trim() ||
+    "Tem pedido novo esperando. Abra o aplicativo!";
+
+  let subscriptions: SubscriptionRow[];
+  let online: OnlineRow[];
+  try {
+    [subscriptions, online] = await Promise.all([
+      restSelect<SubscriptionRow>(
+        config,
+        "push_subscriptions?select=endpoint,p256dh,auth,user_id,tipo_veiculo",
+      ),
+      restSelect<OnlineRow>(
+        config,
+        "mototaxistas?select=id&status=eq.livre",
+      ),
+    ]);
+  } catch (error) {
+    const status = error instanceof RestError ? error.status : 502;
+    return jsonResponse({
+      ok: false,
+      erro: "falha ao consultar inscrições/motoristas",
+      codigo: status,
+      detalhe: error instanceof Error ? error.message.slice(0, 300) : "erro desconhecido",
+    }, 502);
+  }
+
+  const userIds = Array.from(
+    new Set(
+      subscriptions.map((row) => asString(row.user_id)).filter(Boolean),
+    ),
+  );
+  const profilesById = new Map<string, ProfileRow>();
+  try {
+    // Consulta em lotes para não montar uma URL gigante se a base crescer.
+    for (let i = 0; i < userIds.length; i += 100) {
+      const batch = userIds.slice(i, i + 100);
+      const filter = batch.map((id) => encodeURIComponent(id)).join(",");
+      const profiles = await restSelect<ProfileRow>(
+        config,
+        `perfis?select=id,papel,aprovado,tipo_veiculo&id=in.(${filter})`,
+      );
+      for (const profile of profiles) {
+        const id = asString(profile.id);
+        if (id) profilesById.set(id, profile);
+      }
+    }
+  } catch (error) {
+    const status = error instanceof RestError ? error.status : 502;
+    return jsonResponse({
+      ok: false,
+      erro: "falha ao consultar perfis",
+      codigo: status,
+      detalhe: error instanceof Error ? error.message.slice(0, 300) : "erro desconhecido",
+    }, 502);
+  }
+
+  const onlineIds = new Set(
+    online.map((row) => asString(row.id)).filter(Boolean),
+  );
+  const payloadData = {
+    title: titulo.slice(0, 120),
+    body: corpo.slice(0, 500),
+    tag: "vanderlei-pedido",
+    url: APP_URL,
+  };
+
+  let elegiveis = 0;
+  let enviados = 0;
+  let falhas = 0;
+  let removidos = 0;
+  const ignorados: Record<string, number> = {
+    sem_perfil: 0,
+    nao_aprovado: 0,
+    somente_admin: 0,
+    tipo_diferente: 0,
+    nao_livre: 0,
+    subscription_invalida: 0,
+  };
+  const detalhes: JsonObject[] = [];
+
+  for (const row of subscriptions) {
+    const userId = asString(row.user_id);
+    const profile = profilesById.get(userId);
+    if (!profile) {
+      ignorados.sem_perfil++;
+      continue;
+    }
+    if (profile.aprovado !== true) {
+      ignorados.nao_aprovado++;
+      continue;
+    }
+
+    const isAdmin = asString(profile.papel) === "admin";
+    if (somenteAdmin && !isAdmin) {
+      ignorados.somente_admin++;
+      continue;
+    }
+    if (!isAdmin) {
+      const profileTipo = normalizeTipo(
+        profile.tipo_veiculo ?? row.tipo_veiculo,
+      );
+      const subscriptionTipo = normalizeTipo(row.tipo_veiculo);
+      if (profileTipo !== tipo || subscriptionTipo !== tipo) {
+        ignorados.tipo_diferente++;
+        continue;
+      }
+      if (!onlineIds.has(userId)) {
+        ignorados.nao_livre++;
+        continue;
+      }
+    }
+
+    const endpoint = asString(row.endpoint).trim();
+    const p256dh = normalizeBase64Url(asString(row.p256dh));
+    const auth = normalizeBase64Url(asString(row.auth));
+    let endpointUrl: URL | null = null;
+    try {
+      endpointUrl = new URL(endpoint);
+    } catch {
+      endpointUrl = null;
+    }
+    if (
+      !endpointUrl || endpointUrl.protocol !== "https:" ||
+      base64UrlDecodedLength(p256dh) !== 65 ||
+      (base64UrlDecodedLength(auth) ?? 0) < 16
+    ) {
+      ignorados.subscription_invalida++;
+      detalhes.push({
+        host: endpointHost(endpoint),
+        admin: isAdmin,
+        resultado: "subscription_invalida",
+      });
+      continue;
+    }
+
+    elegiveis++;
+    try {
+      const payload = await buildPushPayload(
+        {
+          data: payloadData,
+          options: { ttl: 120, urgency: "high", topic: "vanderlei-pedido" },
+        },
+        {
+          endpoint,
+          expirationTime: null,
+          keys: { p256dh, auth },
+        },
+        {
+          subject: config.vapidSubject,
+          publicKey: VAPID_PUBLIC_KEY,
+          privateKey: config.vapidPrivateKey,
+        },
+      );
+
+      const response = await fetch(endpoint, {
+        ...payload,
+        signal: AbortSignal.timeout(10000),
+      });
+      const status = response.status;
+      await response.body?.cancel().catch(() => undefined);
+
+      if (status >= 200 && status < 300) {
+        enviados++;
+        detalhes.push({
+          host: endpointUrl.host,
+          admin: isAdmin,
+          resultado: "enviado",
+          codigo: status,
+        });
+      } else {
+        falhas++;
+        let removida = false;
+        if (status === 404 || status === 410) {
+          removida = await deleteSubscription(config, endpoint);
+          if (removida) removidos++;
+        }
+        detalhes.push({
+          host: endpointUrl.host,
+          admin: isAdmin,
+          resultado: "falha_push",
+          codigo: status,
+          removida,
+        });
+      }
+    } catch (error) {
+      falhas++;
+      detalhes.push({
+        host: endpointUrl.host,
+        admin: isAdmin,
+        resultado: "erro_envio",
+        detalhe: error instanceof Error
+          ? `${error.name}: ${error.message}`.slice(0, 240)
+          : "erro desconhecido",
+      });
+    }
+  }
+
+  return jsonResponse({
+    ok: falhas === 0,
+    tipo_veiculo: tipo,
+    somente_admin: somenteAdmin,
+    subscriptions: subscriptions.length,
+    motoristas_livres: onlineIds.size,
+    elegiveis,
+    enviados,
+    falhas,
+    removidos,
+    ignorados,
+    detalhes,
+  }, falhas > 0 && enviados === 0 && elegiveis > 0 ? 502 : 200);
+}
+
+Deno.serve(async (req: Request): Promise<Response> => {
+  try {
+    if (req.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+    if (req.method === "GET" || req.method === "HEAD") {
+      const response = await handleHealth();
+      if (req.method === "HEAD") {
+        return new Response(null, {
+          status: response.status,
+          headers: response.headers,
+        });
+      }
+      return response;
+    }
+    if (req.method === "POST") return await handlePost(req);
+    return jsonResponse({ ok: false, erro: "método não permitido" }, 405);
+  } catch (error) {
+    // Última barreira: nunca deixar uma exceção virar WORKER_ERROR opaco.
+    return jsonResponse({
+      ok: false,
+      erro: "erro interno tratado",
+      detalhe: error instanceof Error
+        ? `${error.name}: ${error.message}`.slice(0, 300)
+        : "erro desconhecido",
+    }, 500);
+  }
+});
