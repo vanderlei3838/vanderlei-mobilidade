@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#073d24">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#020613">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -297,6 +297,287 @@
     .brand h1{font-size:24px}
     .wrap{padding:0 18px 34px}
   }
+
+  /* ============================================================
+     VANDERLEI NEON FUTURISTA v23 — tema visual de todos os painéis
+     Passageiro, motorista, comércio, administrador, login/cadastro,
+     relatórios, modais/alertas, navegação e instalação.
+     Somente CSS: nenhuma lógica, preço ou regra foi alterada.
+     ============================================================ */
+  :root{
+    --neon-bg:#020613;
+    --neon-bg2:#04101f;
+    --neon-panel:#06182e;
+    --neon-panel2:#08203c;
+    --neon-panel3:#0a2a4d;
+    --neon-cyan:#00e5ff;
+    --neon-cyan-soft:#8ff4ff;
+    --neon-yellow:#ffe600;
+    --neon-gold:#ffc400;
+    --neon-green:#00ff9d;
+    --neon-red:#ff2e3e;
+    --neon-text:#f7fdff;
+    --neon-muted:#c9ecf7;
+    --neon-line:rgba(0,229,255,.62);
+    --neon-line-soft:rgba(0,229,255,.34);
+    --neon-glow:0 0 0 1px rgba(0,229,255,.20),0 0 18px rgba(0,229,255,.20),0 14px 34px rgba(0,0,0,.48);
+  }
+  html{background:var(--neon-bg);color-scheme:dark;scrollbar-color:#0e6f8f #020613}
+  body{
+    background:
+      radial-gradient(720px 420px at 8% -80px,rgba(0,229,255,.20),transparent 62%),
+      radial-gradient(680px 420px at 102% 180px,rgba(255,230,0,.13),transparent 60%),
+      linear-gradient(180deg,#03101f 0%,var(--neon-bg) 420px,#01040d 100%);
+    color:var(--neon-text);
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      linear-gradient(rgba(0,229,255,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,229,255,.045) 1px,transparent 1px);
+    background-size:34px 34px;
+    mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 78%);
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 78%);
+  }
+  ::selection{background:var(--neon-yellow);color:#111300}
+  a{color:var(--neon-cyan-soft)}
+  button,input,select,textarea{color:var(--neon-text)}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:3px solid var(--neon-yellow);outline-offset:2px;
+  }
+  h1,h2,h3,h4{color:#fff}
+  .card h2,.installcard h2{text-shadow:0 0 14px rgba(0,229,255,.38)}
+  .card .sub,.hint,.foot,.maplegend,.empty,.statusmsg,.item .iline,.histline,.stepslist{
+    color:var(--neon-muted) !important;
+  }
+  .hint b,.card .sub b{color:var(--neon-yellow)}
+  label.flabel{color:var(--neon-cyan-soft);letter-spacing:.15px}
+  .ok,.couponok{color:var(--neon-green)}
+  .err{color:#ff7b86}
+
+  /* topo / marca */
+  header{
+    background:
+      radial-gradient(520px 220px at 12% -40px,rgba(0,229,255,.34),transparent 64%),
+      radial-gradient(420px 200px at 96% -30px,rgba(255,196,0,.24),transparent 62%),
+      linear-gradient(145deg,#082a4d 0%,#031326 58%,#020613 100%);
+    border-bottom:2px solid var(--neon-cyan);
+    box-shadow:0 0 24px rgba(0,229,255,.34),0 16px 38px rgba(0,0,0,.55);
+  }
+  .brand .badge{
+    background:linear-gradient(145deg,var(--neon-yellow),var(--neon-gold));
+    border:2px solid #fff3a6;
+    box-shadow:0 0 18px rgba(255,230,0,.55),inset 0 0 12px rgba(255,255,255,.45);
+  }
+  .brand h1{color:#fff;text-shadow:0 0 16px rgba(0,229,255,.65)}
+  .brand p{color:#d8f7ff}
+  .conn{color:#d8f7ff;font-weight:700}
+  .conn .dot{background:var(--neon-gold);box-shadow:0 0 10px var(--neon-gold)}
+  .conn.on .dot{background:var(--neon-green);box-shadow:0 0 12px var(--neon-green)}
+
+  /* abas principais: passageiro / motorista / comércio / administrador */
+  .modes{
+    background:rgba(4,20,40,.96);border:1.5px solid var(--neon-line);
+    box-shadow:var(--neon-glow);padding:6px;gap:5px;
+  }
+  .modes button{
+    color:#dff8ff;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.20);
+  }
+  .modes button.active{
+    background:linear-gradient(145deg,var(--neon-yellow),var(--neon-gold));color:#171300;
+    border-color:#fff3a6;box-shadow:0 0 18px rgba(255,230,0,.48);
+  }
+
+  /* painéis e cartões de TODAS as telas */
+  .card,.mapcard,.installcard,.livebox,.earn,.drivercard,.paybox,.stat,
+  .chatbox,.bairrobox,.suglist,.item,.req,.rideinfo,.ratebox,.pricebox{
+    background:linear-gradient(160deg,rgba(10,42,77,.96),rgba(3,16,34,.98)) !important;
+    color:var(--neon-text) !important;
+    border:1.5px solid var(--neon-line);
+    box-shadow:var(--neon-glow);
+  }
+  .card,.mapcard,.installcard{border-radius:20px}
+  .installcard h2{color:var(--neon-yellow)}
+  .installcard p,.installcard ol{color:#e8fbff}
+  .installcard .hint{color:#d8f7ff !important}
+  .resumebar,.warnbox,.peakwarn{
+    background:linear-gradient(160deg,#3a2b00,#171100) !important;color:#fff7cc !important;
+    border:2px solid var(--neon-gold);box-shadow:0 0 16px rgba(255,196,0,.28);
+  }
+  .warnbox b,.peakwarn{color:var(--neon-yellow) !important}
+  .dangerbox{
+    background:linear-gradient(160deg,#3d050b,#170208) !important;color:#ffe3e6 !important;
+    border:2px solid var(--neon-red);box-shadow:0 0 16px rgba(255,46,62,.30);
+  }
+  .dangerbox b{color:#ff8a94 !important}
+  #confirmBox{border-color:var(--neon-yellow);box-shadow:0 0 22px rgba(255,230,0,.38)}
+
+  /* mapa HUD */
+  .mapbox{background:#031326}
+  .mapbox img{filter:invert(92%) hue-rotate(178deg) saturate(.95) brightness(1.65) contrast(.98)}
+  .maplegend{border-top:1px solid var(--neon-line-soft);font-weight:700}
+  .maplegend i{border-color:#eaffff;box-shadow:0 0 9px rgba(0,229,255,.65)}
+  .mapcredit a{color:#aeeaff}
+  .pin .tag{border:1.5px solid rgba(255,255,255,.9);box-shadow:0 0 14px rgba(0,229,255,.55)}
+  .pin.me .tag{background:#0077ff}.pin.me .dotp{background:#00cfff}
+  .pin.dest .tag{background:#d90429}.pin.dest .dotp{background:var(--neon-red)}
+  .pin.moto .tag{background:var(--neon-gold);color:#171300}
+  .pin.moto .dotp{background:var(--neon-yellow)}
+  .livebox .lt{color:var(--neon-yellow);text-shadow:0 0 14px rgba(255,230,0,.45)}
+  .livebox .lm{color:#e8fbff}
+  .livebox.warn{border-color:var(--neon-gold)}
+  .gpsstate{background:#08203c;color:#e8fbff;border:1.5px solid var(--neon-line-soft)}
+  .gpsstate.ok{background:#003d2a;color:#c9ffe9;border-color:var(--neon-green)}
+  .gpsstate.bad{background:#3d050b;color:#ffe3e6;border-color:var(--neon-red)}
+
+  /* campos: login, cadastro, passageiro, motorista, comércio e admin */
+  input[type=text],input[type=tel],input[type=email],input[type=password],
+  input[type=number],input[type=datetime-local],input[type=date],input[type=file],
+  select,textarea.comment,textarea.sql{
+    background:#020d1d !important;color:#fff !important;
+    border:2px solid rgba(0,229,255,.58) !important;
+    box-shadow:inset 0 0 16px rgba(0,229,255,.07);
+    color-scheme:dark;
+  }
+  input::placeholder,textarea::placeholder{color:#a9ddef;opacity:1}
+  input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,
+  input[type=password]:focus,input[type=number]:focus,
+  input[type=datetime-local]:focus,input[type=date]:focus,select:focus,textarea:focus{
+    border-color:var(--neon-yellow) !important;background:#04162c !important;
+    box-shadow:0 0 0 2px rgba(255,230,0,.25),0 0 18px rgba(0,229,255,.28);
+  }
+  input[readonly]{background:#071a33 !important;color:#d8f7ff !important}
+  input[type=file]{border-style:dashed !important}
+  select option{background:#06182e;color:#fff}
+  .checkline{color:#fff}
+  .checkline input{accent-color:var(--neon-yellow)}
+  textarea.sql{color:#b9ffe2 !important;border-color:rgba(0,255,157,.55) !important}
+  input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 1000px #020d1d inset;caret-color:#fff}
+
+  /* botões grandes, fortes para rua e sol */
+  .btn{border:1.5px solid transparent;letter-spacing:.1px}
+  .btn-go{
+    background:linear-gradient(145deg,var(--neon-yellow),var(--neon-gold));color:#171300;
+    border-color:#fff3a6;box-shadow:0 0 20px rgba(255,230,0,.48),0 10px 24px rgba(0,0,0,.45);
+  }
+  .btn-gps{
+    background:linear-gradient(145deg,#00cfff,#0077ff);color:#00131f;
+    border-color:#b8f6ff;box-shadow:0 0 20px rgba(0,229,255,.48),0 10px 24px rgba(0,0,0,.45);
+  }
+  .btn-green,.btn-wa{
+    background:linear-gradient(145deg,#00ff9d,#00c853);color:#00240f;
+    border-color:#b9ffe2;box-shadow:0 0 18px rgba(0,255,157,.38),0 10px 24px rgba(0,0,0,.45);
+  }
+  .btn-ghost{
+    background:rgba(0,229,255,.09);color:#f2fdff;border:2px solid var(--neon-line);
+    box-shadow:inset 0 0 14px rgba(0,229,255,.08);
+  }
+  .btn-danger{background:#2b0409;color:#ffb3ba;border:2px solid var(--neon-red)}
+  .btn-emergency{
+    background:linear-gradient(145deg,#ff2e3e,#b3001b);color:#fff;border-color:#ffb3ba;
+    box-shadow:0 0 20px rgba(255,46,62,.50);
+  }
+  .linkbtn{color:var(--neon-yellow)}
+
+  /* escolhas, favoritos, subtabs e estado do motorista */
+  .chip,.subtabs button,.favbtn,.driverstate button{
+    background:#04162c;color:#eaffff;border:2px solid rgba(0,229,255,.52);
+    box-shadow:inset 0 0 12px rgba(0,229,255,.06);
+  }
+  .chip.active,.subtabs button.active{
+    background:linear-gradient(145deg,var(--neon-yellow),var(--neon-gold));
+    border-color:#fff3a6;color:#171300;box-shadow:0 0 16px rgba(255,230,0,.45);
+  }
+  .favbtn small{color:#bdefff}
+  .driverstate button.on-livre{background:#00c853;border-color:#b9ffe2;color:#00240f;box-shadow:0 0 16px rgba(0,255,157,.45)}
+  .driverstate button.on-ocupado{background:#ff9100;border-color:#ffe0b2;color:#2a1400;box-shadow:0 0 16px rgba(255,145,0,.45)}
+  .driverstate button.on-offline{background:#35566e;border-color:#9fd8ea;color:#fff}
+
+  /* listas, sugestões, bairros e ruas */
+  .suglist button,.bairrolist button{
+    background:#04162c;color:#fff;border-bottom:1px solid rgba(0,229,255,.24);
+  }
+  .suglist button:active,.bairrolist button:active{background:#0a2a4d}
+  .bairrolist{border-top-color:rgba(0,229,255,.24)}
+
+  /* preço, corrida, acompanhamento e avaliação */
+  .pricebox{border:2px dashed var(--neon-yellow) !important}
+  .pricebox .pl,.pricebox .pd{color:#fff3a6}
+  .pricebox .pv{color:var(--neon-yellow);text-shadow:0 0 16px rgba(255,230,0,.55)}
+  .statusbig{color:#fff;text-shadow:0 0 14px rgba(0,229,255,.40)}
+  .steps div{color:#bdefff}
+  .steps div i{background:#123a5c}
+  .steps div.done{color:var(--neon-green)}.steps div.done i{background:var(--neon-green);box-shadow:0 0 10px rgba(0,255,157,.65)}
+  .steps div.now{color:var(--neon-yellow)}.steps div.now i{background:var(--neon-yellow);box-shadow:0 0 12px rgba(255,230,0,.70)}
+  .rideinfo div{border-bottom:1px solid rgba(0,229,255,.14)}
+  .rideinfo div:last-child{border-bottom:0}
+  .pulse{background:var(--neon-yellow)}
+  .ratebox{border-color:var(--neon-yellow) !important}
+  .stars{color:var(--neon-gold);text-shadow:0 0 10px rgba(255,196,0,.55)}
+  .stars .off,.ratebtns button{color:#466b82}
+  .ratebtns button.on{color:var(--neon-gold);text-shadow:0 0 16px rgba(255,196,0,.75)}
+  .drivercard img.face,.drivercard img.bike{border-color:var(--neon-yellow);background:#06182e;box-shadow:0 0 16px rgba(255,230,0,.35)}
+  .drivercard .dn{color:var(--neon-yellow)}
+  .drivercard .di{color:#e8fbff}
+
+  /* motorista: ganhos, pedidos e comissão */
+  .earn .el,.earn .ec{color:#d8f7ff}
+  .earn .ev{color:var(--neon-yellow);text-shadow:0 0 16px rgba(255,230,0,.55)}
+  .req{border:2px solid var(--neon-yellow) !important;box-shadow:0 0 20px rgba(255,230,0,.30)}
+  .req .rprice{color:var(--neon-green)}
+  .req .rwhen{color:#fff3a6}
+  .req .rline{color:#e8fbff}.req .rline b{color:#fff}
+  #driverStars{color:var(--neon-yellow) !important}
+  #driverCommission,#commissionTotal{color:var(--neon-green) !important}
+  .paybox{border:3px solid var(--neon-yellow) !important}
+  .paybox .pl{color:#d8f7ff}.paybox .pv{color:var(--neon-yellow);text-shadow:0 0 18px rgba(255,230,0,.55)}
+  .paybox .pd{color:#e8fbff}
+  .paybox.late{background:linear-gradient(160deg,#4a050d,#1c0206) !important;border-color:var(--neon-red) !important}
+  .paybox.late .pv{color:#fff}
+  .paybox.paid{border-color:var(--neon-green) !important}
+  .paybox.paid .pv{color:var(--neon-green)}
+
+  /* administrador, comércio, relatórios, itens e históricos */
+  .stats .stat,.stat.light{
+    background:linear-gradient(160deg,rgba(10,42,77,.96),rgba(3,16,34,.98)) !important;
+    color:#fff !important;border:1.5px solid var(--neon-line);box-shadow:var(--neon-glow);
+  }
+  .stat .sl,.stat.light .sl{color:#c9ecf7}
+  .stat .sv,.stat.light .sv{color:var(--neon-yellow)}
+  .item .iname{color:#fff}
+  .item .iprice,.histline .hp{color:var(--neon-green)}
+  .histline{border-bottom-color:rgba(0,229,255,.22);color:#e8fbff}
+  .badge-status{border:1px solid currentColor}
+  .bs-ok{background:#003d2a;color:#7dffc4}
+  .bs-wait{background:#3a2b00;color:#ffe600}
+  .bs-off{background:#233d52;color:#d8f7ff}
+  .bs-live{background:#3d2400;color:#ffbe55}
+  .bs-cancel{background:#3d050b;color:#ff8a94}
+  .bar{background:#0a2a4d;border:1px solid rgba(0,229,255,.30)}
+  .bar i{background:linear-gradient(90deg,#00cfff,var(--neon-green));box-shadow:0 0 12px rgba(0,229,255,.55)}
+  .barline{color:#e8fbff}
+  .docstatus.bad{color:#ff7b86}.docstatus.warn{color:var(--neon-yellow)}.docstatus.ok{color:var(--neon-green)}
+  .photoprev img,.adminphotos img{border-color:var(--neon-line);background:#06182e}
+  table{width:100%;border-collapse:collapse;color:#fff}
+  th,td{border-bottom:1px solid rgba(0,229,255,.26);padding:10px 8px;text-align:left}
+  th{color:var(--neon-cyan-soft);background:#08203c}
+  tr:nth-child(even) td{background:rgba(0,229,255,.045)}
+
+  /* chat rápido */
+  .chatmsg{background:#0a2a4d;color:#fff;border:1px solid rgba(0,229,255,.28)}
+  .chatmsg.me{background:#003d2a;border-color:rgba(0,255,157,.55)}
+  .chatmsg small{color:#bdefff}
+
+  /* avisos, rodapé e detalhes */
+  .toast{
+    background:#04162c;color:#fff;border:2px solid var(--neon-cyan);
+    box-shadow:0 0 22px rgba(0,229,255,.42),0 16px 38px rgba(0,0,0,.60);
+  }
+  .foot{color:#c9ecf7}
+  .foot a{color:var(--neon-yellow)}
+  hr{border:0;border-top:1px solid rgba(0,229,255,.30)}
+  .hidden{display:none !important}
+  @media (prefers-reduced-motion:reduce){body::before{mask-image:none;-webkit-mask-image:none}}
 </style>
 </head>
 <body>
