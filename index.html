@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#020613">
+<meta name="theme-color" content="#160b3d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -638,6 +638,259 @@
   .foot a .nicon{width:20px;height:20px;color:var(--neon-green)}
   @media (max-width:380px){.btn{font-size:16.5px;padding:15px 10px}.btn .nicon{width:23px;height:23px}}
   @media (prefers-reduced-motion:reduce){.nicon,.card::before,.card::after{filter:none}}
+
+  /* ============================================================
+     NEON ROXO AZUL MAPA REAL v25
+     Roxo e azul néon em todos os painéis + mapa de ruas reais.
+     Somente visual/mapa: preços e regras não foram alterados.
+     ============================================================ */
+  :root{
+    --neon-bg:#07021f; --neon-bg2:#0d0633;
+    --neon-panel:#180c46; --neon-panel2:#1d0f57; --neon-panel3:#25146b;
+    --neon-cyan:#38bdf8; --neon-cyan-soft:#a5d8ff;
+    --neon-yellow:#a855f7; --neon-gold:#7c3aed; --neon-green:#38bdf8;
+    --neon-red:#ff2e3e; --neon-text:#fbfaff; --neon-muted:#d9d2ff;
+    --neon-line:rgba(168,85,247,.68); --neon-line-soft:rgba(56,189,248,.38);
+    --neon-glow:0 0 0 1px rgba(168,85,247,.22),0 0 20px rgba(124,58,237,.34),0 14px 34px rgba(0,0,0,.52);
+    --pb-purple:#a855f7; --pb-violet:#7c3aed; --pb-blue:#2563eb;
+    --pb-sky:#38bdf8; --pb-light:#c4b5fd; --pb-ice:#bfdbfe;
+    --pb-grad:linear-gradient(135deg,#a855f7 0%,#6d28d9 42%,#2563eb 78%,#0ea5e9 100%);
+  }
+  html{background:var(--neon-bg);scrollbar-color:#6d28d9 #07021f}
+  body{
+    background:
+      radial-gradient(760px 440px at 4% -90px,rgba(168,85,247,.34),transparent 62%),
+      radial-gradient(720px 460px at 104% 170px,rgba(37,99,235,.34),transparent 62%),
+      linear-gradient(180deg,#160b3d 0%,var(--neon-bg) 430px,#030110 100%);
+  }
+  body::before{
+    background:
+      linear-gradient(rgba(168,85,247,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px);
+    background-size:34px 34px;
+  }
+  ::selection{background:#7c3aed;color:#fff}
+  a{color:var(--pb-ice)}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:3px solid var(--pb-sky);outline-offset:2px;
+  }
+  .card h2,.installcard h2{text-shadow:0 0 16px rgba(168,85,247,.62)}
+  .hint b,.card .sub b{color:var(--pb-light)}
+  label.flabel{color:var(--pb-light)}
+  label.flabel::before{color:var(--pb-sky);text-shadow:0 0 9px rgba(56,189,248,.9)}
+  .ok,.couponok{color:var(--pb-sky)}
+  header{
+    background:
+      radial-gradient(540px 230px at 10% -45px,rgba(168,85,247,.52),transparent 64%),
+      radial-gradient(460px 220px at 98% -35px,rgba(14,165,233,.46),transparent 62%),
+      linear-gradient(145deg,#2e1065 0%,#160b3d 55%,#071233 100%);
+    border-bottom:2px solid var(--pb-purple);
+    box-shadow:0 0 26px rgba(124,58,237,.48),0 16px 38px rgba(0,0,0,.58);
+  }
+  header::after{
+    background:linear-gradient(90deg,transparent 0 8%,var(--pb-purple) 8% 8.6%,transparent 8.6% 22%,var(--pb-sky) 22% 22.6%,transparent 22.6% 48%,var(--pb-purple) 48% 48.6%,transparent 48.6% 76%,var(--pb-blue) 76% 76.6%,transparent 76.6%);
+    filter:drop-shadow(0 0 6px rgba(168,85,247,.9));
+  }
+  .brand .badge{
+    background:var(--pb-grad);border:2px solid #ddd6fe;
+    box-shadow:0 0 20px rgba(168,85,247,.68),inset 0 0 12px rgba(255,255,255,.35);
+  }
+  .brand .badge svg{stroke:#fff !important;filter:drop-shadow(0 0 5px rgba(255,255,255,.65))}
+  .brand h1{text-shadow:0 0 17px rgba(168,85,247,.78)}
+  .brand p,.conn{color:#e9e4ff}
+  .conn .dot{background:var(--pb-purple);box-shadow:0 0 11px var(--pb-purple)}
+  .conn.on .dot{background:var(--pb-sky);box-shadow:0 0 12px var(--pb-sky)}
+  .modes{background:rgba(18,7,52,.97);border-color:var(--neon-line)}
+  .modes button{color:#eee9ff;background:rgba(124,58,237,.13);border-color:rgba(168,85,247,.34)}
+  .modes button .nicon{color:var(--pb-light)}
+  .modes button.active{
+    background:var(--pb-grad);color:#fff;border-color:#ddd6fe;
+    box-shadow:0 0 20px rgba(124,58,237,.62);
+  }
+  .modes button.active .nicon{color:#fff}
+  .card,.mapcard,.installcard,.livebox,.earn,.drivercard,.paybox,.stat,
+  .chatbox,.bairrobox,.suglist,.item,.req,.rideinfo,.ratebox,.pricebox{
+    background:linear-gradient(160deg,rgba(43,22,105,.97),rgba(10,5,38,.99)) !important;
+    border-color:var(--neon-line);
+  }
+  .installcard h2{color:#fff}
+  .installcard p,.installcard ol{color:#f1edff}
+  .installcard .hint{color:#ddd6fe !important}
+  .resumebar,.warnbox,.peakwarn{
+    background:linear-gradient(160deg,#2e1065,#12072f) !important;color:#f1edff !important;
+    border-color:var(--pb-purple);box-shadow:0 0 17px rgba(168,85,247,.36);
+  }
+  .warnbox b,.peakwarn{color:var(--pb-light) !important}
+  #confirmBox{border-color:var(--pb-purple);box-shadow:0 0 24px rgba(168,85,247,.48)}
+  .card::before,.installcard::before,.mapcard::before,.livebox::before,.chatbox::before,.item::before,.req::before,.stat::before{
+    border-top-color:var(--pb-purple);border-left-color:var(--pb-purple);
+    filter:drop-shadow(0 0 7px rgba(168,85,247,.9));
+  }
+  .card::after,.installcard::after,.mapcard::after,.livebox::after,.chatbox::after,.item::after,.req::after,.stat::after{
+    border-right-color:var(--pb-sky);border-bottom-color:var(--pb-sky);
+    filter:drop-shadow(0 0 7px rgba(56,189,248,.9));
+  }
+  .card h2 .nicon,.installcard h2 .nicon{color:var(--pb-light);filter:drop-shadow(0 0 8px rgba(168,85,247,.85))}
+  .nicon{filter:drop-shadow(0 0 6px rgba(168,85,247,.65))}
+  input[type=text],input[type=tel],input[type=email],input[type=password],
+  input[type=number],input[type=datetime-local],input[type=date],input[type=file],
+  select,textarea.comment,textarea.sql{
+    background:#0d0633 !important;border-color:rgba(168,85,247,.66) !important;
+    box-shadow:inset 0 0 16px rgba(124,58,237,.13);
+  }
+  input::placeholder,textarea::placeholder{color:#bdb2e8}
+  input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,
+  input[type=password]:focus,input[type=number]:focus,
+  input[type=datetime-local]:focus,input[type=date]:focus,select:focus,textarea:focus{
+    border-color:var(--pb-sky) !important;background:#150a45 !important;
+    box-shadow:0 0 0 2px rgba(56,189,248,.28),0 0 19px rgba(124,58,237,.42);
+  }
+  input[readonly]{background:#1b0f4d !important;color:#e9e4ff !important}
+  select option{background:#180c46;color:#fff}
+  .checkline input{accent-color:var(--pb-purple)}
+  textarea.sql{color:#bfdbfe !important;border-color:rgba(56,189,248,.62) !important}
+  input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #0d0633 inset}
+  .btn-go,.btn-gps,.btn-green,.btn-wa{
+    background:var(--pb-grad);color:#fff;border-color:#ddd6fe;
+    box-shadow:0 0 21px rgba(124,58,237,.55),0 10px 24px rgba(0,0,0,.48);
+    text-shadow:0 1px 8px rgba(0,0,0,.45);
+  }
+  .btn-go .nicon,.btn-gps .nicon,.btn-green .nicon,.btn-wa .nicon{color:#fff}
+  .btn-ghost{
+    background:rgba(124,58,237,.16);color:#fbfaff;border-color:rgba(168,85,247,.68);
+    box-shadow:inset 0 0 15px rgba(124,58,237,.16);
+  }
+  .btn-ghost .nicon,.linkbtn .nicon{color:var(--pb-sky)}
+  .linkbtn{color:var(--pb-light)}
+  .chip,.subtabs button,.favbtn,.driverstate button{
+    background:#150a45;color:#fbfaff;border-color:rgba(168,85,247,.58);
+    box-shadow:inset 0 0 13px rgba(124,58,237,.13);
+  }
+  .chip .nicon,.subtabs button .nicon,.driverstate button .nicon{color:var(--pb-light)}
+  .chip.active,.subtabs button.active{
+    background:var(--pb-grad);border-color:#ddd6fe;color:#fff;
+    box-shadow:0 0 18px rgba(124,58,237,.58);
+  }
+  .chip.active .nicon,.subtabs button.active .nicon{color:#fff}
+  .favbtn small{color:#cfc6ff}
+  .favbtn::before{color:var(--pb-light);text-shadow:0 0 11px rgba(168,85,247,.9)}
+  .driverstate button.on-livre{background:linear-gradient(135deg,#2563eb,#0ea5e9);border-color:#bfdbfe;color:#fff;box-shadow:0 0 18px rgba(37,99,235,.58)}
+  .driverstate button.on-ocupado{background:linear-gradient(135deg,#a855f7,#6d28d9);border-color:#ddd6fe;color:#fff;box-shadow:0 0 18px rgba(168,85,247,.58)}
+  .driverstate button.on-offline{background:#2a2150;border-color:#8b7fc7;color:#fff}
+  .driverstate button.on-livre .nicon,.driverstate button.on-ocupado .nicon{color:#fff}
+  .suglist button,.bairrolist button{background:#150a45;border-bottom-color:rgba(168,85,247,.28)}
+  .suglist button:active,.bairrolist button:active{background:#2e1065}
+  .suglist button::before,.bairrolist button::before{color:var(--pb-sky);text-shadow:0 0 9px rgba(56,189,248,.9)}
+  .bairrolist{border-top-color:rgba(168,85,247,.28)}
+  .pricebox{border-color:var(--pb-purple) !important}
+  .pricebox .pl,.pricebox .pd{color:#ddd6fe}
+  .pricebox .pv{color:var(--pb-sky);text-shadow:0 0 18px rgba(56,189,248,.72)}
+  .pricebox::after{color:rgba(168,85,247,.45)}
+  .statusbig{text-shadow:0 0 15px rgba(168,85,247,.58)}
+  .steps div{color:#cfc6ff}
+  .steps div i{background:#2e1065}
+  .steps div.done{color:var(--pb-sky)}.steps div.done i{background:var(--pb-sky);box-shadow:0 0 11px rgba(56,189,248,.75)}
+  .steps div.now{color:var(--pb-light)}.steps div.now i{background:var(--pb-purple);box-shadow:0 0 13px rgba(168,85,247,.85)}
+  .rideinfo div{border-bottom-color:rgba(168,85,247,.20)}
+  .pulse{background:var(--pb-purple)}
+  .ratebox{border-color:var(--pb-purple) !important}
+  .stars{color:var(--pb-light);text-shadow:0 0 11px rgba(168,85,247,.72)}
+  .stars .off,.ratebtns button{color:#5f5496}
+  .ratebtns button.on{color:var(--pb-light);text-shadow:0 0 17px rgba(168,85,247,.9)}
+  .drivercard img.face,.drivercard img.bike{border-color:var(--pb-purple);background:#180c46;box-shadow:0 0 17px rgba(168,85,247,.48)}
+  .drivercard .dn{color:var(--pb-light)}
+  .drivercard .di{color:#f1edff}
+  .earn .el,.earn .ec{color:#ddd6fe}
+  .earn .ev{color:var(--pb-sky);text-shadow:0 0 17px rgba(56,189,248,.68)}
+  .req{border-color:var(--pb-purple) !important;box-shadow:0 0 22px rgba(168,85,247,.42)}
+  .req .rprice{color:var(--pb-sky)}
+  .req .rwhen{color:#ddd6fe}
+  .req .rline{color:#f1edff}
+  #driverStars{color:var(--pb-light) !important}
+  #driverCommission,#commissionTotal{color:var(--pb-sky) !important}
+  .paybox{border-color:var(--pb-purple) !important}
+  .paybox .pl{color:#ddd6fe}.paybox .pv{color:var(--pb-sky);text-shadow:0 0 19px rgba(56,189,248,.68)}
+  .paybox .pd{color:#f1edff}
+  .paybox.paid{border-color:var(--pb-sky) !important}
+  .paybox.paid .pv{color:var(--pb-sky)}
+  .stats .stat,.stat.light{
+    background:linear-gradient(160deg,rgba(43,22,105,.97),rgba(10,5,38,.99)) !important;
+    border-color:var(--neon-line);
+  }
+  .stat .sl,.stat.light .sl{color:#ddd6fe}
+  .stat .sv,.stat.light .sv{color:var(--pb-sky)}
+  .item .iprice,.histline .hp{color:var(--pb-sky)}
+  .histline{border-bottom-color:rgba(168,85,247,.28);color:#f1edff}
+  .histline span{color:#cfc6ff !important}
+  .bs-ok{background:#0b2a5e;color:#bfdbfe}
+  .bs-wait{background:#2e1065;color:#ddd6fe}
+  .bs-off{background:#2a2150;color:#ddd6fe}
+  .bs-live{background:#1d0f57;color:#c4b5fd}
+  .bar{background:#1d0f57;border-color:rgba(168,85,247,.38)}
+  .bar i{background:linear-gradient(90deg,#a855f7,#2563eb,#38bdf8);box-shadow:0 0 13px rgba(124,58,237,.68)}
+  .barline{color:#f1edff}
+  .docstatus.warn{color:var(--pb-light)}.docstatus.ok{color:var(--pb-sky)}
+  .photoprev img,.adminphotos img{border-color:var(--neon-line);background:#180c46}
+  th{color:var(--pb-light);background:#1d0f57}
+  th,td{border-bottom-color:rgba(168,85,247,.32)}
+  tr:nth-child(even) td{background:rgba(124,58,237,.08)}
+  .chatmsg{background:#1d0f57;border-color:rgba(168,85,247,.38)}
+  .chatmsg.me{background:#123a7d;border-color:rgba(56,189,248,.62)}
+  .chatmsg small{color:#cfc6ff}
+  .toast{
+    background:#150a45;border-color:var(--pb-purple);
+    box-shadow:0 0 24px rgba(124,58,237,.55),0 16px 38px rgba(0,0,0,.62);
+  }
+  .foot{color:#ddd6fe}
+  .foot a{color:var(--pb-light)}
+  .foot a .nicon{color:var(--pb-sky)}
+  hr{border-top-color:rgba(168,85,247,.36)}
+  .gpsstate{background:#1d0f57;color:#f1edff;border-color:rgba(168,85,247,.42)}
+  .gpsstate.ok{background:#0b2a5e;color:#dbeafe;border-color:var(--pb-sky)}
+  .livebox .lt{color:var(--pb-light);text-shadow:0 0 15px rgba(168,85,247,.58)}
+  .livebox .lm{color:#f1edff}
+  .livebox.warn{border-color:var(--pb-purple)}
+
+  /* mapa de ruas reais: tiles OSM com véu roxo/azul + fallback salvo */
+  .mapbox{background:#0d0633;overflow:hidden}
+  .mapbox>img{filter:invert(94%) grayscale(25%) sepia(85%) hue-rotate(210deg) saturate(1.9) brightness(1.18) contrast(1.06)}
+  .realtiles{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .35s ease;touch-action:none;cursor:grab;background:#0d0633}
+  .realtiles:active{cursor:grabbing}
+  .mapbox.realmap-on .realtiles{opacity:1}
+  .realtiles img{
+    position:absolute;width:256px;height:256px;max-width:none;object-fit:fill;display:block;
+    filter:invert(94%) grayscale(25%) sepia(85%) hue-rotate(210deg) saturate(1.9) brightness(1.18) contrast(1.06);
+    user-select:none;-webkit-user-drag:none;pointer-events:none;
+  }
+  .mapbox::after{
+    content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:linear-gradient(145deg,rgba(124,58,237,.20),transparent 42%,rgba(14,165,233,.16));
+  }
+  .mapcontrols{position:absolute;right:10px;top:10px;z-index:6;display:flex;flex-direction:column;gap:8px}
+  .mapcontrols button{
+    width:48px;height:48px;border-radius:15px;border:2px solid rgba(221,214,254,.9);
+    background:linear-gradient(145deg,rgba(124,58,237,.96),rgba(37,99,235,.96));color:#fff;
+    font-size:25px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 17px rgba(124,58,237,.62),0 8px 20px rgba(0,0,0,.5);
+  }
+  .mapcontrols button:active{transform:scale(.96)}
+  .mapstatus{
+    position:absolute;left:10px;top:10px;z-index:6;max-width:72%;padding:7px 10px;border-radius:999px;
+    background:rgba(13,6,51,.88);border:1.5px solid rgba(168,85,247,.78);color:#f1edff;
+    font-size:12px;font-weight:800;line-height:1.25;box-shadow:0 0 14px rgba(124,58,237,.45);
+  }
+  .maphint{padding:0 14px 8px;color:#cfc6ff;font-size:12.5px;font-weight:700}
+  .maplegend{border-top-color:rgba(168,85,247,.34)}
+  .maplegend i{box-shadow:0 0 10px rgba(168,85,247,.72)}
+  .mapcredit a{color:#c4b5fd}
+  .pin{z-index:5}
+  .pin .tag{box-shadow:0 0 15px rgba(124,58,237,.68)}
+  .pin.me .tag{background:#2563eb}.pin.me .dotp{background:#38bdf8}
+  .pin.dest .tag{background:#7c3aed}.pin.dest .dotp{background:#a855f7}
+  .pin.moto .tag{background:linear-gradient(135deg,#a855f7,#2563eb);color:#fff}
+  .pin.moto .dotp{background:#38bdf8}
+  @media (prefers-reduced-motion:reduce){.realtiles{transition:none}.nicon{filter:none}}
+
 </style>
 </head>
 <body>
@@ -687,17 +940,25 @@
   <!-- MAPA -->
   <section class="mapcard" id="mapCard" aria-label="Mapa de Avaré">
     <div class="mapbox" id="mapbox">
-      <img src="assets/avare-map.png" alt="Mapa de Avaré, São Paulo" width="900" height="620">
+      <img id="mapFallback" src="assets/avare-map.png" alt="Mapa de ruas de Avaré, São Paulo" width="900" height="620">
+      <div class="realtiles" id="realTiles" aria-hidden="true"></div>
+      <div class="mapstatus" id="mapStatus">Mapa de ruas reais de Avaré</div>
+      <div class="mapcontrols" aria-label="Controles do mapa">
+        <button type="button" id="mapZoomIn" aria-label="Aproximar o mapa para ver os nomes das ruas">+</button>
+        <button type="button" id="mapZoomOut" aria-label="Afastar o mapa">−</button>
+        <button type="button" id="mapCenter" aria-label="Voltar o mapa para o centro de Avaré">◎</button>
+      </div>
       <div class="pin me hidden" id="pinMe"><span class="tag">Você</span><div class="stem"></div><div class="dotp"></div></div>
       <div class="pin dest hidden" id="pinDest"><span class="tag">Destino</span><div class="stem"></div><div class="dotp"></div></div>
       <div class="pin moto hidden" id="pinMoto"><span class="tag">Motorista</span><div class="stem"></div><div class="dotp"></div></div>
     </div>
+    <div class="maphint">Arraste o mapa e use + para aproximar e ler os nomes das ruas.</div>
     <div class="maplegend">
-      <span><i style="background:#1668dc"></i>Você</span>
-      <span><i style="background:#d92d20"></i>Destino</span>
-      <span><i style="background:#ffc400"></i>Motorista ao vivo</span>
+      <span><i style="background:#38bdf8"></i>Você</span>
+      <span><i style="background:#a855f7"></i>Destino</span>
+      <span><i style="background:#2563eb"></i>Motorista ao vivo</span>
     </div>
-    <div class="mapcredit"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></div>
+    <div class="mapcredit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
   </section>
 
   <!-- ============ PASSAGEIRO ============ -->
@@ -6371,6 +6632,185 @@ refreshInstallCard();
     showTracking();
     showResumeBar("Corrida recuperada: você voltou para o acompanhamento. Atualizando a posição agora…");
     startWatch(); syncWakeLock();
+  }
+})();
+</script>
+
+<script>
+/* NEON ROXO AZUL MAPA REAL v25 — ruas reais OSM, preguiçoso e com fallback.
+   Não pede GPS, não trava a primeira tela e não altera preços/regras. */
+(function(){
+  var box = document.getElementById("mapbox");
+  var layer = document.getElementById("realTiles");
+  var status = document.getElementById("mapStatus");
+  if(!box || !layer || typeof MAP === "undefined" || typeof AVARE === "undefined") return;
+  var view = { lat: AVARE.lat, lng: AVARE.lng, zoom: 14 };
+  var active = false, loading = false, failed = false, renderQueued = false;
+  var fallbackView = { lat: MAP.centerLat, lng: MAP.centerLng, zoom: MAP.zoom, w: MAP.w, h: MAP.h };
+
+  function world(lat, lng, zoom){
+    var ws = 256 * Math.pow(2, zoom);
+    var sin = Math.sin(lat * Math.PI / 180);
+    return { x: (lng + 180) / 360 * ws,
+             y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * ws, ws: ws };
+  }
+  function fromWorld(x, y, zoom){
+    var ws = 256 * Math.pow(2, zoom);
+    var lng = x / ws * 360 - 180;
+    var n = Math.PI - 2 * Math.PI * y / ws;
+    var lat = 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+    return { lat: Math.max(-85, Math.min(85, lat)), lng: lng };
+  }
+  function tileUrl(z, x, y){
+    var max = Math.pow(2, z);
+    x = ((x % max) + max) % max;
+    return "https://tile.openstreetmap.org/" + z + "/" + x + "/" + y + ".png";
+  }
+  function syncPins(){
+    MAP.centerLat = view.lat; MAP.centerLng = view.lng; MAP.zoom = view.zoom;
+    MAP.w = Math.max(1, box.clientWidth); MAP.h = Math.max(1, box.clientHeight);
+    if(typeof refreshPins === "function") refreshPins();
+  }
+  function failMap(){
+    if(failed) return;
+    failed = true; loading = false; active = false;
+    box.classList.remove("realmap-on");
+    layer.innerHTML = "";
+    MAP.centerLat = fallbackView.lat; MAP.centerLng = fallbackView.lng;
+    MAP.zoom = fallbackView.zoom; MAP.w = fallbackView.w; MAP.h = fallbackView.h;
+    if(status) status.textContent = "Mapa salvo de Avaré (ruas reais sem internet agora)";
+    if(typeof refreshPins === "function") refreshPins();
+  }
+  function render(){
+    renderQueued = false;
+    if(!active) return;
+    var w = box.clientWidth, h = box.clientHeight;
+    if(!w || !h) return;
+    syncPins();
+    var c = world(view.lat, view.lng, view.zoom);
+    var left = c.x - w / 2, top = c.y - h / 2;
+    var x0 = Math.floor(left / 256), x1 = Math.floor((left + w) / 256);
+    var y0 = Math.floor(top / 256), y1 = Math.floor((top + h) / 256);
+    var max = Math.pow(2, view.zoom);
+    var frag = document.createDocumentFragment();
+    var total = 0, errors = 0;
+    for(var tx = x0; tx <= x1; tx++){
+      for(var ty = y0; ty <= y1; ty++){
+        if(ty < 0 || ty >= max) continue;
+        total++;
+        var img = document.createElement("img");
+        img.alt = ""; img.decoding = "async"; img.draggable = false;
+        img.style.left = Math.round(tx * 256 - left) + "px";
+        img.style.top = Math.round(ty * 256 - top) + "px";
+        img.onerror = function(){
+          errors++;
+          if(active && total > 2 && errors > total / 2) failMap();
+        };
+        img.src = tileUrl(view.zoom, tx, ty);
+        frag.appendChild(img);
+      }
+    }
+    layer.innerHTML = "";
+    layer.appendChild(frag);
+  }
+  function queueRender(){
+    if(renderQueued) return;
+    renderQueued = true;
+    if(window.requestAnimationFrame) window.requestAnimationFrame(render);
+    else setTimeout(render, 16);
+  }
+  function activate(done){
+    if(active){ if(done) done(); return; }
+    if(loading || failed) return;
+    loading = true;
+    if(status) status.textContent = "Carregando ruas reais de Avaré…";
+    var c = world(view.lat, view.lng, view.zoom);
+    var test = new Image();
+    var settled = false;
+    var timer = setTimeout(function(){ if(!settled){ settled = true; failMap(); } }, 7000);
+    test.onload = function(){
+      if(settled) return;
+      settled = true; clearTimeout(timer);
+      loading = false; active = true;
+      box.classList.add("realmap-on");
+      if(status) status.textContent = "Ruas reais de Avaré • arraste e aproxime";
+      render();
+      if(done) done();
+    };
+    test.onerror = function(){
+      if(settled) return;
+      settled = true; clearTimeout(timer); failMap();
+    };
+    test.src = tileUrl(view.zoom, Math.floor(c.x / 256), Math.floor(c.y / 256));
+  }
+  function setZoom(z){
+    view.zoom = Math.max(12, Math.min(17, z));
+    if(active) queueRender();
+  }
+  document.getElementById("mapZoomIn").addEventListener("click", function(){
+    if(active) setZoom(view.zoom + 1);
+    else activate(function(){ setZoom(view.zoom + 1); });
+  });
+  document.getElementById("mapZoomOut").addEventListener("click", function(){
+    if(active) setZoom(view.zoom - 1);
+    else activate(function(){ setZoom(view.zoom - 1); });
+  });
+  document.getElementById("mapCenter").addEventListener("click", function(){
+    view.lat = AVARE.lat; view.lng = AVARE.lng; view.zoom = 14;
+    if(active) queueRender();
+    else activate(function(){ queueRender(); });
+  });
+
+  var pointers = {}, lastX = 0, lastY = 0, pinchDist = 0;
+  layer.addEventListener("pointerdown", function(e){
+    if(!active) return;
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    lastX = e.clientX; lastY = e.clientY;
+    try{ layer.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  layer.addEventListener("pointermove", function(e){
+    if(!active || !pointers[e.pointerId]) return;
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(pointers);
+    if(ids.length === 2){
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var d = Math.hypot(a.x - b.x, a.y - b.y);
+      if(pinchDist && Math.abs(d - pinchDist) > 42){
+        setZoom(view.zoom + (d > pinchDist ? 1 : -1));
+        pinchDist = d;
+      } else if(!pinchDist) pinchDist = d;
+      return;
+    }
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    if(!dx && !dy) return;
+    var c = world(view.lat, view.lng, view.zoom);
+    var next = fromWorld(c.x - dx, c.y - dy, view.zoom);
+    view.lat = next.lat; view.lng = next.lng;
+    queueRender();
+  });
+  function endPointer(e){
+    delete pointers[e.pointerId];
+    if(Object.keys(pointers).length < 2) pinchDist = 0;
+  }
+  layer.addEventListener("pointerup", endPointer);
+  layer.addEventListener("pointercancel", endPointer);
+  box.addEventListener("wheel", function(e){
+    if(!active || !e.ctrlKey) return;
+    e.preventDefault();
+    setZoom(view.zoom + (e.deltaY < 0 ? 1 : -1));
+  }, { passive: false });
+  window.addEventListener("resize", function(){ if(active) queueRender(); });
+
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      for(var i = 0; i < entries.length; i++){
+        if(entries[i].isIntersecting){ io.disconnect(); activate(); break; }
+      }
+    }, { rootMargin: "220px" });
+    io.observe(box);
+  } else {
+    setTimeout(activate, 900);
   }
 })();
 </script>
