@@ -578,6 +578,66 @@
   hr{border:0;border-top:1px solid rgba(0,229,255,.30)}
   .hidden{display:none !important}
   @media (prefers-reduced-motion:reduce){body::before{mask-image:none;-webkit-mask-image:none}}
+
+  /* ============================================================
+     VANDERLEI NEON DESENHOS v24 — ícones SVG nos botões e HUD
+     Somente visual: nenhuma lógica, preço ou regra foi alterada.
+     ============================================================ */
+  .nicon{width:24px;height:24px;flex:0 0 auto;filter:drop-shadow(0 0 5px rgba(0,229,255,.55))}
+  .btn .nicon{width:25px;height:25px}
+  .btn-go .nicon,.chip.active .nicon,.subtabs button.active .nicon{color:#07304a;filter:drop-shadow(0 0 4px rgba(255,255,255,.65))}
+  .btn-gps .nicon{color:#002b45}
+  .btn-green .nicon,.btn-wa .nicon{color:#003d24}
+  .btn-ghost .nicon,.linkbtn .nicon{color:var(--neon-cyan)}
+  .btn-danger .nicon{color:#ff8a94}
+  .btn-emergency .nicon{color:#fff}
+  .modes button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:66px;padding:9px 2px;font-size:clamp(12.5px,3.7vw,15px);line-height:1.12}
+  .modes button .nicon{width:27px;height:27px;color:var(--neon-cyan)}
+  .modes button.active .nicon{color:#07304a}
+  .chip,.subtabs button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .chip .nicon,.subtabs button .nicon{width:21px;height:21px;color:var(--neon-cyan)}
+  .chip.active .nicon{color:#07304a}
+  .driverstate button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:66px}
+  .driverstate button .nicon{width:25px;height:25px;color:var(--neon-cyan)}
+  .driverstate button.on-livre .nicon{color:#003d24}
+  .driverstate button.on-ocupado .nicon{color:#4a2400}
+  .driverstate button.on-offline .nicon{color:#fff}
+  .linkbtn{display:inline-flex;align-items:center;gap:7px}
+  .linkbtn .nicon{width:20px;height:20px}
+  .favbtn{position:relative;padding-left:42px}
+  .favbtn::before{content:"★";position:absolute;left:14px;top:11px;font-size:21px;line-height:1;color:var(--neon-yellow);text-shadow:0 0 10px rgba(255,230,0,.75)}
+  .suglist button::before,.bairrolist button::before{content:"◎";color:var(--neon-cyan);font-weight:900;margin-right:9px;text-shadow:0 0 8px rgba(0,229,255,.8)}
+  .card h2,.installcard h2{display:flex;align-items:center;gap:10px}
+  .card h2 .nicon,.installcard h2 .nicon{width:27px;height:27px;color:var(--neon-yellow);filter:drop-shadow(0 0 7px rgba(255,230,0,.65))}
+  label.flabel::before{content:"▸";color:var(--neon-yellow);margin-right:6px;text-shadow:0 0 8px rgba(255,230,0,.8)}
+  /* cantos HUD desenhados nos painéis */
+  .card,.installcard,.mapcard,.livebox,.chatbox,.item,.req,.stat,.earn,.drivercard{position:relative}
+  .card::before,.installcard::before,.mapcard::before,.livebox::before,.chatbox::before,.item::before,.req::before,.stat::before{
+    content:"";position:absolute;top:-2px;left:-2px;width:24px;height:24px;pointer-events:none;z-index:2;
+    border-top:3px solid var(--neon-yellow);border-left:3px solid var(--neon-yellow);
+    border-top-left-radius:18px;filter:drop-shadow(0 0 6px rgba(255,230,0,.75));
+  }
+  .card::after,.installcard::after,.mapcard::after,.livebox::after,.chatbox::after,.item::after,.req::after,.stat::after{
+    content:"";position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;pointer-events:none;z-index:2;
+    border-right:3px solid var(--neon-cyan);border-bottom:3px solid var(--neon-cyan);
+    border-bottom-right-radius:18px;filter:drop-shadow(0 0 6px rgba(0,229,255,.75));
+  }
+  .stat{overflow:hidden}
+  .stat .sl,.stat .sv{position:relative;z-index:1}
+  header{position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;pointer-events:none;opacity:.75;
+    background:linear-gradient(90deg,transparent 0 8%,var(--neon-cyan) 8% 8.6%,transparent 8.6% 22%,var(--neon-yellow) 22% 22.6%,transparent 22.6% 48%,var(--neon-cyan) 48% 48.6%,transparent 48.6% 76%,var(--neon-green) 76% 76.6%,transparent 76.6%);
+    filter:drop-shadow(0 0 5px rgba(0,229,255,.8));}
+  .btn{position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;top:0;left:10px;right:55%;height:2px;pointer-events:none;
+    background:linear-gradient(90deg,rgba(255,255,255,.95),transparent);opacity:.75}
+  .btn-go::after,.btn-gps::after,.btn-green::after,.btn-wa::after{opacity:.9}
+  .pricebox{position:relative;overflow:hidden}
+  .pricebox::after{content:"◆";position:absolute;right:10px;top:6px;color:rgba(255,230,0,.35);font-size:18px;pointer-events:none}
+  .foot a{display:inline-flex;align-items:center;gap:7px}
+  .foot a .nicon{width:20px;height:20px;color:var(--neon-green)}
+  @media (max-width:380px){.btn{font-size:16.5px;padding:15px 10px}.btn .nicon{width:23px;height:23px}}
+  @media (prefers-reduced-motion:reduce){.nicon,.card::before,.card::after{filter:none}}
 </style>
 </head>
 <body>
@@ -598,20 +658,20 @@
 <div class="wrap">
 
   <nav class="modes" aria-label="Modo do aplicativo">
-    <button type="button" id="modePass" class="active">Passageiro</button>
-    <button type="button" id="modeDriver">Motorista</button>
-    <button type="button" id="modeCommerce">Comércio</button>
-    <button type="button" id="modeAdmin" class="hidden">Administrador</button>
+    <button type="button" id="modePass" class="active"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg><span>Passageiro</span></button>
+    <button type="button" id="modeDriver"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5a8 8 0 0 1 16 0V18H4z"/><path d="M4 18h16M12.5 10.5H20v4h-6.2z"/></svg><span>Motorista</span></button>
+    <button type="button" id="modeCommerce"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l1.2-5h13.6L20 10"/><path d="M4 10a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 10"/><path d="M5.5 13.5V20h13v-6.5M9.5 20v-4.5h5V20"/></svg><span>Comércio</span></button>
+    <button type="button" id="modeAdmin" class="hidden"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 4.8-2.9 8-7 10-4.1-2-7-5.2-7-10V5.5z"/><path d="M9 11.5l2 2 4-4.5"/></svg><span>Administrador</span></button>
   </nav>
 
   <section class="installcard" id="installCard">
-    <h2>Instale o aplicativo no celular</h2>
+    <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 6.5v7M8.8 10.7L12 13.9l3.2-3.2M10.5 18.5h3"/></svg><span>Instale o aplicativo no celular</span></h2>
     <p>Instalado na tela inicial, ele abre como aplicativo de verdade e o Android fecha bem menos. Sem instalar, o navegador pode fechar a página em segundo plano e a localização pausa.</p>
-    <button type="button" class="btn btn-go" id="btnInstall">Instalar aplicativo</button>
+    <button type="button" class="btn btn-go" id="btnInstall"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 6.5v7M8.8 10.7L12 13.9l3.2-3.2M10.5 18.5h3"/></svg><span>Instalar aplicativo</span></button>
     <div style="height:10px"></div>
-    <button type="button" class="btn btn-wa" id="btnNotify">Ativar avisos (som e notificação)</button>
+    <button type="button" class="btn btn-wa" id="btnNotify"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><span>Ativar avisos (som e notificação)</span></button>
     <div style="height:10px"></div>
-    <button type="button" class="btn btn-go" id="btnPush">🔔 Tocar com o app fechado (motorista)</button>
+    <button type="button" class="btn btn-go" id="btnPush"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16v-5a5.5 5.5 0 0 1 11 0v5l1.4 2.8H5.1z"/><path d="M10.2 21a2 2 0 0 0 3.6 0M3.8 8.5a9.5 9.5 0 0 1 1.8-3.2M20.2 8.5a9.5 9.5 0 0 0-1.8-3.2"/></svg><span>🔔 Tocar com o app fechado (motorista)</span></button>
     <div class="hint" id="pushHint" style="color:#cdeeda">Motorista aprovado: toque para receber pedido novo mesmo com o aplicativo fechado.</div>
     <div class="hint" id="notifyHint" style="color:#cdeeda"></div>
     <div id="installHelp">
@@ -643,18 +703,16 @@
   <!-- ============ PASSAGEIRO ============ -->
   <main id="panelPass">
     <section class="card" id="passForm">
-      <h2>Pedir moto, carro ou entrega</h2>
+      <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.2"/><circle cx="18.5" cy="16.5" r="3.2"/><path d="M5.5 16.5 9 10h4l2.2 6.5M9 10 7.6 6.5H5.4M13 10l1.6-3.6h2.2M18.5 16.5 15.2 10"/></svg><span>Pedir moto, carro ou entrega</span></h2>
       <p class="sub">Preencha rapidinho. O motorista recebe na hora, no celular dele.</p>
       <label class="flabel">Você quer moto ou carro?</label>
       <div class="chips" id="pVeiculo">
-        <button type="button" class="chip active" data-v="moto">🏍️ Moto</button>
-        <button type="button" class="chip" data-v="carro">🚗 Carro</button>
+        <button type="button" class="chip active" data-v="moto"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.2"/><circle cx="18.5" cy="16.5" r="3.2"/><path d="M5.5 16.5 9 10h4l2.2 6.5M9 10 7.6 6.5H5.4M13 10l1.6-3.6h2.2M18.5 16.5 15.2 10"/></svg><span>🏍️ Moto</span></button>
+        <button type="button" class="chip" data-v="carro"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15.5l1.7-5.7A2 2 0 0 1 8.6 8.3h6.8a2 2 0 0 1 1.9 1.5L19 15.5"/><path d="M4 15.5h16V19h-2.2M4 19h2.2"/><circle cx="7.5" cy="19" r="1.7"/><circle cx="16.5" cy="19" r="1.7"/><path d="M7 12.8h10M9.2 19h5.6"/></svg><span>🚗 Carro</span></button>
       </div>
 
-      <button type="button" class="btn btn-gps" id="btnGps">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
-        Permitir minha localização
-      </button>
+      <button type="button" class="btn btn-gps" id="btnGps"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
+        Permitir minha localização</span></button>
       <div class="hint" id="gpsHint">Toque no botão azul e permita o GPS. Assim o motorista chega no lugar certinho.</div>
 
       <label class="flabel" for="pNome">Seu nome</label>
@@ -666,23 +724,23 @@
       <label class="flabel" for="pEndereco">Endereço salvo (sua casa, opcional)</label>
       <input type="text" id="pEndereco" placeholder="Ex.: Rua das Flores, 123 — Centro" autocomplete="street-address">
       <div style="height:10px"></div>
-      <button type="button" class="btn btn-ghost" id="btnSalvarCliente">Salvar meu cadastro</button>
+      <button type="button" class="btn btn-ghost" id="btnSalvarCliente"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.4"/><path d="M3.5 20c1-3.2 3.4-4.8 6.5-4.8 1.5 0 2.9.4 4 1.1M15.5 18.5l2 2 3.5-4"/></svg><span>Salvar meu cadastro</span></button>
       <div class="hint" id="clienteHint">Salvando, seu nome, WhatsApp e endereço já vêm preenchidos na próxima vez. Dá para pedir sem cadastro também.</div>
 
       <label class="flabel">O que você precisa?</label>
       <div class="chips" id="pServico">
-        <button type="button" class="chip active" data-v="Moto táxi">Moto táxi</button>
-        <button type="button" class="chip" data-v="Mercado / farmácia">Mercado / farmácia</button>
-        <button type="button" class="chip" data-v="Lanches">Lanches</button>
-        <button type="button" class="chip" data-v="Documentos / encomendas">Documentos / encomendas</button>
+        <button type="button" class="chip active" data-v="Moto táxi"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.2"/><circle cx="18.5" cy="16.5" r="3.2"/><path d="M5.5 16.5 9 10h4l2.2 6.5M9 10 7.6 6.5H5.4M13 10l1.6-3.6h2.2M18.5 16.5 15.2 10"/></svg><span>Moto táxi</span></button>
+        <button type="button" class="chip" data-v="Mercado / farmácia"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.1 12H6.1z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><span>Mercado / farmácia</span></button>
+        <button type="button" class="chip" data-v="Lanches"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5h16M5.5 17.5a6.5 6.5 0 0 1 13 0M12 11V8.2M9.8 8.2h4.4M3 20.5h18"/></svg><span>Lanches</span></button>
+        <button type="button" class="chip" data-v="Documentos / encomendas"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Documentos / encomendas</span></button>
       </div>
 
       <label class="flabel" for="pOrigem">Onde você está (embarque / retirada)</label>
       <input type="text" id="pOrigem" placeholder="Toque no botão azul ou escreva o endereço">
       <div class="hint" id="origemHint"></div>
-      <button type="button" class="btn btn-ghost" id="btnBairroOrigem">📍 Escolher bairro de origem</button>
+      <button type="button" class="btn btn-ghost" id="btnBairroOrigem"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4"/></svg><span>📍 Escolher bairro de origem</span></button>
       <div style="height:8px"></div>
-      <button type="button" class="btn btn-ghost" id="btnRuaOrigem">🛣️ Escolher rua de origem</button>
+      <button type="button" class="btn btn-ghost" id="btnRuaOrigem"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 21L9.5 3M19.5 21L14.5 3M12 18.5v-2.6M12 12.8V10M12 7.2V4.8"/></svg><span>🛣️ Escolher rua de origem</span></button>
 
       <label class="flabel" for="pDestino">Para onde vai? (destino em Avaré)</label>
       <div class="suggest">
@@ -690,9 +748,9 @@
         <div class="suglist hidden" id="sugList"></div>
       </div>
       <div class="hint" id="destHint">Escreva o destino: o preço aparece aqui embaixo, antes de chamar.</div>
-      <button type="button" class="btn btn-ghost" id="btnBairroDestino">📍 Escolher bairro de destino</button>
+      <button type="button" class="btn btn-ghost" id="btnBairroDestino"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4"/></svg><span>📍 Escolher bairro de destino</span></button>
       <div style="height:8px"></div>
-      <button type="button" class="btn btn-ghost" id="btnRuaDestino">🛣️ Escolher rua de destino</button>
+      <button type="button" class="btn btn-ghost" id="btnRuaDestino"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 21L9.5 3M19.5 21L14.5 3M12 18.5v-2.6M12 12.8V10M12 7.2V4.8"/></svg><span>🛣️ Escolher rua de destino</span></button>
       <div class="bairrobox hidden" id="bairroBox">
         <b id="bairroTitulo">Bairros de Avaré (ordem alfabética)</b>
         <input type="text" id="bairroBusca" placeholder="Buscar bairro…" autocomplete="off" style="margin-top:8px">
@@ -707,8 +765,8 @@
 
       <label class="flabel">Quando?</label>
       <div class="chips" id="pQuando">
-        <button type="button" class="chip active" data-v="agora">Agora</button>
-        <button type="button" class="chip" data-v="agendar">Agendar</button>
+        <button type="button" class="chip active" data-v="agora"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Agora</span></button>
+        <button type="button" class="chip" data-v="agendar"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span>Agendar</span></button>
       </div>
       <div id="agendarBox" class="hidden">
         <label class="flabel" for="pAgendada">Dia e horário</label>
@@ -719,16 +777,16 @@
       <label class="flabel">Endereços favoritos</label>
       <div class="favgrid" id="favGrid"></div>
       <div class="btn-row" style="margin-top:8px">
-        <button type="button" class="btn btn-ghost" id="btnSalvarFavOrigem">Salvar origem</button>
-        <button type="button" class="btn btn-ghost" id="btnSalvarFavDestino">Salvar destino</button>
+        <button type="button" class="btn btn-ghost" id="btnSalvarFavOrigem"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Salvar origem</span></button>
+        <button type="button" class="btn btn-ghost" id="btnSalvarFavDestino"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Salvar destino</span></button>
       </div>
-      <button type="button" class="btn btn-ghost" id="btnRepetirUltima" style="margin-top:8px">↻ Repetir última corrida</button>
+      <button type="button" class="btn btn-ghost" id="btnRepetirUltima" style="margin-top:8px"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg><span>↻ Repetir última corrida</span></button>
       <div class="hint" id="favHint">Favoritos ficam salvos neste aparelho. Toque num favorito para usar como destino; segure para usar como origem.</div>
 
       <label class="flabel">Pagamento</label>
       <div class="chips" id="pPag">
-        <button type="button" class="chip active" data-v="Pix">Pix</button>
-        <button type="button" class="chip" data-v="Dinheiro">Dinheiro</button>
+        <button type="button" class="chip active" data-v="Pix"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 6-6 12L6 9z"/><path d="M6 9h12M12 3L9.6 9 12 21l2.4-12z"/></svg><span>Pix</span></button>
+        <button type="button" class="chip" data-v="Dinheiro"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6.5 9.5h.01M17.5 14.5h.01"/></svg><span>Dinheiro</span></button>
       </div>
 
       <label class="flabel" for="pCupom">Cupom de desconto (se tiver)</label>
@@ -749,14 +807,14 @@
       <div class="warnbox hidden" id="confirmBox" role="alertdialog" aria-label="Confirmar corrida">
         <b id="confirmTxt">Confirmar e chamar?</b>
         <div style="height:10px"></div>
-        <button type="button" class="btn btn-go" id="btnConfirmarChamar">Confirmar e chamar</button>
+        <button type="button" class="btn btn-go" id="btnConfirmarChamar"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l1.5 4.5L8 10.5a12 12 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg><span>Confirmar e chamar</span></button>
         <div style="height:8px"></div>
-        <button type="button" class="btn btn-ghost" id="btnCancelarConfirmar">Voltar e corrigir</button>
+        <button type="button" class="btn btn-ghost" id="btnCancelarConfirmar"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M10 6l-6 6 6 6"/></svg><span>Voltar e corrigir</span></button>
       </div>
       <div style="height:16px"></div>
-      <button type="button" class="btn btn-go" id="btnChamar">Ver preço e chamar</button>
+      <button type="button" class="btn btn-go" id="btnChamar"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg><span>Ver preço e chamar</span></button>
       <div style="height:10px"></div>
-      <a class="btn btn-wa" id="waPass" href="https://wa.me/5514991079747?text=Ol%C3%A1!%20Preciso%20de%20moto%20t%C3%A1xi%20%2F%20entrega%20em%20Avar%C3%A9." target="_blank" rel="noopener">Chamar no WhatsApp (14) 99107-9747</a>
+      <a class="btn btn-wa" id="waPass" href="https://wa.me/5514991079747?text=Ol%C3%A1!%20Preciso%20de%20moto%20t%C3%A1xi%20%2F%20entrega%20em%20Avar%C3%A9." target="_blank" rel="noopener"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>Chamar no WhatsApp (14) 99107-9747</span></a>
     </section>
 
     <section class="card hidden" id="passTrack">
@@ -779,7 +837,7 @@
         <div class="chatmsgs" id="chatPassMsgs"></div>
         <div class="chatrow">
           <input type="text" id="chatPassInput" maxlength="240" placeholder="Escreva uma mensagem curta…">
-          <button type="button" class="btn btn-green" id="btnChatPassSend">Enviar</button>
+          <button type="button" class="btn btn-green" id="btnChatPassSend"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg><span>Enviar</span></button>
         </div>
       </div>
       <div class="rideinfo" id="trackInfo"></div>
@@ -791,37 +849,37 @@
         </div>
         <textarea class="comment" id="rateComment" placeholder="Comentário (opcional): foi rápido, educado…"></textarea>
         <div style="height:10px"></div>
-        <button type="button" class="btn btn-go" id="btnRate">Enviar avaliação</button>
+        <button type="button" class="btn btn-go" id="btnRate"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Enviar avaliação</span></button>
         <div class="hint" id="rateHint"></div>
       </div>
       <div class="btn-row" style="margin-bottom:10px">
-        <button type="button" class="btn btn-emergency" data-emergency>🚨 Emergência</button>
-        <a class="btn btn-danger" href="tel:190">Ligar 190</a>
+        <button type="button" class="btn btn-emergency" data-emergency><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-4a5 5 0 0 1 10 0v4"/><path d="M4 18h16M5 21h14M12 5V2.5M4.8 7.2L3 5.2M19.2 7.2L21 5.2"/></svg><span>🚨 Emergência</span></button>
+        <a class="btn btn-danger" href="tel:190"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l1.5 4.5L8 10.5a12 12 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg><span>Ligar 190</span></a>
       </div>
-      <a class="btn btn-wa" id="waTrack" href="https://wa.me/5514991079747" target="_blank" rel="noopener">Falar no WhatsApp (14) 99107-9747</a>
+      <a class="btn btn-wa" id="waTrack" href="https://wa.me/5514991079747" target="_blank" rel="noopener"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>Falar no WhatsApp (14) 99107-9747</span></a>
       <div style="height:10px"></div>
-      <button type="button" class="btn btn-danger" id="btnCancelar">Cancelar pedido</button>
-      <button type="button" class="btn btn-green hidden" id="btnNovoPedido">Fazer novo pedido</button>
+      <button type="button" class="btn btn-danger" id="btnCancelar"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Cancelar pedido</span></button>
+      <button type="button" class="btn btn-green hidden" id="btnNovoPedido"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg><span>Fazer novo pedido</span></button>
     </section>
 
     <section class="card" id="histCard">
-      <h2>Minhas corridas neste aparelho</h2>
+      <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3M4.5 12H2.8M4.5 12l1.7-1.8M12 8v4.5l3 1.8"/></svg><span>Minhas corridas neste aparelho</span></h2>
       <p class="sub">Seu histórico fica guardado aqui no celular.</p>
       <div id="histList"><div class="empty">Nenhuma corrida ainda.</div></div>
-      <button type="button" class="linkbtn hidden" id="btnLimparHist">Apagar histórico deste aparelho</button>
+      <button type="button" class="linkbtn hidden" id="btnLimparHist"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg><span>Apagar histórico deste aparelho</span></button>
     </section>
 
     <section class="card" id="agendaCard">
-      <h2>Meus agendamentos</h2>
+      <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span>Meus agendamentos</span></h2>
       <p class="sub">Corridas e entregas marcadas para depois.</p>
       <div id="agendaList"><div class="empty">Nenhum agendamento.</div></div>
-      <button type="button" class="btn btn-ghost" id="btnAtualizarAgenda">Atualizar agendamentos</button>
+      <button type="button" class="btn btn-ghost" id="btnAtualizarAgenda"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span>Atualizar agendamentos</span></button>
     </section>
 
     <section class="card" id="refCard">
-      <h2>Indicar e ganhar 🎁</h2>
+      <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="4"/><path d="M6 14v7h12v-7M12 10v11M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 10a3 3 0 1 0-3-3c0 2 3 3 3 3z"/></svg><span>Indicar e ganhar 🎁</span></h2>
       <p class="sub">Compartilhe seu link. Quando seu amigo finalizar a primeira corrida, você e ele ganham um cupom de desconto para a próxima.</p>
-      <button type="button" class="btn btn-green" id="btnMeuCodigo">Ver meu código e meus cupons</button>
+      <button type="button" class="btn btn-green" id="btnMeuCodigo"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="4"/><path d="M6 14v7h12v-7M12 10v11M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 10a3 3 0 1 0-3-3c0 2 3 3 3 3z"/></svg><span>Ver meu código e meus cupons</span></button>
       <div id="refBox" style="margin-top:10px"></div>
     </section>
   </main>
@@ -829,11 +887,11 @@
   <!-- ============ COMÉRCIO ============ -->
   <main id="panelCommerce" class="hidden">
     <section class="card" id="commerceAuth">
-      <h2>Área do comércio</h2>
+      <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l1.2-5h13.6L20 10"/><path d="M4 10a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 10"/><path d="M5.5 13.5V20h13v-6.5M9.5 20v-4.5h5V20"/></svg><span>Área do comércio</span></h2>
       <p class="sub">Pizzaria, farmácia, mercado e lojas: cadastre seu comércio, aguarde a aprovação do Claudio e peça entregas pelo aplicativo.</p>
       <div class="chips" id="cAuthTabs">
-        <button type="button" class="chip active" data-v="login">Já tenho conta</button>
-        <button type="button" class="chip" data-v="cadastro">Quero me cadastrar</button>
+        <button type="button" class="chip active" data-v="login"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14 8l4 4-4 4M18 12H9"/></svg><span>Já tenho conta</span></button>
+        <button type="button" class="chip" data-v="cadastro"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.4"/><path d="M3.5 20c1-3.2 3.4-4.8 6.5-4.8 1.2 0 2.3.2 3.3.8M17.5 14v6M14.5 17h6"/></svg><span>Quero me cadastrar</span></button>
       </div>
       <div id="cLoginForm">
         <label class="flabel" for="cEmail">E-mail</label>
@@ -841,7 +899,7 @@
         <label class="flabel" for="cSenha">Senha</label>
         <input type="password" id="cSenha" placeholder="Sua senha" autocomplete="current-password">
         <div style="height:14px"></div>
-        <button type="button" class="btn btn-green" id="btnCommerceLogin">Entrar</button>
+        <button type="button" class="btn btn-green" id="btnCommerceLogin"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14 8l4 4-4 4M18 12H9"/></svg><span>Entrar</span></button>
       </div>
       <div id="cSignupForm" class="hidden">
         <label class="flabel" for="cCadNome">Nome do comércio</label>
@@ -855,28 +913,28 @@
         <label class="flabel" for="cCadSenha">Criar senha (mínimo 6 letras/números)</label>
         <input type="password" id="cCadSenha" placeholder="Crie uma senha" autocomplete="new-password">
         <div style="height:14px"></div>
-        <button type="button" class="btn btn-go" id="btnCommerceSignup">Enviar cadastro do comércio</button>
+        <button type="button" class="btn btn-go" id="btnCommerceSignup"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l1.2-5h13.6L20 10"/><path d="M4 10a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 10"/><path d="M5.5 13.5V20h13v-6.5M9.5 20v-4.5h5V20"/></svg><span>Enviar cadastro do comércio</span></button>
         <div class="hint">O cadastro fica <b>pendente</b> até o Claudio aprovar no painel dele.</div>
       </div>
       <div class="hint" id="cAuthMsg"></div>
     </section>
 
     <section class="card hidden" id="commercePending">
-      <h2>Cadastro do comércio aguardando aprovação</h2>
+      <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l1.2-5h13.6L20 10"/><path d="M4 10a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 10"/><path d="M5.5 13.5V20h13v-6.5M9.5 20v-4.5h5V20"/></svg><span>Cadastro do comércio aguardando aprovação</span></h2>
       <p class="sub" id="cPendingMsg">Assim que o Claudio aprovar, toque em Atualizar.</p>
-      <button type="button" class="btn btn-green" id="btnCommerceRefresh">Atualizar</button>
+      <button type="button" class="btn btn-green" id="btnCommerceRefresh"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg><span>Atualizar</span></button>
       <div style="height:10px"></div>
-      <button type="button" class="btn btn-ghost" id="btnCommerceLogout1">Sair da conta</button>
+      <button type="button" class="btn btn-ghost" id="btnCommerceLogout1"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h9"/></svg><span>Sair da conta</span></button>
     </section>
 
     <div id="commerceMain" class="hidden">
       <section class="card">
-        <h2 id="commerceTitle">Pedir entrega</h2>
+        <h2 id="commerceTitle"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Pedir entrega</span></h2>
         <p class="sub" id="commerceInfo"></p>
         <label class="flabel">Entrega de moto ou carro?</label>
         <div class="chips" id="cVeiculo">
-          <button type="button" class="chip active" data-v="moto">🏍️ Moto</button>
-          <button type="button" class="chip" data-v="carro">🚗 Carro</button>
+          <button type="button" class="chip active" data-v="moto"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.2"/><circle cx="18.5" cy="16.5" r="3.2"/><path d="M5.5 16.5 9 10h4l2.2 6.5M9 10 7.6 6.5H5.4M13 10l1.6-3.6h2.2M18.5 16.5 15.2 10"/></svg><span>🏍️ Moto</span></button>
+          <button type="button" class="chip" data-v="carro"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15.5l1.7-5.7A2 2 0 0 1 8.6 8.3h6.8a2 2 0 0 1 1.9 1.5L19 15.5"/><path d="M4 15.5h16V19h-2.2M4 19h2.2"/><circle cx="7.5" cy="19" r="1.7"/><circle cx="16.5" cy="19" r="1.7"/><path d="M7 12.8h10M9.2 19h5.6"/></svg><span>🚗 Carro</span></button>
         </div>
         <label class="flabel" for="cOrigem">Retirar onde? (seu comércio)</label>
         <input type="text" id="cOrigem" placeholder="Endereço do comércio">
@@ -886,8 +944,8 @@
         <input type="text" id="cCliente" placeholder="Ex.: Maria — pedido 123">
         <label class="flabel">Quando?</label>
         <div class="chips" id="cQuando">
-          <button type="button" class="chip active" data-v="agora">Agora</button>
-          <button type="button" class="chip" data-v="agendar">Agendar</button>
+          <button type="button" class="chip active" data-v="agora"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Agora</span></button>
+          <button type="button" class="chip" data-v="agendar"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span>Agendar</span></button>
         </div>
         <div id="cAgendarBox" class="hidden">
           <label class="flabel" for="cAgendada">Dia e horário</label>
@@ -895,24 +953,24 @@
         </div>
         <label class="flabel">Quem paga a entrega?</label>
         <div class="chips" id="cPag">
-          <button type="button" class="chip active" data-v="Pix">Pix</button>
-          <button type="button" class="chip" data-v="Dinheiro">Dinheiro</button>
-          <button type="button" class="chip" data-v="Conta do comércio">Conta do comércio</button>
+          <button type="button" class="chip active" data-v="Pix"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 6-6 12L6 9z"/><path d="M6 9h12M12 3L9.6 9 12 21l2.4-12z"/></svg><span>Pix</span></button>
+          <button type="button" class="chip" data-v="Dinheiro"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6.5 9.5h.01M17.5 14.5h.01"/></svg><span>Dinheiro</span></button>
+          <button type="button" class="chip" data-v="Conta do comércio"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12v3"/><path d="M4 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2z"/><path d="M16.5 14.5h.01"/></svg><span>Conta do comércio</span></button>
         </div>
         <div class="pricebox hidden" id="cPriceBox">
           <div><div class="pl">Preço estimado</div><div class="pv" id="cPriceVal">R$ 0,00</div></div>
           <div class="pd" id="cPriceDist"></div>
         </div>
         <div style="height:14px"></div>
-        <button type="button" class="btn btn-go" id="btnCommerceOrder">Ver preço e pedir entrega</button>
+        <button type="button" class="btn btn-go" id="btnCommerceOrder"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Ver preço e pedir entrega</span></button>
         <div class="hint" id="cOrderHint">O preço aparece antes de confirmar. Sem cobrança online: acerto direto com o motorista ou na conta do comércio.</div>
-        <button type="button" class="linkbtn" id="btnCommerceLogout2">Sair da conta</button>
+        <button type="button" class="linkbtn" id="btnCommerceLogout2"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h9"/></svg><span>Sair da conta</span></button>
       </section>
       <section class="card">
-        <h2>Pedidos do comércio</h2>
+        <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Pedidos do comércio</span></h2>
         <p class="sub" id="commerceMonth">Total do mês: R$ 0,00</p>
         <div id="commerceOrders"><div class="empty">Carregando…</div></div>
-        <button type="button" class="btn btn-ghost" id="btnCommerceRefreshOrders">Atualizar pedidos</button>
+        <button type="button" class="btn btn-ghost" id="btnCommerceRefreshOrders"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg><span>Atualizar pedidos</span></button>
       </section>
     </div>
   </main>
@@ -920,11 +978,11 @@
   <!-- ============ MOTOTAXISTA ============ -->
   <main id="panelDriver" class="hidden">
     <section class="card" id="driverAuth">
-      <h2>Área do motorista</h2>
+      <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5a8 8 0 0 1 16 0V18H4z"/><path d="M4 18h16M12.5 10.5H20v4h-6.2z"/></svg><span>Área do motorista</span></h2>
       <p class="sub">Moto ou carro: entre com e-mail e senha. Quem ainda não tem cadastro faz o cadastro e aguarda o administrador aprovar.</p>
       <div class="chips" id="dAuthTabs">
-        <button type="button" class="chip active" data-v="login">Já tenho conta</button>
-        <button type="button" class="chip" data-v="cadastro">Quero me cadastrar</button>
+        <button type="button" class="chip active" data-v="login"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14 8l4 4-4 4M18 12H9"/></svg><span>Já tenho conta</span></button>
+        <button type="button" class="chip" data-v="cadastro"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.4"/><path d="M3.5 20c1-3.2 3.4-4.8 6.5-4.8 1.2 0 2.3.2 3.3.8M17.5 14v6M14.5 17h6"/></svg><span>Quero me cadastrar</span></button>
       </div>
 
       <div id="dLoginForm">
@@ -933,7 +991,7 @@
         <label class="flabel" for="dSenha">Senha</label>
         <input type="password" id="dSenha" placeholder="Sua senha" autocomplete="current-password">
         <div style="height:14px"></div>
-        <button type="button" class="btn btn-green" id="btnDriverLogin">Entrar</button>
+        <button type="button" class="btn btn-green" id="btnDriverLogin"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14 8l4 4-4 4M18 12H9"/></svg><span>Entrar</span></button>
       </div>
 
       <div id="dSignupForm" class="hidden">
@@ -943,8 +1001,8 @@
         <input type="tel" id="dCadTel" placeholder="(14) 99999-9999" autocomplete="tel" inputmode="tel">
         <label class="flabel">Você trabalha de moto ou de carro?</label>
         <div class="chips" id="dCadTipo">
-          <button type="button" class="chip active" data-v="moto">🏍️ Moto</button>
-          <button type="button" class="chip" data-v="carro">🚗 Carro</button>
+          <button type="button" class="chip active" data-v="moto"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.2"/><circle cx="18.5" cy="16.5" r="3.2"/><path d="M5.5 16.5 9 10h4l2.2 6.5M9 10 7.6 6.5H5.4M13 10l1.6-3.6h2.2M18.5 16.5 15.2 10"/></svg><span>🏍️ Moto</span></button>
+          <button type="button" class="chip" data-v="carro"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15.5l1.7-5.7A2 2 0 0 1 8.6 8.3h6.8a2 2 0 0 1 1.9 1.5L19 15.5"/><path d="M4 15.5h16V19h-2.2M4 19h2.2"/><circle cx="7.5" cy="19" r="1.7"/><circle cx="16.5" cy="19" r="1.7"/><path d="M7 12.8h10M9.2 19h5.6"/></svg><span>🚗 Carro</span></button>
         </div>
         <label class="flabel" for="dCadPlaca" id="dCadPlacaLabel">Placa da moto</label>
         <input type="text" id="dCadPlaca" placeholder="Ex.: ABC-1234" autocomplete="off">
@@ -962,23 +1020,23 @@
         <label class="flabel" for="dCadSenha">Criar senha (mínimo 6 letras/números)</label>
         <input type="password" id="dCadSenha" placeholder="Crie uma senha" autocomplete="new-password">
         <div style="height:14px"></div>
-        <button type="button" class="btn btn-go" id="btnDriverSignup">Enviar cadastro</button>
+        <button type="button" class="btn btn-go" id="btnDriverSignup"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5a8 8 0 0 1 16 0V18H4z"/><path d="M4 18h16M12.5 10.5H20v4h-6.2z"/></svg><span>Enviar cadastro</span></button>
         <div class="hint">Depois de enviar, seu cadastro fica <b>pendente</b> até o administrador aprovar. Só motorista aprovado recebe pedidos, e só do tipo do veículo dele (moto recebe pedido de moto, carro recebe pedido de carro).</div>
       </div>
       <div class="hint" id="dAuthMsg"></div>
     </section>
 
     <section class="card hidden" id="driverPending">
-      <h2 id="dPendingTitle">Cadastro aguardando aprovação</h2>
+      <h2 id="dPendingTitle"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Cadastro aguardando aprovação</span></h2>
       <p class="sub" id="dPendingMsg">O administrador ainda não aprovou seu cadastro. Assim que aprovar, toque em Atualizar.</p>
-      <button type="button" class="btn btn-green" id="btnDriverRefreshPerfil">Atualizar</button>
+      <button type="button" class="btn btn-green" id="btnDriverRefreshPerfil"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg><span>Atualizar</span></button>
       <div style="height:10px"></div>
-      <button type="button" class="btn btn-ghost" id="btnDriverLogout1">Sair da conta</button>
+      <button type="button" class="btn btn-ghost" id="btnDriverLogout1"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h9"/></svg><span>Sair da conta</span></button>
     </section>
 
     <div id="driverMain" class="hidden">
     <section class="card">
-      <h2>Área do motorista</h2>
+      <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5a8 8 0 0 1 16 0V18H4z"/><path d="M4 18h16M12.5 10.5H20v4h-6.2z"/></svg><span>Área do motorista</span></h2>
       <p class="sub">Fique <b>livre</b> para receber pedidos com som e vibração, igual no Uni.</p>
 
       <label class="flabel" for="dNome">Motorista logado</label>
@@ -993,24 +1051,24 @@
       <input type="file" id="dFotoMoto" accept="image/*">
       <div class="photoprev hidden" id="dFotoMotoPrev"></div>
       <div style="height:10px"></div>
-      <button type="button" class="btn btn-green" id="btnSavePhotos">Salvar minhas fotos</button>
+      <button type="button" class="btn btn-green" id="btnSavePhotos"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.4"/></svg><span>Salvar minhas fotos</span></button>
       <div class="hint" id="photoHint">Sua foto e a do veículo aparecem para o cliente quando você aceitar a corrida.</div>
       <div class="btn-row" style="margin-top:12px">
-        <button type="button" class="btn btn-emergency" data-emergency>🚨 Emergência</button>
-        <a class="btn btn-danger" href="tel:190">Ligar 190</a>
+        <button type="button" class="btn btn-emergency" data-emergency><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-4a5 5 0 0 1 10 0v4"/><path d="M4 18h16M5 21h14M12 5V2.5M4.8 7.2L3 5.2M19.2 7.2L21 5.2"/></svg><span>🚨 Emergência</span></button>
+        <a class="btn btn-danger" href="tel:190"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l1.5 4.5L8 10.5a12 12 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg><span>Ligar 190</span></a>
       </div>
-      <button type="button" class="linkbtn" id="btnDriverLogout2">Sair da conta</button>
+      <button type="button" class="linkbtn" id="btnDriverLogout2"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h9"/></svg><span>Sair da conta</span></button>
 
       <label class="flabel">Seu estado</label>
       <div class="driverstate" id="dState">
-        <button type="button" data-v="livre">Livre</button>
-        <button type="button" data-v="ocupado">Ocupado</button>
-        <button type="button" data-v="offline" class="on-offline">Offline</button>
+        <button type="button" data-v="livre"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/></svg><span>Livre</span></button>
+        <button type="button" data-v="ocupado"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Ocupado</span></button>
+        <button type="button" data-v="offline" class="on-offline"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><span>Offline</span></button>
       </div>
       <div class="hint" id="dGpsHint">Ao ficar livre, permita o GPS para o passageiro ver você no mapa.</div>
       <div class="gpsstate" data-gpsstate>Localização ainda não enviada. Fique livre e permita o GPS.</div>
       <div style="height:8px"></div>
-      <button type="button" class="btn btn-gps btnGpsRetry hidden">Ligar GPS de novo</button>
+      <button type="button" class="btn btn-gps btnGpsRetry hidden"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg><span>Ligar GPS de novo</span></button>
       <div class="warnbox"><b>Para o cliente ver você indo:</b> mantenha o aplicativo <b>aberto na tela</b> durante a corrida (a tela fica acesa sozinha). Se sair para outro aplicativo, o Android pode fechar este e sua localização pausa. Tire também o aplicativo da <b>economia de bateria</b>: Configurações → Aplicativos → Vanderlei (ou Chrome) → Bateria → <b>Sem restrições / Não otimizar</b>.</div>
 
       <div class="earn">
@@ -1035,29 +1093,29 @@
       <p class="statusmsg" id="dActiveMsg"></p>
       <div class="rideinfo" id="dActiveInfo"></div>
       <div class="navbtns">
-        <a class="btn btn-ghost" id="navCliente" href="#" target="_blank" rel="noopener">Navegar até o cliente</a>
-        <a class="btn btn-ghost" id="navDestino" href="#" target="_blank" rel="noopener">Navegar até o destino</a>
+        <a class="btn btn-ghost" id="navCliente" href="#" target="_blank" rel="noopener"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><path d="M6 16.5V10a3 3 0 0 1 3-3h6a3 3 0 0 0 3-3"/><path d="M15.5 1.8L18 4l-2.5 2.2"/></svg><span>Navegar até o cliente</span></a>
+        <a class="btn btn-ghost" id="navDestino" href="#" target="_blank" rel="noopener"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg><span>Navegar até o destino</span></a>
       </div>
       <div class="gpsstate" data-gpsstate>Localização ainda não enviada.</div>
       <div style="height:8px"></div>
-      <button type="button" class="btn btn-gps btnGpsRetry hidden">Ligar GPS de novo</button>
+      <button type="button" class="btn btn-gps btnGpsRetry hidden"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg><span>Ligar GPS de novo</span></button>
       <div style="height:10px"></div>
-      <button type="button" class="btn btn-green" id="btnDriverNext">Estou a caminho</button>
+      <button type="button" class="btn btn-green" id="btnDriverNext"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><path d="M6 16.5V10a3 3 0 0 1 3-3h6a3 3 0 0 0 3-3"/><path d="M15.5 1.8L18 4l-2.5 2.2"/></svg><span>Estou a caminho</span></button>
       <div class="chatbox hidden" id="chatDriverBox">
         <b>💬 Conversar com o cliente</b>
         <div class="chips" id="chatDriverQuick" style="margin-top:8px"></div>
         <div class="chatmsgs" id="chatDriverMsgs"></div>
         <div class="chatrow">
           <input type="text" id="chatDriverInput" maxlength="240" placeholder="Escreva uma mensagem curta…">
-          <button type="button" class="btn btn-green" id="btnChatDriverSend">Enviar</button>
+          <button type="button" class="btn btn-green" id="btnChatDriverSend"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg><span>Enviar</span></button>
         </div>
       </div>
       <div style="height:10px"></div>
-      <a class="btn btn-wa hidden" id="waCliente" href="#" target="_blank" rel="noopener">WhatsApp do cliente</a>
+      <a class="btn btn-wa hidden" id="waCliente" href="#" target="_blank" rel="noopener"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>WhatsApp do cliente</span></a>
     </section>
 
     <section class="card">
-      <h2>Meus documentos</h2>
+      <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="9" r="2.4"/><path d="M8.5 16.5c.8-1.8 2-2.6 3.5-2.6s2.7.8 3.5 2.6"/></svg><span>Meus documentos</span></h2>
       <p class="sub">Só você e o administrador veem. O cliente nunca vê seus documentos.</p>
       <div id="docStatus" class="hint"></div>
       <label class="flabel" for="dCnhFoto">Foto da CNH</label>
@@ -1071,18 +1129,18 @@
       <label class="flabel" for="dDocVeiculoVenc">Vencimento do documento do veículo</label>
       <input type="date" id="dDocVeiculoVenc">
       <div style="height:12px"></div>
-      <button type="button" class="btn btn-green" id="btnSaveDocs">Salvar documentos</button>
+      <button type="button" class="btn btn-green" id="btnSaveDocs"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="9" r="2.4"/><path d="M8.5 16.5c.8-1.8 2-2.6 3.5-2.6s2.7.8 3.5 2.6"/></svg><span>Salvar documentos</span></button>
       <div class="hint" id="docHint">As fotos são reduzidas automaticamente no celular antes de enviar.</div>
     </section>
 
     <section class="card">
-      <h2>Próximos agendamentos</h2>
+      <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span>Próximos agendamentos</span></h2>
       <p class="sub">Pedidos marcados para depois. Eles liberam para aceite perto do horário.</p>
       <div id="driverAgenda"><div class="empty">Nenhum agendamento próximo.</div></div>
     </section>
 
     <section class="card">
-      <h2>Pedidos chegando</h2>
+      <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16v-5a5.5 5.5 0 0 1 11 0v5l1.4 2.8H5.1z"/><path d="M10.2 21a2 2 0 0 0 3.6 0M3.8 8.5a9.5 9.5 0 0 1 1.8-3.2M20.2 8.5a9.5 9.5 0 0 0-1.8-3.2"/></svg><span>Pedidos chegando</span></h2>
       <p class="sub" id="reqSub">Fique livre para receber pedidos.</p>
       <div id="reqList"><div class="empty">Nenhum pedido agora.</div></div>
     </section>
@@ -1093,11 +1151,11 @@
   <!-- ============ ADMINISTRADOR ============ -->
   <main id="panelAdmin" class="hidden">
     <section class="card" id="adminAuth">
-      <h2>Painel do administrador</h2>
+      <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 4.8-2.9 8-7 10-4.1-2-7-5.2-7-10V5.5z"/><path d="M9 11.5l2 2 4-4.5"/></svg><span>Painel do administrador</span></h2>
       <p class="sub">Área do Claudio: corridas, motoqueiros, clientes, ganhos e preços.</p>
       <div class="chips" id="aAuthTabs">
-        <button type="button" class="chip active" data-v="login">Já tenho conta</button>
-        <button type="button" class="chip" data-v="cadastro">Primeiro acesso: criar conta</button>
+        <button type="button" class="chip active" data-v="login"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14 8l4 4-4 4M18 12H9"/></svg><span>Já tenho conta</span></button>
+        <button type="button" class="chip" data-v="cadastro"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.4"/><path d="M3.5 20c1-3.2 3.4-4.8 6.5-4.8 1.2 0 2.3.2 3.3.8M17.5 14v6M14.5 17h6"/></svg><span>Primeiro acesso: criar conta</span></button>
       </div>
       <div id="aLoginForm">
         <label class="flabel" for="aEmail">E-mail do administrador</label>
@@ -1105,7 +1163,7 @@
         <label class="flabel" for="aSenha">Senha</label>
         <input type="password" id="aSenha" placeholder="Sua senha" autocomplete="current-password">
         <div style="height:14px"></div>
-        <button type="button" class="btn btn-green" id="btnAdminLogin">Entrar no painel</button>
+        <button type="button" class="btn btn-green" id="btnAdminLogin"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 4.8-2.9 8-7 10-4.1-2-7-5.2-7-10V5.5z"/><path d="M9 11.5l2 2 4-4.5"/></svg><span>Entrar no painel</span></button>
       </div>
       <div id="aSignupForm" class="hidden">
         <label class="flabel" for="aCadNome">Seu nome</label>
@@ -1115,31 +1173,31 @@
         <label class="flabel" for="aCadSenha">Criar senha (mínimo 6 letras/números)</label>
         <input type="password" id="aCadSenha" placeholder="Crie uma senha" autocomplete="new-password">
         <div style="height:14px"></div>
-        <button type="button" class="btn btn-go" id="btnAdminSignup">Criar minha conta</button>
+        <button type="button" class="btn btn-go" id="btnAdminSignup"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.4"/><path d="M3.5 20c1-3.2 3.4-4.8 6.5-4.8 1.2 0 2.3.2 3.3.8M17.5 14v6M14.5 17h6"/></svg><span>Criar minha conta</span></button>
         <div class="hint">Depois de criar a conta, rode o SQL de instalação abaixo e a linhazinha que te coloca como administrador.</div>
       </div>
       <div class="hint" id="aAuthMsg"></div>
       <div style="height:8px"></div>
-      <button type="button" class="btn btn-ghost hidden" id="btnShowSql1">Instalação e travamento (SQL)</button>
+      <button type="button" class="btn btn-ghost hidden" id="btnShowSql1"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 15v2"/></svg><span>Instalação e travamento (SQL)</span></button>
     </section>
 
     <section class="card hidden" id="adminDenied">
-      <h2>Esta conta não é de administrador</h2>
+      <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 15v2"/></svg><span>Esta conta não é de administrador</span></h2>
       <p class="sub" id="adminDeniedMsg">Você entrou, mas esta conta ainda não tem o papel de administrador. Se você é o Claudio, rode o SQL de instalação no Supabase (ele já te coloca como administrador), saia e entre de novo.</p>
-      <button type="button" class="btn btn-ghost hidden" id="btnShowSql2">Ver SQL de instalação e travamento</button>
+      <button type="button" class="btn btn-ghost hidden" id="btnShowSql2"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 15v2"/></svg><span>Ver SQL de instalação e travamento</span></button>
       <div style="height:10px"></div>
-      <button type="button" class="btn btn-danger" id="btnAdminLogout1">Sair da conta</button>
+      <button type="button" class="btn btn-danger" id="btnAdminLogout1"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h9"/></svg><span>Sair da conta</span></button>
     </section>
 
     <div id="adminMain" class="hidden">
       <nav class="subtabs" id="adminTabs" aria-label="Seções do painel">
-        <button type="button" data-tab="resumo" class="active">Resumo</button>
-        <button type="button" data-tab="corridas">Corridas</button>
-        <button type="button" data-tab="motoqueiros">Motoristas</button>
-        <button type="button" data-tab="clientes">Clientes</button>
-        <button type="button" data-tab="comercios">Comércios</button>
-        <button type="button" data-tab="relatorios">Relatórios</button>
-        <button type="button" data-tab="ajustes">Ajustes</button>
+        <button type="button" data-tab="resumo" class="active"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Resumo</span></button>
+        <button type="button" data-tab="corridas"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><path d="M6 16.5V10a3 3 0 0 1 3-3h6a3 3 0 0 0 3-3"/><path d="M15.5 1.8L18 4l-2.5 2.2"/></svg><span>Corridas</span></button>
+        <button type="button" data-tab="motoqueiros"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5a8 8 0 0 1 16 0V18H4z"/><path d="M4 18h16M12.5 10.5H20v4h-6.2z"/></svg><span>Motoristas</span></button>
+        <button type="button" data-tab="clientes"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c.9-3.2 3-4.8 6-4.8s5.1 1.6 6 4.8M16 5.8a3.2 3.2 0 0 1 0 5.9M17.5 15.5c1.8.6 3 2 3.5 4.5"/></svg><span>Clientes</span></button>
+        <button type="button" data-tab="comercios"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l1.2-5h13.6L20 10"/><path d="M4 10a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 10"/><path d="M5.5 13.5V20h13v-6.5M9.5 20v-4.5h5V20"/></svg><span>Comércios</span></button>
+        <button type="button" data-tab="relatorios"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M8 16v-5M12 16V8M16 16v-8M20 16V6"/></svg><span>Relatórios</span></button>
+        <button type="button" data-tab="ajustes"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg><span>Ajustes</span></button>
       </nav>
 
       <section id="adminTab-resumo">
@@ -1152,13 +1210,13 @@
           <div class="stat light"><div class="sl">Clientes cadastrados</div><div class="sv" id="stClientes">0</div></div>
         </div>
         <section class="card">
-          <h2>Comissão dos motoristas (10%)</h2>
+          <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12v3"/><path d="M4 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2z"/><path d="M16.5 14.5h.01"/></svg><span>Comissão dos motoristas (10%)</span></h2>
           <p class="sub">Calculado automaticamente das corridas finalizadas. Às <b>18h</b> o aplicativo lembra de cobrar; toque em <b>Cobrar no WhatsApp</b> e a mensagem já vai pronta para cada motoqueiro.</p>
           <div class="warnbox" id="commissionRuleText"><b>Regra:</b> a comissão do dia vence às <b>18h</b>. Se não pagar no dia, multa de <b>R$ 10 por dia de atraso</b> e o motoqueiro fica <b>bloqueado de receber novas corridas</b> até acertar.</div>
           <div class="chips" id="commissionPeriod">
-            <button type="button" class="chip active" data-v="hoje">Hoje</button>
-            <button type="button" class="chip" data-v="ontem">Ontem</button>
-            <button type="button" class="chip" data-v="mes">Este mês</button>
+            <button type="button" class="chip active" data-v="hoje"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span>Hoje</span></button>
+            <button type="button" class="chip" data-v="ontem"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3M4.5 12H2.8M4.5 12l1.7-1.8M12 8v4.5l3 1.8"/></svg><span>Ontem</span></button>
+            <button type="button" class="chip" data-v="mes"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M8 16v-5M12 16V8M16 16v-8M20 16V6"/></svg><span>Este mês</span></button>
           </div>
           <label class="flabel" for="commissionPct">Comissão de cada corrida (%)</label>
           <input type="number" id="commissionPct" step="0.5" min="0" max="100" inputmode="decimal" value="10">
@@ -1169,19 +1227,19 @@
           <div class="hint" id="commissionTotal" style="font-size:16px;font-weight:800;color:#0a5c34">Total de comissão a receber: R$ 0,00</div>
           <div class="hint" id="commissionSyncHint"></div>
           <div id="adminCommission"><div class="empty">Carregando…</div></div>
-          <button type="button" class="btn btn-ghost" id="btnShowSqlComissao">Liberar bloqueio no celular do motoqueiro (SQL da comissão)</button>
+          <button type="button" class="btn btn-ghost" id="btnShowSqlComissao"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.8-1.2M12 15v2"/></svg><span>Liberar bloqueio no celular do motoqueiro (SQL da comissão)</span></button>
         </section>
         <section class="card">
-          <h2>Corridas ao vivo</h2>
+          <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12L18 6"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/></svg><span>Corridas ao vivo</span></h2>
           <p class="sub">Pedidos abertos e corridas acontecendo agora.</p>
           <div id="adminLive"><div class="empty">Carregando…</div></div>
-          <button type="button" class="btn btn-ghost" id="btnAdminRefresh">Atualizar painel</button>
+          <button type="button" class="btn btn-ghost" id="btnAdminRefresh"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg><span>Atualizar painel</span></button>
         </section>
       </section>
 
       <section id="adminTab-corridas" class="hidden">
         <section class="card">
-          <h2>Histórico de corridas</h2>
+          <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3M4.5 12H2.8M4.5 12l1.7-1.8M12 8v4.5l3 1.8"/></svg><span>Histórico de corridas</span></h2>
           <p class="sub">As últimas 50 corridas.</p>
           <div id="adminHistory"><div class="empty">Carregando…</div></div>
         </section>
@@ -1189,7 +1247,7 @@
 
       <section id="adminTab-motoqueiros" class="hidden">
         <section class="card">
-          <h2>Motoristas cadastrados (moto e carro)</h2>
+          <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5a8 8 0 0 1 16 0V18H4z"/><path d="M4 18h16M12.5 10.5H20v4h-6.2z"/></svg><span>Motoristas cadastrados (moto e carro)</span></h2>
           <p class="sub">Aprove para o motorista poder receber pedidos do tipo do veículo dele. Bloquear tira o acesso na hora.</p>
           <div id="adminDrivers"><div class="empty">Carregando…</div></div>
         </section>
@@ -1197,7 +1255,7 @@
 
       <section id="adminTab-clientes" class="hidden">
         <section class="card">
-          <h2>Clientes cadastrados</h2>
+          <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c.9-3.2 3-4.8 6-4.8s5.1 1.6 6 4.8M16 5.8a3.2 3.2 0 0 1 0 5.9M17.5 15.5c1.8.6 3 2 3.5 4.5"/></svg><span>Clientes cadastrados</span></h2>
           <p class="sub">Quem salvou o cadastro pelo aplicativo.</p>
           <div id="adminClients"><div class="empty">Carregando…</div></div>
         </section>
@@ -1205,24 +1263,24 @@
 
       <section id="adminTab-comercios" class="hidden">
         <section class="card">
-          <h2>Comércios cadastrados</h2>
+          <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l1.2-5h13.6L20 10"/><path d="M4 10a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 10"/><path d="M5.5 13.5V20h13v-6.5M9.5 20v-4.5h5V20"/></svg><span>Comércios cadastrados</span></h2>
           <p class="sub">Aprove para o comércio poder pedir entregas. Bloquear tira o acesso na hora.</p>
           <div id="adminCommerces"><div class="empty">Carregando…</div></div>
         </section>
         <section class="card">
-          <h2>Pedidos dos comércios</h2>
+          <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Pedidos dos comércios</span></h2>
           <div id="adminCommerceOrders"><div class="empty">Carregando…</div></div>
         </section>
       </section>
 
       <section id="adminTab-relatorios" class="hidden">
         <section class="card">
-          <h2>Relatórios</h2>
+          <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M8 16v-5M12 16V8M16 16v-8M20 16V6"/></svg><span>Relatórios</span></h2>
           <p class="sub">Corridas finalizadas e faturamento por bairro, horário e motorista.</p>
           <div class="chips" id="reportPeriod">
-            <button type="button" class="chip active" data-v="hoje">Hoje</button>
-            <button type="button" class="chip" data-v="7dias">7 dias</button>
-            <button type="button" class="chip" data-v="mes">Este mês</button>
+            <button type="button" class="chip active" data-v="hoje"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span>Hoje</span></button>
+            <button type="button" class="chip" data-v="7dias"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span>7 dias</span></button>
+            <button type="button" class="chip" data-v="mes"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M8 16v-5M12 16V8M16 16v-8M20 16V6"/></svg><span>Este mês</span></button>
           </div>
           <div id="adminReports" style="margin-top:12px"><div class="empty">Carregando…</div></div>
         </section>
@@ -1230,7 +1288,7 @@
 
       <section id="adminTab-ajustes" class="hidden">
         <section class="card">
-          <h2>Tabela de preços — 🏍️ Moto</h2>
+          <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg><span>Tabela de preços — 🏍️ Moto</span></h2>
           <p class="sub">Vale para os próximos pedidos de todos os clientes.</p>
           <label class="flabel" for="cfgBase">Preço base (R$)</label>
           <input type="number" id="cfgBase" step="0.50" min="0" inputmode="decimal">
@@ -1242,28 +1300,28 @@
           <label class="flabel" for="cfgCarroKm">Preço por km do carro (R$)</label>
           <input type="number" id="cfgCarroKm" step="0.10" min="0" inputmode="decimal">
           <div style="height:14px"></div>
-          <button type="button" class="btn btn-green" id="btnSavePrices">Salvar preços</button>
+          <button type="button" class="btn btn-green" id="btnSavePrices"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg><span>Salvar preços</span></button>
           <div class="hint" id="cfgHint"></div>
-          <h2 style="margin-top:20px">Horário de pico (manual)</h2>
+          <h2 style="margin-top:20px"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s5 4.4 5 9a5 5 0 0 1-10 0c0-1.9.9-3.4 2-4.9.7 1.2 1.6 2 3 2.4C11.5 7.2 11.5 5.1 12 3z"/></svg><span>Horário de pico (manual)</span></h2>
           <p class="sub">O pico <b>não liga sozinho</b>. Ligue aqui quando quiser (chuva, movimento, evento) e desligue quando passar. Com ele ligado, o cliente vê o aviso e o preço maior antes de chamar.</p>
-          <button type="button" class="btn btn-go" id="btnTogglePeak" style="font-size:19px;padding:18px">Horário de pico agora: DESLIGADO</button>
+          <button type="button" class="btn btn-go" id="btnTogglePeak" style="font-size:19px;padding:18px"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s5 4.4 5 9a5 5 0 0 1-10 0c0-1.9.9-3.4 2-4.9.7 1.2 1.6 2 3 2.4C11.5 7.2 11.5 5.1 12 3z"/></svg><span>Horário de pico agora: DESLIGADO</span></button>
           <label class="flabel" for="cfgPicoPct">Aumento no pico (%)</label>
           <input type="number" id="cfgPicoPct" step="5" min="0" max="200" inputmode="decimal" value="30">
-          <button type="button" class="btn btn-green" id="btnSavePeak">Salvar aumento do pico</button>
+          <button type="button" class="btn btn-green" id="btnSavePeak"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s5 4.4 5 9a5 5 0 0 1-10 0c0-1.9.9-3.4 2-4.9.7 1.2 1.6 2 3 2.4C11.5 7.2 11.5 5.1 12 3z"/></svg><span>Salvar aumento do pico</span></button>
           <div class="hint" id="peakCfgHint"></div>
-          <h2 style="margin-top:20px">Motorista mais perto primeiro</h2>
+          <h2 style="margin-top:20px"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12L18 6"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/></svg><span>Motorista mais perto primeiro</span></h2>
           <p class="sub">Pedido novo toca primeiro para o motorista livre mais perto. Se ele não aceitar no tempo abaixo, passa para o próximo; depois abre para todos do tipo.</p>
           <label class="flabel" for="cfgOfertaSeg">Tempo de cada motorista (segundos)</label>
           <input type="number" id="cfgOfertaSeg" step="5" min="10" max="120" inputmode="numeric" value="20">
-          <h2 style="margin-top:20px">Indicar e ganhar</h2>
+          <h2 style="margin-top:20px"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="4"/><path d="M6 14v7h12v-7M12 10v11M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 10a3 3 0 1 0-3-3c0 2 3 3 3 3z"/></svg><span>Indicar e ganhar</span></h2>
           <label class="flabel" for="cfgIndicacaoValor">Cupom de cada um após a 1ª corrida do indicado (R$)</label>
           <input type="number" id="cfgIndicacaoValor" step="0.50" min="0" max="20" inputmode="decimal" value="3">
           <div style="height:12px"></div>
-          <button type="button" class="btn btn-green" id="btnSaveDispatchCfg">Salvar motorista mais perto e indicação</button>
+          <button type="button" class="btn btn-green" id="btnSaveDispatchCfg"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12L18 6"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/></svg><span>Salvar motorista mais perto e indicação</span></button>
           <div class="hint" id="dispatchCfgHint"></div>
         </section>
         <section class="card">
-          <h2>Cupons de desconto</h2>
+          <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5z"/><path d="M13.5 6v2M13.5 11v2M13.5 16v2"/></svg><span>Cupons de desconto</span></h2>
           <p class="sub">Crie cupons para divulgar. O cliente digita o código antes de chamar e o desconto já sai do preço.</p>
           <label class="flabel" for="cupCodigo">Código do cupom</label>
           <input type="text" id="cupCodigo" placeholder="Ex.: VOLTA5" autocomplete="off" style="text-transform:uppercase">
@@ -1272,28 +1330,28 @@
           <label class="flabel" for="cupValor">Desconto</label>
           <input type="number" id="cupValor" step="0.50" min="0" inputmode="decimal" placeholder="Ex.: 5">
           <label class="checkline"><input type="checkbox" id="cupPrimeira"> Só na primeira corrida do cliente</label>
-          <button type="button" class="btn btn-go" id="btnCreateCoupon">Criar cupom</button>
+          <button type="button" class="btn btn-go" id="btnCreateCoupon"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5z"/><path d="M13.5 6v2M13.5 11v2M13.5 16v2"/></svg><span>Criar cupom</span></button>
           <div class="hint" id="couponHint"></div>
           <div id="adminCoupons" style="margin-top:12px"><div class="empty">Carregando cupons…</div></div>
         </section>
         <section class="card">
-          <h2>Segurança do banco</h2>
+          <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 15v2"/></svg><span>Segurança do banco</span></h2>
           <p class="sub">O SQL que cria as tabelas novas e trava o acesso aos dados.</p>
-          <button type="button" class="btn btn-ghost" id="btnShowSql3">Ver SQL de instalação e travamento</button>
+          <button type="button" class="btn btn-ghost" id="btnShowSql3"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 15v2"/></svg><span>Ver SQL de instalação e travamento</span></button>
           <div style="height:10px"></div>
-          <button type="button" class="btn btn-go" id="btnShowSqlRastreio">Correção do rastreio ao vivo (SQL)</button>
+          <button type="button" class="btn btn-go" id="btnShowSqlRastreio"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12L18 6"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/></svg><span>Correção do rastreio ao vivo (SQL)</span></button>
           <div style="height:10px"></div>
-          <button type="button" class="btn btn-go" id="btnShowSqlNovidades">Foto, estrelas, pico, cupom e carros (SQL)</button>
+          <button type="button" class="btn btn-go" id="btnShowSqlNovidades"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Foto, estrelas, pico, cupom e carros (SQL)</span></button>
           <div style="height:10px"></div>
-          <button type="button" class="btn btn-go" id="btnShowSqlMelhorias">Melhorias 1 a 8: ondas, agenda, chat, comércio, indicação e documentos (SQL em partes)</button>
+          <button type="button" class="btn btn-go" id="btnShowSqlMelhorias"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Melhorias 1 a 8: ondas, agenda, chat, comércio, indicação e documentos (SQL em partes)</span></button>
           <div style="height:10px"></div>
-          <button type="button" class="btn btn-danger" id="btnAdminLogout2">Sair da conta</button>
+          <button type="button" class="btn btn-danger" id="btnAdminLogout2"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h9"/></svg><span>Sair da conta</span></button>
         </section>
       </section>
     </div>
 
     <section class="card hidden" id="sqlCard">
-      <h2>Instalação e travamento (SQL)</h2>
+      <h2><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 15v2"/></svg><span>Instalação e travamento (SQL)</span></h2>
       <div class="warnbox"><b>Atenção, Claudio:</b> o travamento só passa a valer depois que você colar este SQL no Supabase e tocar em <b>Run</b>. Antes disso, o banco continua aberto. Faça isso antes de divulgar o link.</div>
       <ol class="stepslist">
         <li>Toque em <b>Copiar SQL completo</b> aqui embaixo.</li>
@@ -1302,28 +1360,28 @@
         <li>Pronto: você aprova os motoqueiros na aba <b>Motoqueiros</b>. A linhazinha aqui de baixo é só reserva, se um dia precisar rodar de novo só a parte do administrador.</li>
         <li>Para o motoqueiro entrar sem confirmar e-mail: no Supabase, <b>Authentication → Providers → Email</b>, desligue <b>Confirm email</b> e salve.</li>
       </ol>
-      <button type="button" class="btn btn-go" id="btnCopySql">Copiar SQL completo</button>
+      <button type="button" class="btn btn-go" id="btnCopySql"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar SQL completo</span></button>
       <div style="height:12px"></div>
       <textarea class="sql" id="sqlText" readonly aria-label="SQL completo de instalação e travamento"></textarea>
       <label class="flabel" for="sqlAdminText">Reserva: linhazinha do administrador (já está dentro do SQL completo)</label>
       <textarea class="sql small" id="sqlAdminText" readonly aria-label="SQL para virar administrador"></textarea>
       <div style="height:10px"></div>
-      <button type="button" class="btn btn-green" id="btnCopySqlAdmin">Copiar linhazinha do administrador</button>
+      <button type="button" class="btn btn-green" id="btnCopySqlAdmin"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar linhazinha do administrador</span></button>
       <div class="hint">Depois de rodar o SQL, passageiro continua pedindo sem conta; só motoqueiro aprovado e logado vê pedidos; e só você vê clientes, telefones e ganhos.</div>
       <div class="warnbox" id="sqlRastreioBox"><b>Correção do rastreio ao vivo:</b> se o cliente não consegue ver você indo, copie o SQL complementar aqui de baixo e rode uma vez no SQL Editor do Supabase (Run, tem que dar Success). Ele garante que o cliente sem conta lê a própria corrida com a posição da moto (moto_lat/moto_lng) e que o motoqueiro aprovado pode atualizar essa posição. Não apaga nada e pode rodar de novo.</div>
-      <button type="button" class="btn btn-go" id="btnCopySqlRastreio">Copiar SQL do rastreio ao vivo</button>
+      <button type="button" class="btn btn-go" id="btnCopySqlRastreio"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar SQL do rastreio ao vivo</span></button>
       <div style="height:12px"></div>
       <textarea class="sql" id="sqlRastreioText" readonly aria-label="SQL complementar do rastreio ao vivo"></textarea>
       <div class="warnbox" id="sqlComissaoBox"><b>Comissão, multa e bloqueio:</b> copie o SQL aqui de baixo e rode uma vez no SQL Editor do Supabase (Run, tem que dar Success). Ele cria a tabelinha de comissões pagas: quando você tocar em <b>Marcar como pago</b>, o motoqueiro é liberado também no celular dele. Sem rodar, o pagamento fica marcado só neste aparelho. Não apaga nada e pode rodar de novo.</div>
-      <button type="button" class="btn btn-go" id="btnCopySqlComissao">Copiar SQL da comissão e multa</button>
+      <button type="button" class="btn btn-go" id="btnCopySqlComissao"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar SQL da comissão e multa</span></button>
       <div style="height:12px"></div>
       <textarea class="sql" id="sqlComissaoText" readonly aria-label="SQL da comissão, multa e bloqueio"></textarea>
       <div class="warnbox" id="sqlNovidadesBox"><b>Foto do motorista, estrelas, horário de pico, cupom e carros:</b> copie o SQL aqui de baixo e rode uma vez no SQL Editor do Supabase (Run, tem que dar Success). Ele cria as colunas de foto/avaliação/cupom, a tabela de cupons (já com o BEMVINDO3 de R$ 3 na primeira corrida) e as regras de pico no preço. Sem rodar, o aplicativo continua funcionando, mas foto/avaliação/cupom novos não ficam salvos para todo mundo. Não apaga nada e pode rodar de novo.</div>
-      <button type="button" class="btn btn-go" id="btnCopySqlNovidades">Copiar SQL de foto, estrelas, pico, cupom e carros</button>
+      <button type="button" class="btn btn-go" id="btnCopySqlNovidades"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar SQL de foto, estrelas, pico, cupom e carros</span></button>
       <div style="height:12px"></div>
       <textarea class="sql" id="sqlNovidadesText" readonly aria-label="SQL de foto, estrelas, horário de pico e cupom"></textarea>
       <div class="warnbox" id="sqlPushBox"><b>Notificação com o app fechado (push):</b> copie o SQL aqui de baixo e rode uma vez no SQL Editor do Supabase. Ele cria a tabela de inscrições de notificação dos motoristas. Depois ainda precisa criar a função <b>push-pedido</b> no Supabase (passo a passo com o Xars). Sem rodar, o app continua funcionando; só não toca com o app fechado.</div>
-      <button type="button" class="btn btn-go" id="btnCopySqlPush">Copiar SQL das notificações push</button>
+      <button type="button" class="btn btn-go" id="btnCopySqlPush"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar SQL das notificações push</span></button>
       <div style="height:12px"></div>
       <textarea class="sql" id="sqlPushText" readonly aria-label="SQL das notificações push"></textarea>
       <div class="warnbox" id="sqlMelhoriasBox"><b>Melhorias 1 a 8 (SQL em partes curtas):</b> rode as partes <b>na ordem</b>, uma de cada vez, no SQL Editor do Supabase (Run, tem que dar Success em cada uma). Antes da parte do push, atualize a função <b>bright-endpoint</b> com o código novo do Xars. Sem rodar, o aplicativo continua funcionando do jeito antigo; cada melhoria nova só liga depois da parte dela. Não apaga nada e pode rodar de novo.</div>
@@ -1333,7 +1391,7 @@
 
   <p class="foot">
     Vanderlei Moto Táxi &amp; Entregas — Avaré/SP<br>
-    <a href="https://wa.me/5514991079747" target="_blank" rel="noopener">WhatsApp (14) 99107-9747</a> · Pix ou dinheiro
+    <a href="https://wa.me/5514991079747" target="_blank" rel="noopener"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>WhatsApp (14) 99107-9747</span></a> · Pix ou dinheiro
   </p>
 </div>
 
@@ -3027,8 +3085,8 @@ function refreshRequests(){
         '<p class="rline">Levar para: <b>' + esc(r.destino || "") + "</b>" +
         (r.distancia_km != null ? " (" + Number(r.distancia_km).toFixed(1).replace(".",",") + " km)" : "") + "</p>" +
         '<div class="btn-row" style="margin-top:12px">' +
-          '<button type="button" class="btn btn-green" data-act="aceitar">Aceitar</button>' +
-          '<button type="button" class="btn btn-ghost" data-act="recusar">Recusar</button>' +
+          '<button type="button" class="btn btn-green" data-act="aceitar"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg><span>Aceitar</span></button>' +
+          '<button type="button" class="btn btn-ghost" data-act="recusar"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Recusar</span></button>' +
         "</div>";
       div.querySelector('[data-act="aceitar"]').addEventListener("click", function(){ acceptRide(r, this); });
       div.querySelector('[data-act="recusar"]').addEventListener("click", function(){
@@ -3320,7 +3378,7 @@ function refreshEarnings(){
           debt.dias.map(function(d){ return d.diasAtraso + (d.diasAtraso === 1 ? " dia" : " dias"); }).join(", ") +
           " de atraso). Você não recebe novas corridas até acertar. Depois de pagar, avise o Claudio para ele marcar como pago e liberar." +
           '<div class="btn-row" style="margin-top:10px"><a class="btn btn-wa" href="https://wa.me/' + WA_NUM +
-          '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Já paguei — avisar no WhatsApp</a></div>';
+          '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>Já paguei — avisar no WhatsApp</span></a></div>';
         box.classList.remove("hidden");
       } else if(hoje.total * pct / 100 > 0 && new Date().getHours() >= 18 &&
                 !isCommissionPaid(state.auth.user.id, todayKey, serverMap) &&
@@ -3552,9 +3610,9 @@ function renderHistory(){
       '<br><span style="color:#5b6f62">' + esc(h.origem) + ' → ' + esc(h.destino) + '</span>' +
       '<br><span style="color:#5b6f62">' + esc(STATUS_LABEL[h.status] || h.status || "") + '</span>' +
       (["agendada","procurando","aceita","a_caminho","chegou","em_corrida"].indexOf(h.status) >= 0
-        ? '<br><button type="button" class="linkbtn" data-track="' + esc(h.id) + '">Acompanhar ao vivo</button>' : '') +
+        ? '<br><button type="button" class="linkbtn" data-track="' + esc(h.id) + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Acompanhar ao vivo</span></button>' : '') +
       (h.status === "finalizada" && !alreadyRated(h)
-        ? '<br><button type="button" class="linkbtn" data-rate="' + esc(h.id) + '">★ Avaliar o motorista</button>' : '') +
+        ? '<br><button type="button" class="linkbtn" data-rate="' + esc(h.id) + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>★ Avaliar o motorista</span></button>' : '') +
       (h.avaliacao ? '<br><span class="stars">' + "★".repeat(Number(h.avaliacao)) + '</span>' : '') +
       '</div><div class="hp">' + money(h.preco) + '</div></div>';
   }).join("");
@@ -4034,9 +4092,9 @@ function adminRideHtml(r, withCancel){
     (r.comentario ? '<br>“' + esc(r.comentario) + '”' : '') + '</p>';
   if(r.telefone) h += '<p class="iline">WhatsApp do cliente: <b>' + esc(r.telefone) + '</b></p>';
   var btns = "";
-  if(wa) btns += '<a class="btn btn-wa" href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a>';
+  if(wa) btns += '<a class="btn btn-wa" href="' + wa + '" target="_blank" rel="noopener"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>WhatsApp</span></a>';
   if(withCancel && ["finalizada","cancelada"].indexOf(r.status) < 0)
-    btns += '<button type="button" class="btn btn-danger" data-cancel="' + esc(r.id) + '">Cancelar corrida</button>';
+    btns += '<button type="button" class="btn btn-danger" data-cancel="' + esc(r.id) + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Cancelar corrida</span></button>';
   if(btns) h += '<div class="btn-row">' + btns + '</div>';
   return h + '</div>';
 }
@@ -4160,10 +4218,10 @@ function renderAdmin(){
     var btns = "";
     if(p.papel === "motoqueiro"){
       btns += p.aprovado
-        ? '<button type="button" class="btn btn-danger" data-block="' + esc(p.id) + '">Bloquear</button>'
-        : '<button type="button" class="btn btn-green" data-approve="' + esc(p.id) + '">Aprovar</button>';
+        ? '<button type="button" class="btn btn-danger" data-block="' + esc(p.id) + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg><span>Bloquear</span></button>'
+        : '<button type="button" class="btn btn-green" data-approve="' + esc(p.id) + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg><span>Aprovar</span></button>';
     }
-    if(wa) btns += '<a class="btn btn-wa" href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a>';
+    if(wa) btns += '<a class="btn btn-wa" href="' + wa + '" target="_blank" rel="noopener"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>WhatsApp</span></a>';
     if(btns) h += '<div class="btn-row">' + btns + '</div>';
     return h + '</div>';
   }).join("");
@@ -4181,7 +4239,7 @@ function renderAdmin(){
       '<p class="iline">WhatsApp: <b>' + esc(c.telefone || "") + '</b>' +
       (c.endereco ? '<br>Endereço salvo: <b>' + esc(c.endereco) + '</b>' : '') +
       '<br>Cadastro em ' + fmtData(c.created_at) + '</p>' +
-      (wa ? '<div class="btn-row"><a class="btn btn-wa" href="' + wa + '" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>' : '') +
+      (wa ? '<div class="btn-row"><a class="btn btn-wa" href="' + wa + '" target="_blank" rel="noopener"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>Chamar no WhatsApp</span></a></div>' : '') +
       '</div>';
   }).join("") : '<div class="empty">Nenhum cliente cadastrado ainda. O cadastro aparece aqui quando o cliente toca em Salvar meu cadastro ou faz um pedido.</div>';
 }
@@ -4305,12 +4363,12 @@ function renderCommission(){
     var btns = "";
     if(c.totalAberto > 0){
       btns += wa
-        ? '<a class="btn btn-wa" href="' + wa + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Cobrar no WhatsApp</a>'
-        : '<button type="button" class="btn btn-wa" data-copy-commission="' + i + '">Copiar cobrança</button>';
-      btns += '<button type="button" class="btn btn-green" data-pay-commission="' + i + '">Marcar como pago</button>';
+        ? '<a class="btn btn-wa" href="' + wa + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>Cobrar no WhatsApp</span></a>'
+        : '<button type="button" class="btn btn-wa" data-copy-commission="' + i + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar cobrança</span></button>';
+      btns += '<button type="button" class="btn btn-green" data-pay-commission="' + i + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12v3"/><path d="M4 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2z"/><path d="M16.5 14.5h.01"/></svg><span>Marcar como pago</span></button>';
     }
     if(c.diasPagos.length){
-      btns += '<button type="button" class="btn btn-ghost" data-unpay-commission="' + i + '">Desfazer pagamento</button>';
+      btns += '<button type="button" class="btn btn-ghost" data-unpay-commission="' + i + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M10 6l-6 6 6 6"/></svg><span>Desfazer pagamento</span></button>';
     }
     var detalhe = c.status === "Pago"
       ? 'comissão de <b>' + money(c.comissaoTotal) + '</b> já paga'
@@ -4517,7 +4575,7 @@ function renderAdminCoupons(){
         (c.usos != null ? " · usado " + c.usos + (c.usos === 1 ? " vez" : " vezes") : "") + '</p>' +
         '<div class="btn-row"><button type="button" class="btn ' +
         (c.ativo === false ? "btn-green" : "btn-danger") + '" data-coupon-toggle="' + i + '">' +
-        (c.ativo === false ? "Ligar cupom" : "Desligar cupom") + '</button></div></div>';
+        '<svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 0 0 5V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1.5a2.5 2.5 0 0 0 0-5z"/><path d="M13.5 6v2M13.5 11v2M13.5 16v2"/></svg><span>' + (c.ativo === false ? "Ligar cupom" : "Desligar cupom") + '</span>' + '</button></div></div>';
     }).join("");
   Array.prototype.forEach.call(box.querySelectorAll("[data-coupon-toggle]"), function(b){
     b.addEventListener("click", function(){
@@ -4670,8 +4728,8 @@ function refreshAgenda(){
         '</span><span class="iprice">' + money(r.preco) + '</span></div>' +
         '<p class="iline">' + veiculoIcone(tipoDaCorrida(r)) + ' ' + esc(r.servico || "") +
         '<br>De: <b>' + esc(r.origem || "") + '</b><br>Para: <b>' + esc(r.destino || "") + '</b></p>' +
-        '<div class="btn-row"><button type="button" class="btn btn-ghost" data-agenda-track="' + esc(r.id) + '">Acompanhar</button>' +
-        '<button type="button" class="btn btn-danger" data-agenda-cancel="' + esc(r.id) + '">Cancelar</button></div></div>';
+        '<div class="btn-row"><button type="button" class="btn btn-ghost" data-agenda-track="' + esc(r.id) + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Acompanhar</span></button>' +
+        '<button type="button" class="btn btn-danger" data-agenda-cancel="' + esc(r.id) + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Cancelar</span></button></div></div>';
     }).join("");
     Array.prototype.forEach.call(box.querySelectorAll("[data-agenda-track]"), function(b){
       b.addEventListener("click", function(){ resumeRide(b.getAttribute("data-agenda-track"), true); });
@@ -4810,10 +4868,10 @@ function meuCodigoIndicacao(){
       (cupons.length ? '<br>' + cupons.map(function(c){
         return esc(c.codigo) + " (" + money(c.valor) + (c.usado ? ", usado" : ", disponível") + ")";
       }).join("<br>") : '<br>Nenhum cupom ainda. Indique um amigo!') + '</p>' +
-      '<div class="btn-row"><button type="button" class="btn btn-green" id="btnCopiarRef">Copiar link</button>' +
+      '<div class="btn-row"><button type="button" class="btn btn-green" id="btnCopiarRef"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar link</span></button>' +
       '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' +
       encodeURIComponent("Oi! Usa meu link do Vanderlei Mobilidade para pedir moto, carro ou entrega em Avaré: " + link +
-        " Depois da sua primeira corrida, a gente ganha cupom de desconto!") + '">Enviar no WhatsApp</a></div></div>';
+        " Depois da sua primeira corrida, a gente ganha cupom de desconto!") + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>Enviar no WhatsApp</span></a></div></div>';
     $("btnCopiarRef").addEventListener("click", function(){ copyText(link, "Link de indicação copiado!"); });
   }).catch(function(){
     box.innerHTML = '<div class="empty">Indicação aparece depois que o administrador rodar o SQL das melhorias.</div>';
@@ -4932,9 +4990,9 @@ function refreshCommerceOrders(){
         (r.agendada_para ? '<br>📅 ' + esc(fmtDataHora(r.agendada_para)) : "") +
         '<br>De: <b>' + esc(r.origem || "") + '</b><br>Para: <b>' + esc(r.destino || "") + '</b>' +
         (r.mototaxista ? '<br>Motorista: <b>' + esc(r.mototaxista) + '</b>' : "") + '</p>' +
-        '<div class="btn-row"><button type="button" class="btn btn-ghost" data-repeat-order="' + i + '">↻ Repetir pedido</button>' +
+        '<div class="btn-row"><button type="button" class="btn btn-ghost" data-repeat-order="' + i + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg><span>↻ Repetir pedido</span></button>' +
         (["agendada","procurando"].indexOf(r.status) >= 0
-          ? '<button type="button" class="btn btn-danger" data-cancel-order="' + esc(r.id) + '">Cancelar</button>' : "") +
+          ? '<button type="button" class="btn btn-danger" data-cancel-order="' + esc(r.id) + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Cancelar</span></button>' : "") +
         '</div></div>';
     }).join("");
     Array.prototype.forEach.call(box.querySelectorAll("[data-repeat-order]"), function(b){
@@ -5051,9 +5109,9 @@ function renderAdminCommerces(){
       '<br>Pedidos: <b>' + pedidos.length + '</b> · finalizado no mês: <b>' + money(totalMes) + '</b></p>' +
       '<div class="btn-row">' +
       (p.aprovado
-        ? '<button type="button" class="btn btn-danger" data-commerce-block="' + esc(p.id) + '">Bloquear</button>'
-        : '<button type="button" class="btn btn-green" data-commerce-approve="' + esc(p.id) + '">Aprovar comércio</button>') +
-      (wa ? '<a class="btn btn-wa" href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a>' : "") +
+        ? '<button type="button" class="btn btn-danger" data-commerce-block="' + esc(p.id) + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg><span>Bloquear</span></button>'
+        : '<button type="button" class="btn btn-green" data-commerce-approve="' + esc(p.id) + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l1.2-5h13.6L20 10"/><path d="M4 10a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 10"/><path d="M5.5 13.5V20h13v-6.5M9.5 20v-4.5h5V20"/></svg><span>Aprovar comércio</span></button>') +
+      (wa ? '<a class="btn btn-wa" href="' + wa + '" target="_blank" rel="noopener"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>WhatsApp</span></a>' : "") +
       '</div></div>';
   }).join("") : '<div class="empty">Nenhum comércio cadastrado ainda.</div>';
   Array.prototype.forEach.call(box.querySelectorAll("[data-commerce-approve]"), function(b){
@@ -5138,7 +5196,7 @@ function renderSqlMelhorias(){
   box.innerHTML = SQL_MELHORIAS_PARTES.map(function(parte, i){
     return '<div class="warnbox"><b>Parte ' + (i + 1) + ' — ' + esc(parte.titulo) + '</b><br>' +
       esc(parte.descricao) + '</div>' +
-      '<button type="button" class="btn btn-go" data-copy-sql-melhorias="' + i + '">Copiar parte ' + (i + 1) + '</button>' +
+      '<button type="button" class="btn btn-go" data-copy-sql-melhorias="' + i + '"><svg class="nicon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copiar parte ' + (i + 1) + '</span></button>' +
       '<div style="height:8px"></div><textarea class="sql small" readonly data-sql-melhorias="' + i + '"></textarea>';
   }).join("");
   SQL_MELHORIAS_PARTES.forEach(function(parte, i){
